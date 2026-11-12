@@ -1,0 +1,90 @@
+# ---- 1. 파이썬·주피터·도구가 만드는 것 ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.cache/
+cache/
+.venv/
+venv/
+.Trash-*/
+*.log
+nohup.out
+wandb/
+mlruns/
+lightning_logs/
+events.out.tfevents.*
+
+# ---- 2. Blob 마운트·데이터셋 (폴더째 뺀다) ----
+# 1_mount.sh가 지금 폴더에 붙이는 Blob 컨테이너. 안에 데이터셋 전체가 보인다
+miro-data/
+# 데이터셋 폴더. 코드(.py)는 data/ 안에 두지 않는다
+data/
+datasets/
+hairseg-v1*/
+hairstyle-v1*/
+hairgen-v1*/
+khairstyle*/
+
+# ---- 3. 사진 (대부분 데이터셋에서 나온 얼굴 사진) ----
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.bmp
+*.gif
+*.tif
+*.tiff
+# 공개해도 되는 그림(결과 요약·도식)만 assets/ 폴더에 넣으면 올라간다
+!**/assets/**/*.jpg
+!**/assets/**/*.jpeg
+!**/assets/**/*.png
+!**/assets/**/*.webp
+!**/assets/**/*.gif
+
+# ---- 4. 큰 파일: 모델 가중치·텐서·표 데이터·압축본·영상 ----
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.gguf
+*.npy
+*.npz
+*.parquet
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.feather
+*.arrow
+*.zip
+*.tar
+*.gz
+*.tgz
+*.7z
+*.rar
+*.mp4
+*.mov
+*.avi
+
+# ---- 5. 개인 기록: Claude 대화 기록·메모 (머신·Blob 정보가 있고 열쇠가 섞일 수 있음) ----
+.claude/
+claude-memory/
+
+# ---- 6. 열쇠·접속 정보 (맨 아래 = 위의 어떤 예외보다 우선) ----
+# 값 없는 견본 local.env.sample은 올라간다
+local.env
+*.env
+.env
+.env.*
+.blobfuse2/
+.azure/
+.azureml/
+.ssh/
+.git-credentials
+.netrc
+*.pem
+*.key
+*.pfx
+*.p12
