@@ -1,0 +1,10 @@
+Parameter L2 distance from U-Net++ best.pt (epoch 28); relative = ||dw||/||w||
+original ep20 (10 ep earlier)                           abs     7.460  rel 0.05660
+original ep30 (2 ep later, lr 3.4e-6->1.3e-6)           abs     0.443  rel 0.00336
+old ft01_bw_a4_r3_lr3e-5 after 4 FT epochs              abs     9.300  rel 0.07055
+old ft02_cedice_lr3e-5 after 4 FT epochs                abs     8.569  rel 0.06501
+old ft03_bw_a10_r3_lr3e-5 after 4 FT epochs             abs     9.561  rel 0.07254
+old ft04_bw_a4_r3_lr6e-5 after 4 FT epochs              abs    17.368  rel 0.13177
+old ft05_bw_a4_r5_lr3e-05 after 4 FT epochs             abs     9.325  rel 0.07075
+old ft02 optimizer step after 4 epochs: 7997.0 (fresh AdamW: would be ~8000 if restored from best.pt it would be ~63978)
+best.pt amp_scaler: {'scale': 65536.0, 'growth_factor': 2.0, 'backoff_factor': 0.5, 'growth_interval': 2000, '_growth_tracker': 687}

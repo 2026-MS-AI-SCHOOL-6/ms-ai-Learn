@@ -1,0 +1,22 @@
+{
+  "made_utc": "2026-11-11T16:57:06.932655+00:00",
+  "backup_dir": "/home/azureuser/hairseg_overnight_backup_20261111",
+  "files": 1119,
+  "bytes": 6348501,
+  "copy_verified_sha256": true,
+  "archive": "/home/azureuser/hairseg_overnight_backup_20261111.tar.gz",
+  "archive_bytes": 4404739,
+  "archive_sha256": "e04862e7885e2a16013b71b869be37739828c70d4b895449a231b6b4c748e33e",
+  "archive_files_listed": 1120,
+  "expected_archive_files": 1120,
+  "gzip_test": "ok",
+  "excluded": [
+    "stage2/*/checkpoints/last.pt (resume copies)",
+    "smoke/ (pre-run checks)"
+  ],
+  "mac_commands": [
+    "rsync -avP -e \"ssh -p 50000 -i ~/.ssh/<키파일>\" azureuser@<VM_IP>:/home/azureuser/hairseg_overnight_backup_20261111.tar.gz /Users/ieojin/Downloads/",
+    "echo \"e04862e7885e2a16013b71b869be37739828c70d4b895449a231b6b4c748e33e  hairseg_overnight_backup_20261111.tar.gz\" | shasum -a 256 -c",
+    "tar -xzf hairseg_overnight_backup_20261111.tar.gz && cd hairseg_overnight_backup_20261111 && shasum -a 256 -c SHA256SUMS --quiet && echo OK"
+  ]
+}

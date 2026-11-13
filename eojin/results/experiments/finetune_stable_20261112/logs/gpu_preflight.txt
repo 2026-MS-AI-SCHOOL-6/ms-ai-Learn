@@ -1,0 +1,2 @@
+name, memory.total [MiB], memory.used [MiB]
+Tesla T4, 16384 MiB, 0 MiB

@@ -1,0 +1,58 @@
+{
+  "made_utc": "2026-11-11T08:27:42.929436+00:00",
+  "command": "/anaconda/envs/ML/bin/python final_test_eval.py --split test --checkpoint runs/unetplusplus_full_20261111/checkpoints/initial.pt --output-dir final_eval/unetplusplus_resnet34",
+  "split": "test",
+  "n": 1000,
+  "jf": 0.026906652302410586,
+  "j": 0.017446575091420002,
+  "f": 0.036366729513401176,
+  "model_name": "unetplusplus",
+  "label": "initial",
+  "baseline_type": "initialization_baseline",
+  "is_zero_shot": false,
+  "checkpoint": "runs/unetplusplus_full_20261111/checkpoints/initial.pt",
+  "checkpoint_epoch": 0,
+  "checkpoint_sha256_before": "aa91314c16d5cc839ed80c107afaa5eecc388a551cfc9833a65f4bca8a3bbb9e",
+  "logged_best_validation_jf": -Infinity,
+  "model_weights_sha256_before": "0420cc9c0e7dd203f672f35be583c6ef0d1e88a0c842c16df0fac10ffb36f436",
+  "model_weights_sha256_after": "0420cc9c0e7dd203f672f35be583c6ef0d1e88a0c842c16df0fac10ffb36f436",
+  "model_weights_unchanged": true,
+  "official_data_check_passed": true,
+  "prediction_rule": "argmax(logits) == 2",
+  "preprocessing": "RGB/255, ImageNet mean/std, no resize, no augmentation",
+  "labels": "hairseg",
+  "ignore_index": 255,
+  "metric_version": "jf3-v1",
+  "metric_module_version": "2.0.0",
+  "boundary_tolerance_px": 3,
+  "batch_size": 4,
+  "amp": "fp16",
+  "subgroups": {
+    "celebamask-hq": {
+      "n": 700,
+      "jf": 0.028350519950544814,
+      "j": 0.018554758638214066,
+      "f": 0.038146281262875566
+    },
+    "hard": {
+      "n": 300,
+      "jf": 0.028538250980211104,
+      "j": 0.01680893551398994,
+      "f": 0.04026756644643227
+    },
+    "lapa": {
+      "n": 300,
+      "jf": 0.023537627790097382,
+      "j": 0.014860813482233842,
+      "f": 0.03221444209796092
+    },
+    "normal": {
+      "n": 700,
+      "jf": 0.02620739572621036,
+      "j": 0.01771984919603288,
+      "f": 0.03469494225638784
+    }
+  },
+  "checkpoint_sha256_after": "aa91314c16d5cc839ed80c107afaa5eecc388a551cfc9833a65f4bca8a3bbb9e",
+  "checkpoint_unchanged": true
+}

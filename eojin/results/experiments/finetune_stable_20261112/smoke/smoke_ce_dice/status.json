@@ -1,0 +1,18 @@
+{
+  "name": "smoke_ce_dice",
+  "state": "finished",
+  "started_utc": "2026-11-11T23:41:06.664540+00:00",
+  "epoch": 2,
+  "best": {
+    "jf": 0.8686467543247954,
+    "j": 0.9346579224013774,
+    "f": 0.8026355862482136,
+    "epoch": 2
+  },
+  "updated_utc": "2026-11-11T23:41:25.059301+00:00",
+  "stop_reason": "completed",
+  "beats_start": true,
+  "minutes": 0.30658557415008547,
+  "optimizer_step_at_start": 55978.0,
+  "finished_utc": "2026-11-11T23:41:25.059521+00:00"
+}

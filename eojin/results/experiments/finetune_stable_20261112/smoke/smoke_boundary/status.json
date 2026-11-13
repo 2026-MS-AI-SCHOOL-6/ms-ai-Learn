@@ -1,0 +1,18 @@
+{
+  "name": "smoke_boundary",
+  "state": "finished",
+  "started_utc": "2026-11-11T23:41:28.793710+00:00",
+  "epoch": 2,
+  "best": {
+    "jf": 0.8697271293603797,
+    "j": 0.9349164236627375,
+    "f": 0.8045378350580217,
+    "epoch": 2
+  },
+  "updated_utc": "2026-11-11T23:41:46.697038+00:00",
+  "stop_reason": "completed",
+  "beats_start": true,
+  "minutes": 0.29839454491933187,
+  "optimizer_step_at_start": 55978.0,
+  "finished_utc": "2026-11-11T23:41:46.697257+00:00"
+}

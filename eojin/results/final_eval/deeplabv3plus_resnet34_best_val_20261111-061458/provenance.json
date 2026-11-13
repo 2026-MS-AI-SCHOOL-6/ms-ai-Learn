@@ -1,0 +1,56 @@
+{
+  "made_utc": "2026-11-11T06:15:17.223354+00:00",
+  "command": "/anaconda/envs/ML/bin/python final_test_eval.py --split val",
+  "split": "val",
+  "n": 1000,
+  "jf": 0.8408829325520546,
+  "j": 0.914336468911781,
+  "f": 0.7674293961923281,
+  "checkpoint": "/home/azureuser/workspace/hairseg_project/runs/deeplabv3plus_full_20261111/checkpoints/best.pt",
+  "checkpoint_epoch": 30,
+  "checkpoint_sha256_before": "b3f1fbb70210bb48e0413f0f2a7b1c9bef27fe5a19d6c9057cbbe12fe85195c8",
+  "checkpoint_sha256_after": "b3f1fbb70210bb48e0413f0f2a7b1c9bef27fe5a19d6c9057cbbe12fe85195c8",
+  "checkpoint_unchanged": true,
+  "model_weights_sha256_before": "80a3d2a1c5110d4a7d14d25836b3614547ac01973cb31e8be9284986bc0224e4",
+  "model_weights_sha256_after": "80a3d2a1c5110d4a7d14d25836b3614547ac01973cb31e8be9284986bc0224e4",
+  "model_weights_unchanged": true,
+  "logged_best_validation_jf": 0.8408877317137738,
+  "official_data_check_passed": true,
+  "prediction_rule": "argmax(logits) == 2",
+  "preprocessing": "RGB/255, ImageNet mean/std, no resize, no augmentation",
+  "labels": "hairseg",
+  "ignore_index": 255,
+  "metric_version": "jf3-v1",
+  "metric_module_version": "2.0.0",
+  "boundary_tolerance_px": 3,
+  "batch_size": 4,
+  "amp": "fp16",
+  "subgroups": {
+    "celebamask-hq": {
+      "n": 700,
+      "jf": 0.8307332478807987,
+      "j": 0.9142746499609906,
+      "f": 0.7471918458006067
+    },
+    "hard": {
+      "n": 300,
+      "jf": 0.810331639267572,
+      "j": 0.8997531292761848,
+      "f": 0.7209101492589592
+    },
+    "lapa": {
+      "n": 300,
+      "jf": 0.8645655301183183,
+      "j": 0.9144807131302919,
+      "f": 0.8146503471063447
+    },
+    "normal": {
+      "n": 700,
+      "jf": 0.85397634395969,
+      "j": 0.9205864716127509,
+      "f": 0.7873662163066292
+    }
+  },
+  "validation_reproduction_difference": 4.799161719248879e-06,
+  "validation_reproduced": true
+}

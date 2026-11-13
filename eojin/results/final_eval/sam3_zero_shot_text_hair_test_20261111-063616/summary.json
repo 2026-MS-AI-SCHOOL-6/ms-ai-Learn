@@ -1,0 +1,25 @@
+{
+ "name": "sam3_zero_shot_text_hair_test",
+ "made": "2026-11-11 07:25",
+ "module_version": "2.0.0",
+ "metric_version": "jf3-v1",
+ "tolerance_px": 3,
+ "jf": 0.7779333942373714,
+ "j": 0.8670415106410638,
+ "f": 0.6888252778336789,
+ "n": 1000,
+ "datasets": [
+  {
+   "name": "hairseg-test",
+   "n": 1000,
+   "jf": 0.7779333942373714,
+   "j": 0.8670415106410638,
+   "f": 0.6888252778336789,
+   "labels": "hairseg",
+   "warning": null
+  }
+ ],
+ "n_errors": 0,
+ "run_dir": "/home/azureuser/workspace/hairseg_project/final_eval/sam3_zero_shot_text_hair_test_20261111-063616",
+ "sec_per_image": 2.9586254639239598
+}

@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HairSeg 종합 보고서</title>
+<script>try{var t=localStorage.getItem("hairseg-comp-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style>
+:root{
+  --bg:#f6f5f2;--surface:#ffffff;--surface-2:#f0efeb;--border:#e2e0da;
+  --ink:#0b0b0b;--ink-2:#52514e;--ink-3:#7a7974;
+  --accent:#1baf7a;--dl:#2a78d6;--upp:#eb6834;--final:#1baf7a;--sam:#6250d6;
+  --warn-bg:#fff6e0;--warn-ink:#7a5200;--fact:#e6f4ee;--fact-ink:#0e6b49;--hyp:#fdeee6;--hyp-ink:#8a3a12;--idea:#ecebfb;--idea-ink:#3d2fa8;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121211;--surface:#1a1a19;--surface-2:#232321;--border:#33332f;
+  --ink:#f0efec;--ink-2:#c3c2b7;--ink-3:#93928a;
+  --warn-bg:#3a2f12;--warn-ink:#f2d08a;--fact:#14322a;--fact-ink:#8fe0bf;--hyp:#3a2116;--hyp-ink:#f3b08f;--idea:#25213f;--idea-ink:#c2bbf5;
+  --shadow:none;color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#121211;--surface:#1a1a19;--surface-2:#232321;--border:#33332f;
+  --ink:#f0efec;--ink-2:#c3c2b7;--ink-3:#93928a;
+  --warn-bg:#3a2f12;--warn-ink:#f2d08a;--fact:#14322a;--fact-ink:#8fe0bf;--hyp:#3a2116;--hyp-ink:#f3b08f;--idea:#25213f;--idea-ink:#c2bbf5;
+  --shadow:none;color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+a{color:var(--dl)}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 16px;border-right:1px solid var(--border);background:var(--surface)}
+nav .brand{font-weight:700;font-size:15px;margin-bottom:2px}
+nav .sub{font-size:12px;color:var(--ink-3);margin-bottom:18px}
+nav a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink-2);text-decoration:none;font-size:13.5px}
+nav a:hover{background:var(--surface-2);color:var(--ink)}
+nav button{margin-top:18px;width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--ink);cursor:pointer;font:inherit;font-size:13px}
+main{padding:28px 36px 80px;max-width:1180px}
+header.hero h1{font-size:26px;line-height:1.3;margin:4px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.lede{color:var(--ink-2);max-width:880px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink-2)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 8px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.kpi .l{font-size:12.5px;color:var(--ink-3)}
+.kpi .v{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:4px}
+.kpi .s{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.meter{height:8px;border-radius:4px;background:var(--surface-2);margin-top:10px;position:relative;overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--final)}
+.meter b{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+section{margin-top:44px;scroll-margin-top:16px}
+section>h2{font-size:21px;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+section>h2 .k{font-size:13px;color:var(--ink-3);font-weight:600}
+section>.intro{color:var(--ink-2);margin:0 0 16px;max-width:900px}
+h3{font-size:16px;margin:22px 0 8px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fig{background:#fff;border-radius:10px;padding:6px;border:1px solid var(--border)}
+.fig img{width:100%;height:auto;display:block}
+.cap{font-size:12.5px;color:var(--ink-3);margin-top:6px}
+.tbl{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--ink-3);font-weight:600;background:var(--surface-2);white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.hl td{background:color-mix(in srgb,var(--final) 12%,transparent);font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px}
+.t-fact{background:var(--fact);color:var(--fact-ink)}.t-hyp{background:var(--hyp);color:var(--hyp-ink)}.t-idea{background:var(--idea);color:var(--idea-ink)}
+.note{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 14px;font-size:13.5px;margin:10px 0}
+ul.clean{padding-left:18px;margin:6px 0}ul.clean li{margin:4px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.tabs button{border:1px solid var(--border);background:var(--surface);color:var(--ink-2);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.case{margin-bottom:16px}
+.case .fig{padding:4px}
+.case p{margin:6px 2px 0;font-size:13.5px;color:var(--ink-2)}
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink-2);margin:4px 0 10px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.prio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.prio .card h4{margin:0 0 6px;font-size:15px}
+.prio .rank{font-size:12px;font-weight:700;color:var(--final)}
+footer{margin-top:60px;font-size:12.5px;color:var(--ink-3)}
+code{font-size:12.5px;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border)}
+  nav .links{display:flex;flex-wrap:wrap;gap:4px}
+  main{padding:20px 16px 60px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2,.prio{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">HairSeg 종합 보고서</div>
+  <div class="sub">hairseg-v1-10k · 2026-11-12</div>
+  <div class="links">
+  <a href="#summary">★ 핵심 요약</a>
+  <a href="#overview">A 프로젝트 개요</a>
+  <a href="#data">B 데이터셋</a>
+  <a href="#env">C 환경·모델</a>
+  <a href="#results">D 전체 결과 비교</a>
+  <a href="#overnight">E 야간 자동 실험</a>
+  <a href="#errors">F 오류 분석</a>
+  <a href="#cases">F′ 사례 비교</a>
+  <a href="#strategy">H 개선 전략</a>
+  <a href="#repro">I 출처·재현</a>
+  </div>
+  <button id="themeBtn" type="button">다크 / 라이트 전환</button>
+</nav>
+<main>
+
+<header class="hero" id="summary">
+  <div class="eyebrow">Hair Segmentation · Comprehensive Technical Report</div>
+  <h1>최고 성능은 U-Net++ 70% + DeepLabV3+ 30% + flip TTA + 임계값 0.55 파이프라인, Test J&amp;F 0.8619 — 목표 0.90까지 0.038 부족</h1>
+  <p class="lede">프로젝트 시작부터 11월 11일 야간 자동 실험까지 기록된 결과를 모두 모았습니다. 새 학습이나 추론은 하지 않았고, 저장된 로그·CSV·예측 마스크만 분석했습니다. 수치마다 <b>[Val]</b>(Validation 1,000장) 또는 <b>[Test]</b>(Test 1,000장)를 붙였으며, 측정하지 않은 값은 "—"로 두었습니다.</p>
+  <div class="chips"><span class="chip">Train 8,000 · Val 1,000 · Test 1,000</span><span class="chip">512×512</span><span class="chip">Tesla T4 16 GB</span><span class="chip">공식 채점 jf3-v1 · 경계 ±3 px</span><span class="chip">seed 2026 단일 실행</span></div>
+  <div class="kpis">
+    <div class="kpi"><div class="l">최고 Test J&amp;F (최종 파이프라인)</div><div class="v">0.8619</div><div class="s">95% CI 0.8565–0.8672 · [Val] 0.8541</div>
+      <div class="meter" aria-label="목표 대비"><i style="width:86.19%"></i><b style="left:90%"></b></div></div>
+    <div class="kpi"><div class="l">목표 0.90까지 남은 격차</div><div class="v">−0.0381</div><div class="s">J&amp;F ≥ 0.90 이미지 39.2%</div></div>
+    <div class="kpi"><div class="l">J vs F [Test, 최종]</div><div class="v">0.921 / 0.803</div><div class="s">격차의 대부분은 경계 F</div></div>
+    <div class="kpi"><div class="l">Fine-tuning 5회</div><div class="v">0 / 5 개선</div><div class="s">최고 [Val] 0.8484 &lt; 시작 0.8489</div></div>
+  </div>
+  <div class="card">
+    <ul class="clean">
+      <li><span class="tag t-fact">사실</span>단일 모델 최고는 <b>U-Net++ ResNet34</b>(Epoch 28): [Test] 0.8560. 최종 파이프라인은 여기서 <b>+0.0059 (95% CI +0.0044 ~ +0.0074)</b>, 이미지 630장 개선 / 370장 악화.</li>
+      <li><span class="tag t-fact">사실</span>J≥0.90 이미지는 78%인데 F≥0.90 이미지는 23.9%. J를 고정하면 F가 약 0.879(+0.076)가 되어야 0.90 도달.</li>
+      <li><span class="tag t-fact">사실</span>개선 비용: 추론 53.2 ms/장 vs U-Net++ 단독 16.9 ms/장(약 3.1배). 가는 머리카락 재현율은 0.536 → 0.487로 감소.</li>
+      <li><span class="tag t-fact">사실</span>Train의 CelebAMask-HQ 5,600장은 전부 hard 사례. 태그 없는 CelebA 사진은 Train에 0장, Val/Test에는 각 400장.</li>
+    </ul>
+  </div>
+</header>
+
+<section id="overview">
+  <h2><span class="k">A</span>프로젝트 개요</h2>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">목적과 MIRO 활용</h3>
+      <ul class="clean">
+        <li>팀 공용 <code>hairseg-v1-10k</code>로 머리카락을 픽셀 단위로 분리하고 공식 채점 <b>Test J&amp;F 0.90</b> 달성.</li>
+        <li>데이터셋은 원래 SAM3 추가 학습용으로 만든 부분집합(README). 이번에는 SAM3를 Zero-shot 기준선으로만 사용.</li>
+        <li>활용처(기존 보고서 기준): 헤어 컬러 시뮬레이션, 가상 헤어스타일 합성, 인물 배경 분리·보정.</li>
+      </ul>
+      <div class="note">프로젝트·데이터 폴더에서 MIRO 서비스 요구사항 문서(해상도·지연 시간·기능)를 찾지 못했습니다. 서비스 위험 분석은 위 활용처를 전제로 하며, 실제 사양 확인이 필요합니다.</div>
+    </div>
+    <div class="card"><h3 style="margin-top:0">지표의 의미</h3>
+      <ul class="clean">
+        <li><b>J</b>: 머리카락 IoU(무시 라벨 255 제외). 넓은 내부가 좌우하므로 윤곽 오류에 둔감.</li>
+        <li><b>F</b>: 경계 F1, ±3 px. 머리 크기(약 426 px)의 약 0.7%. 무시 영역·사진 테두리 4 px 안 윤곽은 제외.</li>
+        <li><b>J&amp;F</b>: 이미지별 (J+F)/2의 1,000장 평균.</li>
+        <li>0.90 = 윤곽 대부분이 실제 머리선에서 3 px 안에 있고 IoU도 높은 수준.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <h2><span class="k">B</span>데이터셋</h2>
+  <p class="intro">출처: CelebAMask-HQ 70% · LaPa 30%(사람이 그린 라벨, 비상업 연구용). 머리 중심 1.2배 정사각형 크롭 → 512 px 축소. 마스크 0 배경 / 1 얼굴(안경·수염 포함) / 2 머리카락 / 255 무시.</p>
+  <div class="card tbl"><table>
+    <thead><tr><th></th><th class="n">Train</th><th class="n">Val</th><th class="n">Test</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><td>합계</td><td class="n">8,000</td><td class="n">1,000</td><td class="n">1,000</td><td>사람(person) 단위 분할, 근접 중복 검사 통과(D1–D3)</td></tr>
+      <tr><td>CelebAMask-HQ / LaPa</td><td class="n">5,600 / 2,400</td><td class="n">700 / 300</td><td class="n">700 / 300</td><td>무시 영역 평균: CelebA 25%, LaPa 12%</td></tr>
+      <tr><td>hard(태그 1개 이상)</td><td class="n">5,600 (70%)</td><td class="n">300 (30%)</td><td class="n">300 (30%)</td><td><b>Train의 CelebA는 전부 hard</b>, LaPa는 태그 없음</td></tr>
+      <tr><td>옆얼굴 / M자·탈모 / 안경 / 앞머리 / 수염</td><td class="n">1,507 / 2,107 / 997 / 1,753 / 1,234</td><td class="n">88 / 93 / 46 / 106 / 63</td><td class="n">82 / 108 / 51 / 94 / 62</td><td>태그는 CelebA 속성(오류 있음)</td></tr>
+    </tbody></table></div>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">전처리·증강</h3>
+      <ul class="clean"><li>RGB/255 → ImageNet 정규화, 리사이즈 없음, 평가 시 증강 없음</li>
+      <li>학습: 좌우 반전 50%, 회전 ±10°, 이동 ±5%, 스케일 0.9–1.1, 밝기·대비·채도 ±15%, 색조 ±0.03, 블러 10%, 노이즈 10% (이미지·Epoch·seed로 결정되는 재현 가능 계획)</li></ul></div>
+    <div class="card"><h3 style="margin-top:0">누수 가능성과 한계</h3>
+      <ul class="clean">
+        <li><span class="tag t-fact">사실</span>야간 실험의 모든 선택은 Val로만, Test는 최종 1회.</li>
+        <li><span class="tag t-hyp">가설</span>Test는 이전 모델 비교에서 여러 번 봤으므로 연구 방향 결정에 간접 반영됐을 수 있음(영향은 작을 것).</li>
+        <li><span class="tag t-fact">사실</span>Test가 모든 모델에서 Val보다 약 0.007–0.008 높음 → 분할 난이도 차이로 해석.</li>
+        <li><span class="tag t-fact">사실</span>모자 제외, 이진 라벨(반투명 잔머리 표현 불가), 원본 <code>/mnt/hairseg-v1</code> 미마운트.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="env">
+  <h2><span class="k">C</span>학습 환경과 모델</h2>
+  <div class="grid2">
+    <div class="card tbl"><table><tbody>
+      <tr><th>머신</th><td>Azure ML Compute Instance "eojin", Ubuntu 22.04, CPU 4코어, RAM 27 GiB</td></tr>
+      <tr><th>GPU</th><td>Tesla T4 16 GB (CUDA 13.0 드라이버, bf16·Flash Attention 미지원)</td></tr>
+      <tr><th>SW</th><td>Python 3.12.16 · torch 2.10.0+cu128 · smp 0.6.0 · timm 1.0.31 · OpenCV 4.11</td></tr>
+      <tr><th>공통 설정</th><td>30 Epoch · batch 4 · fp16 · seed 2026 · BN 통계 고정 · 3클래스</td></tr>
+      <tr><th>Loss</th><td>CE ×1 + soft Dice ×1 (255 제외)</td></tr>
+      <tr><th>Optimizer</th><td>AdamW lr 1e-4, wd 1e-4 · Cosine T_max 30, eta_min 1e-6</td></tr>
+    </tbody></table></div>
+    <div class="card tbl"><table>
+      <thead><tr><th>모델</th><th class="n">학습 시간</th><th class="n">Epoch당</th><th class="n">학습 GPU</th><th>구조</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dot" style="background:var(--dl)"></span>DeepLabV3+ R34</td><td class="n">3.04 h</td><td class="n">≈ 6.0 분</td><td class="n">1.20 GiB</td><td>ASPP + 1/4 해상도 디코더</td></tr>
+        <tr><td><span class="dot" style="background:var(--upp)"></span>U-Net++ R34</td><td class="n">4.26 h</td><td class="n">≈ 8.4 분</td><td class="n">2.92 GiB</td><td>중첩 skip, 전 해상도 출력</td></tr>
+        <tr><td><span class="dot" style="background:var(--sam)"></span>SAM3 Zero-shot</td><td class="n">학습 없음</td><td class="n">평가 ≈ 49 분</td><td class="n">7.74 GiB</td><td>텍스트 "hair", 1008 px, bf16</td></tr>
+        <tr><td>Fine-tuning (각)</td><td class="n">≈ 34 분</td><td class="n">≈ 8.4 분</td><td class="n">2.60 GiB</td><td>U-Net++ best.pt에서 4 Epoch</td></tr>
+      </tbody></table>
+      <div class="cap">두 학습 모델은 인코더·설정이 같고 디코더만 다름. 학습 전(무작위 디코더) Test J&amp;F: DL 0.000, U-Net++ 0.027.</div></div>
+  </div>
+  <div class="grid2">
+    <div><div class="fig"><img src="assets/charts/c02_train_loss.png" alt="Train loss curves"></div><div class="cap">Train Loss. <b>Validation Loss는 기록되지 않았습니다</b>(epochs.csv에 Val J/F/J&amp;F만 존재).</div></div>
+    <div><div class="fig"><img src="assets/charts/c03_val_curves.png" alt="Validation curves"></div><div class="cap">Epoch별 [Val] J&amp;F·J·F. ★ = best.pt (DL Epoch 30, U-Net++ Epoch 28). Epoch 20 이후 평탄.</div></div>
+  </div>
+</section>
+
+<section id="results">
+  <h2><span class="k">D</span>전체 실험 결과 비교</h2>
+  <p class="intro">공식 jf3-v1, 각 분할 1,000장 평균. 추론 시간 (e) = 공식 evaluate() Test 경과 시간/장, (g) = 순수 GPU forward/장(야간 1단계 측정).</p>
+  <div class="card tbl"><table>
+    <thead><tr><th>모델 / 파이프라인</th><th class="n">Val J</th><th class="n">Val F</th><th class="n">Val J&amp;F</th><th class="n">Test J</th><th class="n">Test F</th><th class="n">Test J&amp;F</th><th class="n">최고 Epoch</th><th class="n">학습</th><th class="n">추론 ms</th><th>설정</th></tr></thead>
+    <tbody>
+      <tr><td><span class="dot" style="background:var(--sam)"></span>SAM3 Zero-shot</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0.8670</td><td class="n">0.6888</td><td class="n">0.7779</td><td class="n">—</td><td class="n">0</td><td class="n">2,958.6 (e)</td><td>"hair", conf 0.5</td></tr>
+      <tr><td>DeepLabV3+ 학습 전</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0.0000</td><td class="n">0.0000</td><td class="n">0.0000</td><td class="n">0</td><td class="n">0</td><td class="n">12.4 (e)</td><td>무작위 디코더</td></tr>
+      <tr><td>U-Net++ 학습 전</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0.0174</td><td class="n">0.0364</td><td class="n">0.0269</td><td class="n">0</td><td class="n">0</td><td class="n">18.9 (e)</td><td>무작위 디코더</td></tr>
+      <tr><td><span class="dot" style="background:var(--dl)"></span>DeepLabV3+ R34</td><td class="n">0.9143</td><td class="n">0.7674</td><td class="n">0.8409</td><td class="n">0.9152</td><td class="n">0.7826</td><td class="n">0.8489</td><td class="n">30/30</td><td class="n">3.04 h</td><td class="n">9.8 (e) · 8.5 (g)</td><td>argmax</td></tr>
+      <tr><td><span class="dot" style="background:var(--upp)"></span>U-Net++ R34</td><td class="n">0.9168</td><td class="n">0.7810</td><td class="n">0.8489</td><td class="n">0.9174</td><td class="n">0.7946</td><td class="n">0.8560</td><td class="n">28/30</td><td class="n">4.26 h</td><td class="n">16.9 (e) · 16.3 (g)</td><td>argmax</td></tr>
+      <tr><td>U-Net++ + flip TTA</td><td class="n">0.9186</td><td class="n">0.7854</td><td class="n">0.8520</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0</td><td class="n">32.5 (g)</td><td>2 forward</td></tr>
+      <tr><td>U-Net++×0.7 + DL×0.3 + flip</td><td class="n">0.9197</td><td class="n">0.7868</td><td class="n">0.8533</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0</td><td class="n">48.8 (g)</td><td>4 forward</td></tr>
+      <tr class="hl"><td><span class="dot" style="background:var(--final)"></span>최종: 위 + 임계값 0.55</td><td class="n">0.9201</td><td class="n">0.7881</td><td class="n">0.8541</td><td class="n">0.9212</td><td class="n">0.8026</td><td class="n">0.8619</td><td class="n">—</td><td class="n">0</td><td class="n">53.2 (e) · 48.8 (g)</td><td>p(hair) &gt; 0.55</td></tr>
+      <tr><td>최종 + 구멍 메우기 &lt;200 (기각)</td><td class="n">0.9202</td><td class="n">0.7886</td><td class="n">0.8544</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0</td><td class="n">+0.78 (g)</td><td>+0.0002 &lt; 기준 0.0003</td></tr>
+      <tr><td>ft01 BW α4 r3 lr3e-5</td><td class="n">0.9145</td><td class="n">0.7799</td><td class="n">0.8472</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">2/4</td><td class="n">34 분</td><td class="n">—</td><td>경계 가중 CE+Dice</td></tr>
+      <tr><td>ft02 CE+Dice lr3e-5</td><td class="n">0.9157</td><td class="n">0.7811</td><td class="n">0.8484</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">2/4</td><td class="n">34 분</td><td class="n">—</td><td>원래 Loss</td></tr>
+      <tr><td>ft03 BW α10 r3 lr3e-5</td><td class="n">0.9141</td><td class="n">0.7773</td><td class="n">0.8457</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">4/4</td><td class="n">34 분</td><td class="n">—</td><td>가중 강화</td></tr>
+      <tr><td>ft04 BW α4 r3 lr6e-5</td><td class="n">0.9116</td><td class="n">0.7724</td><td class="n">0.8420</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">2/4</td><td class="n">34 분</td><td class="n">—</td><td>lr 2배</td></tr>
+      <tr><td>ft05 BW α4 r5 lr3e-5</td><td class="n">0.9149</td><td class="n">0.7809</td><td class="n">0.8479</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">2/4</td><td class="n">34 분</td><td class="n">—</td><td>띠 5 px</td></tr>
+    </tbody></table>
+    <div class="cap">Fine-tuning Val 수치는 각 실험 최고 Epoch 값이며, 시작 모델(0.8489)보다 낮아 best.pt로 저장되지 않음. Test는 프로토콜상 미평가. Test J&amp;F 이미지 bootstrap 95% CI: SAM3 0.7711–0.7847 · DL 0.8432–0.8543 · U-Net++ 0.8505–0.8613 · 최종 0.8565–0.8672. seed 변동은 미반영.</div>
+  </div>
+  <div class="fig"><img src="assets/charts/c01_model_scores.png" alt="Model scores"></div>
+  <div class="cap">모델별 J·F·J&amp;F. 왼쪽 Validation, 오른쪽 Test. 점선 = 목표 0.90.</div>
+  <h3>정확도와 추론 비용</h3>
+  <div class="grid2">
+    <div class="fig"><img src="assets/charts/c08_cost_accuracy.png" alt="Accuracy vs cost"></div>
+    <div class="card"><ul class="clean">
+      <li><span class="tag t-fact">사실</span>U-Net++ 단독 → 최종: 시간 약 3.1배(16.9 → 53.2 ms/장), Test J&amp;F +0.0059.</li>
+      <li><span class="tag t-fact">사실</span>DL → U-Net++: 시간 약 1.7배, +0.0071.</li>
+      <li><span class="tag t-fact">사실</span>SAM3는 학습 모델보다 약 55–300배 느리고 0.07–0.08 낮음(T4, bf16, Flash Attention 없음).</li>
+      <li><span class="tag t-idea">제안</span>서비스 지연 한도가 정해지면, flip TTA만 쓰는 U-Net++(2 forward, [Val] 0.8520)도 후보로 비교할 가치가 있음(Test 미측정).</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="overnight">
+  <h2><span class="k">E</span>야간 자동 실험 (11-11 13:48–16:57 UTC, 3.14 h)</h2>
+  <p class="intro">사전 점검 → 1단계: 학습 없는 개선(Val, 33개 설정) → 2단계: U-Net++ Fine-tuning 5회(Val) → 최종 선택(Val) → Test 1회 → 보고서·백업(SHA256 검증). 단계마다 Val J&amp;F +0.0003 이상일 때만 채택.</p>
+  <div class="grid2">
+    <div><div class="fig"><img src="assets/charts/c05_stage1_steps.png" alt="Stage 1 steps"></div><div class="cap">단계별 [Val] J&amp;F와 forward 수·GPU 시간.</div></div>
+    <div class="card">
+      <h3 style="margin-top:0">1–4. Ensemble·TTA·임계값·후처리</h3>
+      <ul class="clean">
+        <li><span class="tag t-fact">사실</span>가장 큰 개선은 flip TTA(+0.0031). 앙상블 추가 효과는 +0.0013.</li>
+        <li><span class="tag t-fact">사실</span>U-Net++와 DL의 이미지별 J&amp;F 상관 0.933 [Test] → 같은 R34 인코더라 틀리는 곳이 거의 같음.</li>
+        <li><span class="tag t-fact">사실</span>가중치 0.5–0.9(flip 포함) 차이 0.0007 이내의 평평한 봉우리, 0.7이 최고(0.85328). 0.6/0.8과 차이는 표본 잡음 수준.</li>
+        <li><span class="tag t-fact">사실</span>임계값 0.50 → 0.55: +0.0009 (J +0.0003, F +0.0014). FP율 4.39% → 3.78%, FN율 3.49% → 3.64% [Test, U-Net++ → 최종].</li>
+        <li><span class="tag t-fact">사실</span>후처리: 작은 조각 제거는 모두 감소, 구멍 메우기 최고 +0.0002 → 기각. 오류가 조각·구멍이 아니라 윤곽의 수 px 어긋남이기 때문.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fig" style="margin-top:6px"><img src="assets/charts/c06_stage1_sweeps.png" alt="Stage 1 sweeps"></div>
+  <div class="cap">왼쪽: 앙상블 가중치 탐색 · 가운데: 임계값(0.50 대비 Δ) · 오른쪽: 후처리(채택 기준선 +0.0003).</div>
+
+  <h3>5. Fine-tuning 5회</h3>
+  <div class="fig"><img src="assets/charts/c04_finetune.png" alt="Fine-tuning"></div>
+  <div class="cap">왼쪽: Epoch별 [Val] J&amp;F(0 = 시작 체크포인트). 오른쪽: 각 실험 최고 Epoch에서 출처·난이도별 시작 대비 Δ(이 보고서에서 per_image.csv로 계산).</div>
+  <div class="card tbl" style="margin-top:12px"><table>
+    <thead><tr><th>실험</th><th class="n">α</th><th class="n">r</th><th class="n">lr</th><th>Val J&amp;F (Epoch 1→4)</th><th class="n">최고</th><th class="n">Δ vs 시작</th><th class="n">Δ 95% CI</th><th class="n">개선/악화</th></tr></thead>
+    <tbody>
+      <tr><td>ft01 경계 가중</td><td class="n">4</td><td class="n">3</td><td class="n">3e-5</td><td>0.8451 · 0.8472 · 0.8389 · 0.8457</td><td class="n">0.8472</td><td class="n">−0.0017</td><td class="n">−0.0032 ~ −0.0002</td><td class="n">469/531</td></tr>
+      <tr><td>ft02 CE+Dice</td><td class="n">0</td><td class="n">—</td><td class="n">3e-5</td><td>0.8442 · 0.8484 · 0.8407 · 0.8466</td><td class="n">0.8484</td><td class="n">−0.0004</td><td class="n">−0.0018 ~ +0.0009</td><td class="n">500/500</td></tr>
+      <tr><td>ft03 경계 가중</td><td class="n">10</td><td class="n">3</td><td class="n">3e-5</td><td>0.8430 · 0.8451 · 0.8353 · 0.8457</td><td class="n">0.8457</td><td class="n">−0.0031</td><td class="n">−0.0047 ~ −0.0017</td><td class="n">438/562</td></tr>
+      <tr><td>ft04 경계 가중</td><td class="n">4</td><td class="n">3</td><td class="n">6e-5</td><td>0.8347 · 0.8420 · 0.8323 · 0.8400</td><td class="n">0.8420</td><td class="n">−0.0069</td><td class="n">−0.0090 ~ −0.0049</td><td class="n">407/593</td></tr>
+      <tr><td>ft05 경계 가중</td><td class="n">4</td><td class="n">5</td><td class="n">3e-5</td><td>0.8456 · 0.8479 · 0.8396 · 0.8470</td><td class="n">0.8479</td><td class="n">−0.0009</td><td class="n">−0.0024 ~ +0.0005</td><td class="n">480/520</td></tr>
+    </tbody></table></div>
+
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">6. 개선되지 않은 원인 — 확인된 사실</h3>
+      <ul class="clean">
+        <li><span class="tag t-fact">사실</span><b>Loss를 바꾸지 않은 ft02도 실패</b> → 재시작 절차 자체가 성능을 먼저 떨어뜨림.</li>
+        <li><span class="tag t-fact">사실</span>재시작 lr 3e-5/6e-5는 원 학습 Epoch 28(3.4e-6)·30(1.27e-6)보다 9–47배, 워밍업 없음.</li>
+        <li><span class="tag t-fact">사실</span>옵티마이저 상태 미로드(새 AdamW).</li>
+        <li><span class="tag t-fact">사실</span>5개 모두 Epoch 1에 즉시 하락(−0.0033 ~ −0.0142), lr이 큰 ft04가 최대.</li>
+        <li><span class="tag t-fact">사실</span>모두 Epoch 3에 동시 하락(같은 데이터 순서·증강을 봄).</li>
+        <li><span class="tag t-fact">사실</span>종료 시 lr 2.39e-5 — cosine 후반(작은 lr)을 보지 못함.</li>
+        <li><span class="tag t-fact">사실</span>LaPa가 모든 실험에서 가장 크게 하락, hard 그룹은 ft01·02·05에서 +0.001 ~ +0.002.</li>
+      </ul></div>
+    <div class="card"><h3 style="margin-top:0">가설 (검증 안 됨)</h3>
+      <ul class="clean">
+        <li><span class="tag t-hyp">H1</span>높은 lr·워밍업 없음·옵티마이저 초기화로 수렴점에서 밀려나는 효과가 Loss 효과보다 컸다.</li>
+        <li><span class="tag t-hyp">H2</span>4 Epoch로는 다시 수렴하기 부족했다.</li>
+        <li><span class="tag t-hyp">H3</span>Train(CelebA 전부 hard) 분포 쪽으로 더 맞춰져 LaPa·보통 사례가 악화됐다.</li>
+        <li><span class="tag t-hyp">H4</span>라벨 경계가 부정확하다면 경계 가중은 라벨 잡음을 강조한다(α10 &lt; α4).</li>
+        <li><span class="tag t-hyp">H5</span>실험 간 차이 일부는 seed 잡음일 수 있음(seed 변동 미측정).</li>
+      </ul>
+      <h3>7. Early Stopping</h3>
+      <p style="margin:0;color:var(--ink-2)"><code>best_jf</code>를 시작 모델 Val(0.84887)로 초기화 → 어떤 Epoch도 넘지 못해 Epoch 1부터 카운트 → patience 4로 Epoch 4 종료. 과적합 신호가 아니라 "4 Epoch 연속 시작점 미달"을 뜻합니다.</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">8. 최종 선택 과정</h3>
+      <ol style="margin:0;padding-left:18px">
+        <li>후보 A: 1단계 결과(Val 0.85414, 공식 evaluate()로 재확인, 캐시와 차이 0)</li>
+        <li>후보 B: 시작점을 넘은 Fine-tuning 모델 → <b>없음</b></li>
+        <li>Val 최고 A 선택 → Test 1회(64 s)</li>
+      </ol></div>
+    <div class="card tbl"><h3 style="margin-top:0">9. Test 짝 비교 (bootstrap 95% CI)</h3><table>
+      <thead><tr><th>비교</th><th class="n">Δ J</th><th class="n">Δ F</th><th class="n">Δ J&amp;F</th><th class="n">개선/악화</th></tr></thead>
+      <tbody>
+        <tr><td>최종 − U-Net++</td><td class="n">+0.0038</td><td class="n">+0.0080</td><td class="n"><b>+0.0059</b><br><span style="font-size:12px;color:var(--ink-3)">+0.0044 ~ +0.0074</span></td><td class="n">630/370</td></tr>
+        <tr><td>최종 − DL</td><td class="n">+0.0060</td><td class="n">+0.0200</td><td class="n">+0.0130<br><span style="font-size:12px;color:var(--ink-3)">+0.0114 ~ +0.0146</span></td><td class="n">749/251</td></tr>
+      </tbody></table></div>
+  </div>
+  <div class="fig"><img src="assets/charts/c07_per_image_delta.png" alt="Per-image change"></div>
+  <div class="cap">이미지별 Δ J&amp;F(최종 − U-Net++) 분포와 이미지별 점수 산점도 [Test].</div>
+</section>
+
+<section id="errors">
+  <h2><span class="k">F</span>정량적 오류 분석 [Test, 저장 마스크 기반]</h2>
+  <p class="intro">저장된 Test 마스크를 공식 채점 함수로 다시 읽어 분석했습니다(기록된 per_image.csv와 최대 1e-6 이내 일치). 부위 구분은 정답 얼굴 bounding box 기준의 근사입니다.</p>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">F가 J보다 낮은 이유</h3>
+      <ul class="clean">
+        <li><span class="tag t-fact">사실</span>틀린 픽셀의 <b>59.6%가 정답 경계 3 px 안</b>(최종).</li>
+        <li><span class="tag t-fact">사실</span>경계 정밀도 0.815 / 재현율 0.794 — 한쪽으로 치우치지 않고 양방향으로 어긋남.</li>
+        <li><span class="tag t-fact">사실</span>머리카락이 클수록 J↑ F↓: 면적 하위 25% J 0.893 / F 0.833, 상위 25% J 0.944 / F 0.785.</li>
+        <li><span class="tag t-fact">사실</span>J는 LaPa·CelebA(보통) 0.925 / 0.926으로 같은데 F는 0.854 / 0.792.</li>
+        <li><span class="tag t-hyp">가설</span>CelebAMask-HQ 라벨 경계의 세밀도·일관성이 낮아 F 상한을 누름(감사 필요).</li>
+      </ul></div>
+    <div><div class="fig"><img src="assets/charts/c10_boundary.png" alt="Boundary analysis"></div></div>
+  </div>
+  <div class="fig"><img src="assets/charts/c11_zones.png" alt="Zone errors"></div>
+  <div class="cap">부위별 오류율(정답 머리카락 픽셀 대비)과 가는 머리카락 재현율(정답 중 7×7 열림 연산으로 사라지는 가는 부분을 예측이 덮은 비율).</div>
+  <div class="card tbl" style="margin-top:12px"><table>
+    <thead><tr><th>부위 [최종]</th><th class="n">정답 머리카락 비중</th><th class="n">오류율</th><th class="n">FN율</th><th class="n">FP율</th><th class="n">전체 오류 중</th></tr></thead>
+    <tbody>
+      <tr><td>정수리</td><td class="n">19.1%</td><td class="n">4.5%</td><td class="n">1.7%</td><td class="n">2.8%</td><td class="n">11.5%</td></tr>
+      <tr><td>이마·앞머리</td><td class="n">34.3%</td><td class="n">6.1%</td><td class="n">3.0%</td><td class="n">3.1%</td><td class="n">28.1%</td></tr>
+      <tr><td>옆머리</td><td class="n">30.8%</td><td class="n">6.9%</td><td class="n">3.6%</td><td class="n">3.3%</td><td class="n">28.6%</td></tr>
+      <tr><td>얼굴 아래(긴 머리 끝)</td><td class="n">5.9%</td><td class="n"><b>12.3%</b></td><td class="n">6.2%</td><td class="n">6.1%</td><td class="n">9.7%</td></tr>
+      <tr><td>얼굴 박스 안(구레나룻·수염 경계)</td><td class="n">10.0%</td><td class="n"><b>16.5%</b></td><td class="n">8.3%</td><td class="n">8.3%</td><td class="n">22.2%</td></tr>
+    </tbody></table>
+    <div class="cap">가는 머리카락 재현율: SAM3 0.174 · DL 0.517 · U-Net++ 0.536 · 최종 0.487 — 최종은 점수가 올랐지만 잔머리는 더 많이 지움.</div></div>
+
+  <h3>조건별 성능</h3>
+  <div class="grid2">
+    <div class="fig"><img src="assets/charts/c09_groups.png" alt="Group scores"></div>
+    <div class="card tbl"><table>
+      <thead><tr><th>그룹 (N)</th><th class="n">DL</th><th class="n">U-Net++</th><th class="n">최종</th><th class="n">최종 J / F</th></tr></thead>
+      <tbody>
+        <tr><td>전체 (1000)</td><td class="n">0.8489</td><td class="n">0.8560</td><td class="n">0.8619</td><td class="n">0.921 / 0.803</td></tr>
+        <tr><td>LaPa (300)</td><td class="n">0.8716</td><td class="n">0.8804</td><td class="n">0.8897</td><td class="n">0.925 / 0.854</td></tr>
+        <tr><td>CelebAMask-HQ (700)</td><td class="n">0.8391</td><td class="n">0.8456</td><td class="n">0.8500</td><td class="n">0.920 / 0.780</td></tr>
+        <tr><td>hard (300)</td><td class="n">0.8248</td><td class="n">0.8339</td><td class="n">0.8380</td><td class="n">0.911 / 0.765</td></tr>
+        <tr><td>앞머리 (94)</td><td class="n">0.8329</td><td class="n">0.8435</td><td class="n">0.8480</td><td class="n">0.936 / 0.760</td></tr>
+        <tr><td>M자·탈모 (108)</td><td class="n">0.8282</td><td class="n">0.8358</td><td class="n">0.8392</td><td class="n">0.886 / 0.792</td></tr>
+        <tr><td>수염 (62)</td><td class="n">0.8156</td><td class="n">0.8266</td><td class="n">0.8305</td><td class="n">0.883 / 0.778</td></tr>
+        <tr><td>안경 (51)</td><td class="n">0.8076</td><td class="n">0.8202</td><td class="n">0.8221</td><td class="n">0.885 / 0.760</td></tr>
+        <tr><td>옆얼굴 (82)</td><td class="n">0.8059</td><td class="n">0.8118</td><td class="n">0.8165</td><td class="n">0.919 / <b>0.715</b></td></tr>
+      </tbody></table>
+      <div class="cap">태그 그룹은 N이 작아 불확실성이 큼. 태그는 CelebA에만 있어 hard/보통 비교에 출처 차이가 섞임(CelebA만: 보통 0.8589 vs hard 0.8380).</div></div>
+  </div>
+</section>
+
+<section id="cases">
+  <h2><span class="k">F′</span>사례 비교: 원본 · 정답 · U-Net++ · 최종</h2>
+  <p class="intro">저장된 Test 마스크로 그렸습니다(새 추론 없음). 사례는 규칙으로 골랐으며 무작위 표본이 아닙니다.</p>
+  <div class="legend-row"><span><span class="sw" style="background:#1baf7a"></span>맞힌 머리카락</span><span><span class="sw" style="background:#e34948"></span>거짓 머리카락(FP)</span><span><span class="sw" style="background:#eda100"></span>놓친 머리카락(FN)</span><span><span class="sw" style="background:#a0a0a0"></span>채점 제외(255)</span></div>
+  <div class="tabs" role="group" aria-label="사례 필터">
+    <button type="button" data-f="all" aria-pressed="true">전체 16</button>
+    <button type="button" data-f="improved" aria-pressed="false">개선 상위</button>
+    <button type="button" data-f="worsened" aria-pressed="false">악화 상위</button>
+    <button type="button" data-f="tag" aria-pressed="false">조건별 최저점</button>
+    <button type="button" data-f="other" aria-pressed="false">출처별 최저·중앙값</button>
+  </div>
+  <div id="caseList"></div>
+
+  <h3>MIRO 서비스에서 문제가 될 수 있는 실패 유형</h3>
+  <div class="card tbl"><table>
+    <thead><tr><th>실패 유형</th><th>근거</th><th>예상 영향(A 활용처 전제)</th></tr></thead>
+    <tbody>
+      <tr><td>모자·장신구를 머리카락으로 인식</td><td>lapa_6542865393_0 (J 0.25), 학습 데이터에 모자 없음</td><td>헤어 컬러 시 모자까지 칠해짐</td></tr>
+      <tr><td>배경과 비슷한 색의 머리</td><td>백금발/흰 배경(19382), 검은 머리/어두운 배경(12074)</td><td>머리 일부 누락 또는 배경 칠함</td></tr>
+      <tr><td>잔머리·머리끝 누락</td><td>가는 머리카락 재현율 0.487</td><td>합성 경계가 잘린 듯 부자연스러움, 헤일로</td></tr>
+      <tr><td>이마선·관자놀이 2–5 px 어긋남</td><td>이마·앞머리 오류 28%, 중앙값 사례</td><td>이마에 색 번짐, 머리선 뜸</td></tr>
+      <tr><td>아주 짧은 머리·탈모 부위</td><td>21255, 29302, M자 그룹 J 0.886</td><td>두피에 색 칠해짐</td></tr>
+      <tr><td>옆얼굴</td><td>그룹 F 0.715</td><td>뒷머리 윤곽 품질 저하</td></tr>
+      <tr><td>학습 분포 밖 입력</td><td>얼굴 중심 512 크롭·실사·1인만 학습/평가</td><td>전신·여러 명·저해상도 셀카는 측정된 적 없음 → 같은 방식 크롭 전처리 필요</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="strategy">
+  <h2><span class="k">H</span>성능 개선 전략</h2>
+  <div class="note">어떤 전략도 0.90 달성을 보장하지 않으며 기대 성능을 수치로 예측하지 않습니다. GPU·시간은 이번 실측값(U-Net++ R34: 2.9 GiB, 8.4 분/Epoch)에서 추정한 값이며 smoke test로 확인이 필요합니다. 상세: <code>NEXT_EXPERIMENTS.md</code></div>
+  <div class="prio">
+    <div class="card"><div class="rank">우선순위 1</div><h4>데이터·마스크 품질 감사 → 분포 맞춘 재학습</h4>
+      <p style="margin:0;font-size:14px;color:var(--ink-2)">Train에 보통 CelebA 0장, 출처 간 F 차이 0.06, 태그 오류, 모자. 감사는 GPU 불필요, 재학습 약 4.3 h. 위험: 원본 데이터 접근(미마운트), 라이선스.</p></div>
+    <div class="card"><div class="rank">우선순위 2</div><h4>더 큰 Encoder의 U-Net++</h4>
+      <p style="margin:0;font-size:14px;color:var(--ink-2)">R34 두 모델의 오류 상관 0.93 → 표현력·다양성 시험. ResNet50 / EfficientNet / ConvNeXt-T(timm). 추정 5–10 GiB, 30 Epoch 6–11 h. 위험: T4 시간·지연 증가.</p></div>
+    <div class="card"><div class="rank">우선순위 3</div><h4>seed 변동 측정 + Boundary Loss 정식 일정 재검증</h4>
+      <p style="margin:0;font-size:14px;color:var(--ink-2)">짧은 재시작 FT가 아닌 30 Epoch 처음부터(또는 옵티마이저 상태·워밍업·작은 lr의 올바른 FT). seed 2–3개. 위험: 라벨 잡음 강조(α10 &lt; α4).</p></div>
+  </div>
+  <div class="card tbl"><table>
+    <thead><tr><th>전략</th><th>현재 문제(근거)</th><th>타당성</th><th>GPU·시간(추정)</th><th>우선순위</th></tr></thead>
+    <tbody>
+      <tr><td>1. 데이터·마스크 품질</td><td>CelebA F 0.780 vs LaPa 0.854, Train 분포 불일치, 모자·태그 오류</td><td><b>높음</b></td><td>감사 CPU / 재학습 2.9 GiB · 4.3 h</td><td><b>P1</b></td></tr>
+      <tr><td>3. 더 큰 Encoder</td><td>오류 상관 0.933, 앙상블 +0.0013</td><td>중상</td><td>5–10 GiB · 6–11 h</td><td><b>P1</b></td></tr>
+      <tr><td>2. Boundary Loss</td><td>격차 대부분이 F, 짧은 FT는 절차 문제로 실패</td><td>중(미검증)</td><td>2.6–2.9 GiB · 1.1–4.3 h/회</td><td><b>P1–P2</b></td></tr>
+      <tr><td>5. Hard Example Mining</td><td>hard 0.838, &lt;0.80 이미지 205장</td><td>중(라벨 오류 강조 위험)</td><td>2.9 GiB · 4.3 h</td><td>P2</td></tr>
+      <tr><td>6. 추가 증강</td><td>저대비 배경·가림·모자 실패</td><td>중</td><td>2.9 GiB · 4.3 h+</td><td>P2</td></tr>
+      <tr><td>7. Ensemble·TTA 최적화</td><td>이미 +0.0053 [Val], 비용 3.1배, 잔머리 손실</td><td>낮음–중(상한 낮음)</td><td>학습 없음 · 30–60 분</td><td>P3</td></tr>
+      <tr><td>4. 고해상도 학습</td><td>±3 px 경계 오류</td><td>낮음: 정답 자체가 512 px, 원본 미마운트</td><td>1024 px ≈ 4배 메모리·시간</td><td>P3</td></tr>
+      <tr><td>공통: 다중 seed</td><td>seed 변동 미측정</td><td>필수(비교 기준)</td><td>2.9 GiB · 4.3 h/seed</td><td><b>P1과 병행</b></td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="repro">
+  <h2><span class="k">I</span>출처와 재현</h2>
+  <div class="card tbl"><table><tbody>
+    <tr><th>학습 기록</th><td><code>runs/{deeplabv3plus,unetplusplus}_full_20261111/</code> (config, epochs.csv, events.jsonl)</td></tr>
+    <tr><th>단일 모델 평가</th><td><code>final_eval/**/summary.json · provenance.json · per_image.csv · masks/</code></td></tr>
+    <tr><th>야간 실험</th><td><code>experiments/overnight_20261111/</code> (SUMMARY.md, run_state.json, stage1/, stage2/, final/, code/, logs/)</td></tr>
+    <tr><th>공식 채점</th><td><code>~/workspace/eval_methods.py</code> (MODULE 2.0.0, METRIC jf3-v1, TOL 3)</td></tr>
+    <tr><th>이 보고서 데이터</th><td><code>assets/data/analysis.json · pixel_per_image.json · cases.json</code></td></tr>
+    <tr><th>기존 보고서</th><td><code>~/hairseg_backup_20261111/report/index.html</code></td></tr>
+  </tbody></table></div>
+  <footer>HairSeg 종합 기술 보고서 · 2026-11-12 · 모든 그림은 assets/에 포함되어 외부 네트워크 없이 열립니다. 수치 표기: [Val] Validation 1,000장, [Test] Test 1,000장, 측정하지 않은 값은 "—".</footer>
+</section>
+</main>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById("themeBtn");
+  btn.addEventListener("click",function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var dark=cur?cur==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var next=dark?"light":"dark";
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem("hairseg-comp-theme",next);}catch(e){}
+  });
+  var CASES=[
+    ["improved","assets/cases/01_improved_celebamask-hq_05847.jpg","개선 1위 (+0.305) · 옆얼굴: U-Net++가 오른쪽 아래 어두운 털·덤불 질감을 머리카락으로 오인 → DL과 평균하고 임계값을 올리자 사라짐."],
+    ["improved","assets/cases/02_improved_lapa_3644716421_1.jpg","개선 2위 · LaPa: U-Net++ 0.613 → 최종 0.828 (DL 단독 0.887)."],
+    ["improved","assets/cases/03_improved_lapa_12721370434_0.jpg","개선 3위 · LaPa: 0.819 → 0.975."],
+    ["improved","assets/cases/04_improved_lapa_5277423614_6.jpg","개선 4위 · LaPa: 0.729 → 0.870."],
+    ["worsened","assets/cases/05_worsened_celebamask-hq_12074.jpg","악화 1위 (−0.192) · 옆얼굴+M자: 어두운 배경과 섞인 뒷머리를 DL(0.599)이 놓쳐 평균 확률이 0.55 아래로 → 큰 FN. 약한 모델의 놓침이 옮겨 옴."],
+    ["worsened","assets/cases/06_worsened_lapa_2124885965_0.jpg","악화 2위 (−0.125) · 머리띠 아래 흘러내린 머리가 나뭇잎 배경과 겹치는 부분을 최종이 놓침 — 임계값 상향의 부작용."],
+    ["worsened","assets/cases/07_worsened_celebamask-hq_28289.jpg","악화 3위 · 0.894 → 0.803."],
+    ["worsened","assets/cases/08_worsened_lapa_196308886_1.jpg","악화 4위 · 0.792 → 0.727 (DL 0.647)."],
+    ["tag","assets/cases/09_tag_side_face_celebamask-hq_19382.jpg","옆얼굴 최저 · 흰 배경 위 백금발: 대비가 거의 없어 위쪽은 넘치고 오른쪽 아래 머리끝은 놓침."],
+    ["tag","assets/cases/10_tag_eyeglasses_celebamask-hq_21255.jpg","안경 최저 · 아주 짧은 머리: 두피와 머리카락 경계가 모호. 안경보다 짧은 머리가 원인으로 보임(가설)."],
+    ["tag","assets/cases/11_tag_beard_celebamask-hq_29302.jpg","수염 최저 · 짧은 머리 + 어두운 피부 + 밝은 배경: 윤곽이 바깥으로 수 px 밀림."],
+    ["tag","assets/cases/12_tag_receding_bald_celebamask-hq_25455.jpg","M자·탈모 최저 · 실제로는 긴 머리 여성(태그 오류). 손·어깨 앞 흩어진 가닥을 놓침(F 0.27)."],
+    ["tag","assets/cases/13_tag_bangs_celebamask-hq_18273.jpg","앞머리 최저 · 0.600 → 0.579."],
+    ["other","assets/cases/14_worst_lapa_lapa_6542865393_0.jpg","LaPa 최저 · 니트 모자를 머리카락으로 예측(J 0.25). 학습 데이터에 모자가 거의 없음. SAM3는 0.794."],
+    ["other","assets/cases/15_worst_celebamask-hq_celebamask-hq_27258.jpg","CelebAMask-HQ(태그 없음) 최저 · 0.463 → 0.503."],
+    ["other","assets/cases/16_typical_celebamask-hq_15534.jpg","중앙값 수준 · 넓은 영역은 정확하지만 이마선·관자놀이 윤곽이 2–5 px 어긋나 F 0.82 — 전형적인 'J 높고 F 낮음'."]
+  ];
+  var list=document.getElementById("caseList");
+  function render(f){
+    list.innerHTML="";
+    CASES.forEach(function(c){
+      if(f!=="all"&&c[0]!==f)return;
+      var d=document.createElement("div");d.className="case";
+      d.innerHTML='<div class="fig"><img loading="lazy" src="'+c[1]+'" alt=""></div><p>'+c[2]+'</p>';
+      list.appendChild(d);
+    });
+  }
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");render(b.getAttribute("data-f"));
+    });
+  });
+  render("all");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+[
+  {
+    "source": "stage1",
+    "label": "uppx0.4+dlx0.6+flipTTA+thr0.55+fill<3000",
+    "val_jf": 0.8813659812742499,
+    "spec": {
+      "members": [
+        [
+          "upp",
+          0.4
+        ],
+        [
+          "dl",
+          0.6
+        ]
+      ],
+      "flip": true,
+      "rule": "threshold",
+      "threshold": 0.55,
+      "min_component": 0,
+      "fill_holes": 3000
+    },
+    "paths": {
+      "upp": "/home/azureuser/workspace/hairseg_project/runs/unetplusplus_full_20261111/checkpoints/best.pt",
+      "dl": "/home/azureuser/workspace/hairseg_project/runs/deeplabv3plus_full_20261111/checkpoints/best.pt"
+    }
+  },
+  {
+    "source": "stage2:smoke_bw",
+    "label": "ftx0.5+dlx0.5+flipTTA+thr0.50+fill<3000",
+    "val_jf": 0.8838178271640676,
+    "spec": {
+      "members": [
+        [
+          "ft",
+          0.5
+        ],
+        [
+          "dl",
+          0.5
+        ]
+      ],
+      "flip": true,
+      "rule": "threshold",
+      "threshold": 0.5,
+      "min_component": 0,
+      "fill_holes": 3000
+    },
+    "paths": {
+      "ft": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/smoke/smoke_bw/checkpoints/best.pt",
+      "dl": "/home/azureuser/workspace/hairseg_project/runs/deeplabv3plus_full_20261111/checkpoints/best.pt",
+      "upp": "/home/azureuser/workspace/hairseg_project/runs/unetplusplus_full_20261111/checkpoints/best.pt"
+    }
+  },
+  {
+    "source": "stage2:smoke_bw",
+    "label": "ft+flipTTA+fill<3000",
+    "val_jf": 0.8816195102171123,
+    "spec": {
+      "members": [
+        [
+          "ft",
+          1.0
+        ]
+      ],
+      "flip": true,
+      "rule": "argmax",
+      "threshold": 0.5,
+      "min_component": 0,
+      "fill_holes": 3000
+    },
+    "paths": {
+      "ft": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/smoke/smoke_bw/checkpoints/best.pt",
+      "dl": "/home/azureuser/workspace/hairseg_project/runs/deeplabv3plus_full_20261111/checkpoints/best.pt",
+      "upp": "/home/azureuser/workspace/hairseg_project/runs/unetplusplus_full_20261111/checkpoints/best.pt"
+    }
+  }
+]

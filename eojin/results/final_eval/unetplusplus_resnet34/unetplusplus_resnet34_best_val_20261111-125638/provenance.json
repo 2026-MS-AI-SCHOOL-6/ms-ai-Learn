@@ -1,0 +1,60 @@
+{
+  "made_utc": "2026-11-11T12:57:04.295367+00:00",
+  "command": "/anaconda/envs/ML/bin/python final_test_eval.py --split val --checkpoint runs/unetplusplus_full_20261111/checkpoints/best.pt --output-dir final_eval/unetplusplus_resnet34",
+  "split": "val",
+  "n": 1000,
+  "jf": 0.8488661735262093,
+  "j": 0.9167609011688164,
+  "f": 0.7809714458836022,
+  "model_name": "unetplusplus",
+  "label": "best",
+  "baseline_type": "trained_checkpoint",
+  "is_zero_shot": false,
+  "checkpoint": "runs/unetplusplus_full_20261111/checkpoints/best.pt",
+  "checkpoint_epoch": 28,
+  "checkpoint_sha256_before": "0cce311c26da50cce08e4ef589a0afb7c38755a150b3100b83134bc781933610",
+  "logged_best_validation_jf": 0.848870585802489,
+  "model_weights_sha256_before": "2a22bc1bbff50989c8d59bb1c28882925261c0cc4740ce49bb0f861d98365144",
+  "model_weights_sha256_after": "2a22bc1bbff50989c8d59bb1c28882925261c0cc4740ce49bb0f861d98365144",
+  "model_weights_unchanged": true,
+  "official_data_check_passed": true,
+  "prediction_rule": "argmax(logits) == 2",
+  "preprocessing": "RGB/255, ImageNet mean/std, no resize, no augmentation",
+  "labels": "hairseg",
+  "ignore_index": 255,
+  "metric_version": "jf3-v1",
+  "metric_module_version": "2.0.0",
+  "boundary_tolerance_px": 3,
+  "batch_size": 4,
+  "amp": "fp16",
+  "subgroups": {
+    "celebamask-hq": {
+      "n": 700,
+      "jf": 0.8364450391278677,
+      "j": 0.9148569956823108,
+      "f": 0.7580330825734244
+    },
+    "hard": {
+      "n": 300,
+      "jf": 0.8182527594589363,
+      "j": 0.900745698951217,
+      "f": 0.7357598199666555
+    },
+    "lapa": {
+      "n": 300,
+      "jf": 0.8778488204556734,
+      "j": 0.9212033473039961,
+      "f": 0.8344942936073504
+    },
+    "normal": {
+      "n": 700,
+      "jf": 0.8619862081264692,
+      "j": 0.9236245592620732,
+      "f": 0.8003478569908651
+    }
+  },
+  "checkpoint_sha256_after": "0cce311c26da50cce08e4ef589a0afb7c38755a150b3100b83134bc781933610",
+  "checkpoint_unchanged": true,
+  "validation_reproduction_difference": 4.412276279674998e-06,
+  "validation_reproduced": true
+}

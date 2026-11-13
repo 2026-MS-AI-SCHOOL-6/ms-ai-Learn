@@ -1,0 +1,14 @@
+{
+  "a": "deeplabv3plus_resnet34_best_test",
+  "b": "sam3_zero_shot_text_hair_test",
+  "n_common": 1000,
+  "a_jf": 0.848877624,
+  "b_jf": 0.777933392,
+  "a_j": 0.915173354,
+  "b_j": 0.867041504,
+  "a_f": 0.782581878,
+  "b_f": 0.68882529,
+  "diff_jf": 0.070944232,
+  "clear": true,
+  "verdict": "deeplabv3plus_resnet34_best_test가 J&F 0.071 높습니다 (우연으로 보기 어려운 차이)"
+}

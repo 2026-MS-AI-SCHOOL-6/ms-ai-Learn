@@ -1,0 +1,25 @@
+{
+ "name": "unetplusplus_resnet34_best_val",
+ "made": "2026-11-11 12:57",
+ "module_version": "2.0.0",
+ "metric_version": "jf3-v1",
+ "tolerance_px": 3,
+ "jf": 0.8488661735262093,
+ "j": 0.9167609011688164,
+ "f": 0.7809714458836022,
+ "n": 1000,
+ "datasets": [
+  {
+   "name": "hairseg-val",
+   "n": 1000,
+   "jf": 0.8488661735262093,
+   "j": 0.9167609011688164,
+   "f": 0.7809714458836022,
+   "labels": "hairseg",
+   "warning": null
+  }
+ ],
+ "n_errors": 0,
+ "run_dir": "/home/azureuser/workspace/hairseg_project/final_eval/unetplusplus_resnet34/unetplusplus_resnet34_best_val_20261111-125638",
+ "sec_per_image": 0.01686182128103974
+}

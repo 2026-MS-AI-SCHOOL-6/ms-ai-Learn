@@ -1,0 +1,61 @@
+{
+  "made_utc": "2026-11-11T07:25:52.810838+00:00",
+  "command": "/anaconda/envs/ML/bin/python zero_shot_sam3_eval.py --split test --checkpoint /home/azureuser/.cache/huggingface/hub/models--facebook--sam3/snapshots/3c879f39826c281e95690f02c7821c4de09afae7/sam3.pt --compare-to final_eval/deeplabv3plus_resnet34_best_test_20261111-061526",
+  "role": "zero_shot_reference_model_not_deeplabv3plus_before_training",
+  "split": "test",
+  "n": 1000,
+  "jf": 0.7779333942373714,
+  "j": 0.8670415106410638,
+  "f": 0.6888252778336789,
+  "prompt": "hair",
+  "confidence_threshold": 0.5,
+  "mask_threshold": 0.5,
+  "mask_merge": "union of all instances; empty mask when nothing is detected",
+  "amp": "bf16",
+  "preprocessing": "Sam3Processor: 1008x1008, mean/std 0.5; masks resized to 512x512",
+  "checkpoint": "/home/azureuser/.cache/huggingface/hub/models--facebook--sam3/snapshots/3c879f39826c281e95690f02c7821c4de09afae7/sam3.pt",
+  "checkpoint_sha256_before": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+  "checkpoint_sha256_after": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+  "checkpoint_unchanged": true,
+  "model_weights_sha256_before": "2ff7d1ffc35201af46c15006d577683eba4f443a2078a267269cae322e4d4346",
+  "model_weights_sha256_after": "2ff7d1ffc35201af46c15006d577683eba4f443a2078a267269cae322e4d4346",
+  "model_weights_unchanged": true,
+  "official_data_check_passed": true,
+  "metric_version": "jf3-v1",
+  "metric_module_version": "2.0.0",
+  "boundary_tolerance_px": 3,
+  "sec_per_image": 2.9586254639239598,
+  "peak_allocated_gib": 7.122589588165283,
+  "peak_reserved_gib": 7.7421875,
+  "detection": {
+    "images": 1000,
+    "empty": 1,
+    "instances": 1193
+  },
+  "subgroups": {
+    "celebamask-hq": {
+      "n": 700,
+      "jf": 0.783097847469447,
+      "j": 0.8793610085640035,
+      "f": 0.6868346863748904
+    },
+    "hard": {
+      "n": 300,
+      "jf": 0.7693528994098611,
+      "j": 0.8677241022895119,
+      "f": 0.6709816965302102
+    },
+    "lapa": {
+      "n": 300,
+      "jf": 0.7658830033625283,
+      "j": 0.8382960154875382,
+      "f": 0.6934699912375185
+    },
+    "normal": {
+      "n": 700,
+      "jf": 0.7816107491634472,
+      "j": 0.8667489713631575,
+      "f": 0.6964725269637368
+    }
+  }
+}

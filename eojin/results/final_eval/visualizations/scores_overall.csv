@@ -1,0 +1,3 @@
+model,n,j,f,jf
+DeepLabV3+ (Fine-tuned),1000,0.915173,0.782582,0.848878
+SAM3 (Zero-shot reference),1000,0.867042,0.688825,0.777933

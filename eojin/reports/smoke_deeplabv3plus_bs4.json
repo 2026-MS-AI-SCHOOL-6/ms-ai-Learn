@@ -1,0 +1,43 @@
+{
+  "status": "ok",
+  "made_utc": "2026-11-11T02:09:26.939763+00:00",
+  "model": "deeplabv3plus",
+  "encoder": "resnet34",
+  "encoder_weights": "imagenet",
+  "classes": 3,
+  "image_size": [
+    512,
+    512
+  ],
+  "dataset_split": "train",
+  "dataset_size": 8000,
+  "ignore_index": 255,
+  "loss": {
+    "name": "cross_entropy_plus_multiclass_dice",
+    "ce_weight": 1.0,
+    "dice_weight": 1.0
+  },
+  "optimizer": "AdamW",
+  "amp": "fp16",
+  "batch_size": 4,
+  "warmup_steps": 5,
+  "measured_steps": 20,
+  "parameters_total": 22437971,
+  "parameters_trainable": 22437971,
+  "gpu_name": "Tesla T4",
+  "vram_total_gib": 15.55621337890625,
+  "vram_free_before_gib": 15.3658447265625,
+  "vram_free_after_gib": 14.3267822265625,
+  "peak_allocated_gib": 1.0456576347351074,
+  "peak_reserved_gib": 1.099609375,
+  "step_seconds_mean": 0.07936585900001773,
+  "step_seconds_median": 0.07915932100013379,
+  "step_seconds_min": 0.07809056600035547,
+  "step_seconds_max": 0.08367497699964588,
+  "images_per_second": 50.39950490549225,
+  "loss_mean": 0.9306682139635086,
+  "steps_per_epoch": 2000,
+  "estimated_train_hours_30_epochs": 1.3227643166669623,
+  "estimated_train_hours_50_epochs": 2.2046071944449372,
+  "estimate_scope": "training steps only; validation and checkpoint I/O excluded"
+}

@@ -1,0 +1,68 @@
+{
+  "made_utc": "2026-11-11T08:02:38.923356+00:00",
+  "command": "/anaconda/envs/ML/bin/python final_test_eval.py --split test --initial-state",
+  "split": "test",
+  "n": 1000,
+  "jf": 0.0,
+  "j": 0.0,
+  "f": 0.0,
+  "label": "initial_state",
+  "model_source": "rebuilt untrained state (train.py order: configure_reproducibility -> build_model)",
+  "baseline_type": "initialization_baseline",
+  "is_zero_shot": false,
+  "seed": 2026,
+  "encoder_weights": "imagenet",
+  "decoder_and_head": "random PyTorch default initialization, never trained",
+  "config_file": "/home/azureuser/workspace/hairseg_project/runs/deeplabv3plus_full_20261111/config.json",
+  "config_sha256": "cd3166b00836c55be105de6d30060375bf00c4ba09fbf7c446a04afd78c107f7",
+  "pretrained_encoder_file": "/home/azureuser/.cache/huggingface/hub/models--smp-hub--resnet34.imagenet/snapshots/7a57b34f723329ff020b3f8bc41771163c519d0c/model.safetensors",
+  "pretrained_encoder_sha256": "6549ccd46a2d20a0a74fca866cfc5c6f9b3672d468b0a92aa94a58545a61103e",
+  "pretrained_encoder_revision": "7a57b34f723329ff020b3f8bc41771163c519d0c",
+  "encoder_matches_pretrained_cache": true,
+  "pretrained_keys_not_used": [
+    "fc.bias",
+    "fc.weight"
+  ],
+  "rebuild_is_deterministic": true,
+  "hf_hub_offline": "1",
+  "torch_version": "2.10.0+cu128",
+  "model_weights_sha256_before": "0f34e614783e2df8a3ba6d18d3aff72c709923b57199ba884f8b22d857320a8e",
+  "model_weights_sha256_after": "0f34e614783e2df8a3ba6d18d3aff72c709923b57199ba884f8b22d857320a8e",
+  "model_weights_unchanged": true,
+  "official_data_check_passed": true,
+  "prediction_rule": "argmax(logits) == 2",
+  "preprocessing": "RGB/255, ImageNet mean/std, no resize, no augmentation",
+  "labels": "hairseg",
+  "ignore_index": 255,
+  "metric_version": "jf3-v1",
+  "metric_module_version": "2.0.0",
+  "boundary_tolerance_px": 3,
+  "batch_size": 4,
+  "amp": "fp16",
+  "subgroups": {
+    "celebamask-hq": {
+      "n": 700,
+      "jf": 0.0,
+      "j": 0.0,
+      "f": 0.0
+    },
+    "hard": {
+      "n": 300,
+      "jf": 0.0,
+      "j": 0.0,
+      "f": 0.0
+    },
+    "lapa": {
+      "n": 300,
+      "jf": 0.0,
+      "j": 0.0,
+      "f": 0.0
+    },
+    "normal": {
+      "n": 700,
+      "jf": 0.0,
+      "j": 0.0,
+      "f": 0.0
+    }
+  }
+}

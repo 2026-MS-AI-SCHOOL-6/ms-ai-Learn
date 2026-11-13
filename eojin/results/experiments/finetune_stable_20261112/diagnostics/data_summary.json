@@ -1,0 +1,106 @@
+{
+ "groups": {
+  "test/celebamask-hq/hard": {
+   "n": 300,
+   "hair_ratio": 0.2003,
+   "ignore_ratio": 0.2489,
+   "roughness": 1.0573,
+   "edge_ratio": 1.965,
+   "thin_share": 0.0053,
+   "hair_components": 1.3067,
+   "hair_holes": 2.8467,
+   "contrast_hair_bg": 52.8449,
+   "boundary_px_scored": 1776.0733
+  },
+  "test/celebamask-hq/normal": {
+   "n": 400,
+   "hair_ratio": 0.2178,
+   "ignore_ratio": 0.2527,
+   "roughness": 1.0476,
+   "edge_ratio": 1.9552,
+   "thin_share": 0.0037,
+   "hair_components": 1.2175,
+   "hair_holes": 2.7525,
+   "contrast_hair_bg": 55.5719,
+   "boundary_px_scored": 1788.615
+  },
+  "test/lapa/normal": {
+   "n": 300,
+   "hair_ratio": 0.1892,
+   "ignore_ratio": 0.1182,
+   "roughness": 1.032,
+   "edge_ratio": 1.6218,
+   "thin_share": 0.003,
+   "hair_components": 1.4167,
+   "hair_holes": 1.98,
+   "contrast_hair_bg": 38.1893,
+   "boundary_px_scored": 1895.49
+  },
+  "train/celebamask-hq/hard": {
+   "n": 5600,
+   "hair_ratio": 0.2054,
+   "ignore_ratio": 0.2498,
+   "roughness": 1.0555,
+   "edge_ratio": 1.8722,
+   "thin_share": 0.0047,
+   "hair_components": 1.3232,
+   "hair_holes": 2.7364,
+   "contrast_hair_bg": 52.5902,
+   "boundary_px_scored": 1785.56
+  },
+  "train/lapa/normal": {
+   "n": 2400,
+   "hair_ratio": 0.1923,
+   "ignore_ratio": 0.1188,
+   "roughness": 1.0311,
+   "edge_ratio": 1.625,
+   "thin_share": 0.003,
+   "hair_components": 1.4783,
+   "hair_holes": 1.8613,
+   "contrast_hair_bg": 38.5258,
+   "boundary_px_scored": 1903.4146
+  },
+  "val/celebamask-hq/hard": {
+   "n": 300,
+   "hair_ratio": 0.2035,
+   "ignore_ratio": 0.2445,
+   "roughness": 1.0557,
+   "edge_ratio": 1.7892,
+   "thin_share": 0.0049,
+   "hair_components": 1.3367,
+   "hair_holes": 2.8333,
+   "contrast_hair_bg": 46.9538,
+   "boundary_px_scored": 1774.0933
+  },
+  "val/celebamask-hq/normal": {
+   "n": 400,
+   "hair_ratio": 0.2256,
+   "ignore_ratio": 0.2542,
+   "roughness": 1.0509,
+   "edge_ratio": 1.8636,
+   "thin_share": 0.004,
+   "hair_components": 1.2225,
+   "hair_holes": 3.0925,
+   "contrast_hair_bg": 52.449,
+   "boundary_px_scored": 1834.765
+  },
+  "val/lapa/normal": {
+   "n": 300,
+   "hair_ratio": 0.1913,
+   "ignore_ratio": 0.1305,
+   "roughness": 1.03,
+   "edge_ratio": 1.5666,
+   "thin_share": 0.0031,
+   "hair_components": 1.4033,
+   "hair_holes": 1.92,
+   "contrast_hair_bg": 35.9944,
+   "boundary_px_scored": 1904.9267
+  }
+ },
+ "leakage": {
+  "persons_in_multiple_splits": 0,
+  "identical_image_bytes_across_splits": 0,
+  "identical_16x16_thumbnails_across_splits": 0,
+  "n_persons": 9600
+ }
+}

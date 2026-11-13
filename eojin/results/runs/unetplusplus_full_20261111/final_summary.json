@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "model": "unetplusplus",
+  "epochs": 30,
+  "best_validation_jf": 0.848870585802489,
+  "total_hours": 4.259446069147778,
+  "config_sha256": "4d7cbcc81b938a9150b21a53f54a9342e3ba3b73a1934291b3985da8769f8fb7"
+}

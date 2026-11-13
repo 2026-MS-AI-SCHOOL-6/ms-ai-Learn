@@ -1,0 +1,16 @@
+{
+  "name": "ft02_cedice_lr3e-5",
+  "state": "finished",
+  "stop_reason": "early_stopping",
+  "best_val_jf": 0.8488661735262093,
+  "best_epoch": 0,
+  "improved_over_start": false,
+  "start_val_jf": 0.8488661735262093,
+  "epochs_run": 4,
+  "hours_this_process": 0.5615504213836457,
+  "best_checkpoint": null,
+  "config_sha256": "438069ae6a629b0db0161e8fbb36919a2cfdb1c674414eed953afb426b40bbb6",
+  "finished_utc": "2026-11-11T15:12:26.292954+00:00",
+  "epochs_since_best": 4,
+  "epoch": 0
+}

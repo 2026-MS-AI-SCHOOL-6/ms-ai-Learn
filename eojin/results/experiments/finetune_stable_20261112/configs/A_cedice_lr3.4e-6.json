@@ -1,0 +1,88 @@
+{
+  "model_name": "unetplusplus",
+  "init_checkpoint": "/home/azureuser/workspace/hairseg_project/runs/unetplusplus_full_20261111/checkpoints/best.pt",
+  "init_epoch": 28,
+  "init_global_step": 56000,
+  "loss": "ce_dice",
+  "boundary_alpha": 0.0,
+  "boundary_radius_px": 3,
+  "peak_lr": 3.42e-06,
+  "eta_min": 1e-06,
+  "warmup_steps": 250,
+  "schedule": "per-step linear warm-up 0.1x->1x then cosine to eta_min",
+  "epochs": 8,
+  "early_stopping": "none (all planned epochs run)",
+  "restored": [
+    "model",
+    "optimizer(AdamW moments+step)",
+    "amp_scaler",
+    "random_state"
+  ],
+  "augmentation_epochs": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "base_config": {
+    "experiment": {
+      "seed": 2026,
+      "epochs": 30,
+      "batch_size": 4,
+      "workers": 2,
+      "amp": "fp16"
+    },
+    "model": {
+      "encoder": "resnet34",
+      "encoder_weights": "imagenet",
+      "classes": 3,
+      "freeze_batchnorm_running_stats": true
+    },
+    "loss": {
+      "ce_weight": 1.0,
+      "dice_weight": 1.0,
+      "ignore_index": 255
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "learning_rate": 0.0001,
+      "weight_decay": 0.0001
+    },
+    "scheduler": {
+      "name": "CosineAnnealingLR",
+      "t_max": 30,
+      "eta_min": 1e-06
+    },
+    "augmentation": {
+      "name": "deterministic_medium",
+      "image_fill_rgb": [
+        128,
+        128,
+        128
+      ],
+      "mask_fill": 255
+    },
+    "checkpoint": {
+      "interval_epochs": 10
+    },
+    "visualization": {
+      "first_epoch": true,
+      "interval_epochs": 5,
+      "on_best": true,
+      "maximum_images": 8
+    }
+  },
+  "budget_min": 88.0,
+  "argv": [
+    "code/finetune_stable.py",
+    "--name",
+    "A_cedice_lr3.4e-6",
+    "--loss",
+    "ce_dice",
+    "--check-start"
+  ]
+}

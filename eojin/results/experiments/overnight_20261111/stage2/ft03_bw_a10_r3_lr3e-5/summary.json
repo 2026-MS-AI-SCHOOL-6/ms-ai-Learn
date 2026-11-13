@@ -1,0 +1,16 @@
+{
+  "name": "ft03_bw_a10_r3_lr3e-5",
+  "state": "finished",
+  "stop_reason": "early_stopping",
+  "best_val_jf": 0.8488661735262093,
+  "best_epoch": 0,
+  "improved_over_start": false,
+  "start_val_jf": 0.8488661735262093,
+  "epochs_run": 4,
+  "hours_this_process": 0.5666181483533648,
+  "best_checkpoint": null,
+  "config_sha256": "5a8337bd49951f8845e203519d02a113436e349fbae9cacaa70216544e50636e",
+  "finished_utc": "2026-11-11T15:46:31.306660+00:00",
+  "epochs_since_best": 4,
+  "epoch": 0
+}

@@ -1,0 +1,25 @@
+{
+ "name": "final_selected_val",
+ "made": "2026-11-11 13:46",
+ "module_version": "2.0.0",
+ "metric_version": "jf3-v1",
+ "tolerance_px": 3,
+ "jf": 0.8838178271640675,
+ "j": 0.9412996213617694,
+ "f": 0.826336032966366,
+ "n": 24,
+ "datasets": [
+  {
+   "name": "hairseg-val",
+   "n": 24,
+   "jf": 0.8838178271640675,
+   "j": 0.9412996213617694,
+   "f": 0.826336032966366,
+   "labels": "hairseg",
+   "warning": null
+  }
+ ],
+ "n_errors": 0,
+ "run_dir": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/smoke/final/final_selected_val_20261111-134629",
+ "sec_per_image": 0.05156164804157015
+}

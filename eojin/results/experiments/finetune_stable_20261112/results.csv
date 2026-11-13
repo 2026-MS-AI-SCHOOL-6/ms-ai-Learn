@@ -1,0 +1,3 @@
+experiment,status,loss,peak_lr,eta_min,warmup_steps,optimizer_state,epochs_run,best_epoch,best_val_j,best_val_f,best_val_jf,delta_jf_vs_upp_best,delta_jf_ci95,start_val_jf,beats_start,train_loss_ep1,train_loss_last,train_minutes_total,peak_train_reserved_gib,peak_val_reserved_gib,weight_drift_rel,test_evaluated
+A_cedice_lr3.4e-6,completed,ce_dice,3.42e-6,1e-6,250,restored_from_best.pt,8,8,0.916224,0.781045,0.848634,-0.000232,"[-0.0008,+0.0003]",0.848866,false,0.0748,0.0731,68.4,2.88,1.93,0.01065,false
+B_boundary_a4_r3_lr3.4e-6,held_not_started,boundary_weighted_ce_dice(a=4;r=3),3.42e-6,1e-6,250,restored_from_best.pt,0,,,,,,,,,,,,,,,false

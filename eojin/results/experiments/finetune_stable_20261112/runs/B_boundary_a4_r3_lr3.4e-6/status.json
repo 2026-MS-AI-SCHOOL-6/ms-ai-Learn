@@ -1,0 +1,7 @@
+{
+  "name": "B_boundary_a4_r3_lr3.4e-6",
+  "state": "failed",
+  "failure": "FileExistsError",
+  "error": "/home/azureuser/workspace/hairseg_project/experiments/finetune_stable_20261112/runs/B_boundary_a4_r3_lr3.4e-6",
+  "failed_utc": "2026-11-12T00:50:26.651057+00:00"
+}

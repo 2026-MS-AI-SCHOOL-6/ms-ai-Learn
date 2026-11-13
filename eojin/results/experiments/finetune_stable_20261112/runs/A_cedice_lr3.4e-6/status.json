@@ -1,0 +1,19 @@
+{
+  "name": "A_cedice_lr3.4e-6",
+  "state": "finished",
+  "started_utc": "2026-11-11T23:42:00.778949+00:00",
+  "start_check_val_jf": 0.848870585802489,
+  "epoch": 8,
+  "best": {
+    "jf": 0.8486344643645287,
+    "j": 0.9162242824056437,
+    "f": 0.7810446463234137,
+    "epoch": 8
+  },
+  "updated_utc": "2026-11-12T00:50:22.773716+00:00",
+  "stop_reason": "completed",
+  "beats_start": false,
+  "minutes": 68.36658732891082,
+  "optimizer_step_at_start": 55978.0,
+  "finished_utc": "2026-11-12T00:50:22.773984+00:00"
+}

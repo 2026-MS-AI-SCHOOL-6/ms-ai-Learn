@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "model": "deeplabv3plus",
+  "epochs": 30,
+  "best_validation_jf": 0.8408877317137738,
+  "total_hours": 3.0356668931836115,
+  "config_sha256": "cd3166b00836c55be105de6d30060375bf00c4ba09fbf7c446a04afd78c107f7"
+}

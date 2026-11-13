@@ -1,0 +1,49 @@
+{
+  "made_utc": "2026-11-11T13:46:31.818702+00:00",
+  "selected": {
+    "source": "stage2:smoke_bw",
+    "label": "ftx0.5+dlx0.5+flipTTA+thr0.50+fill<3000",
+    "val_jf": 0.8838178271640676,
+    "spec": {
+      "members": [
+        [
+          "ft",
+          0.5
+        ],
+        [
+          "dl",
+          0.5
+        ]
+      ],
+      "flip": true,
+      "rule": "threshold",
+      "threshold": 0.5,
+      "min_component": 0,
+      "fill_holes": 3000
+    },
+    "paths": {
+      "ft": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/smoke/smoke_bw/checkpoints/best.pt",
+      "dl": "/home/azureuser/workspace/hairseg_project/runs/deeplabv3plus_full_20261111/checkpoints/best.pt",
+      "upp": "/home/azureuser/workspace/hairseg_project/runs/unetplusplus_full_20261111/checkpoints/best.pt"
+    }
+  },
+  "official_val": {
+    "j": 0.9412996213617694,
+    "f": 0.826336032966366,
+    "jf": 0.8838178271640675,
+    "n": 24
+  },
+  "official_val_run": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/smoke/final/final_selected_val_20261111-134627",
+  "test": {
+    "j": 0.9412996213617694,
+    "f": 0.826336032966366,
+    "jf": 0.8838178271640675,
+    "n": 24
+  },
+  "test_split": "val",
+  "test_run": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/smoke/final/final_selected_val_20261111-134629",
+  "test_seconds": 1.501481294631958,
+  "sec_per_image_test": 0.05156164804157015,
+  "analysis_file": "final/test_analysis.json",
+  "minutes": 0.8139714757601421
+}

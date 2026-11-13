@@ -1,0 +1,8 @@
+{
+ "train_subset_ids_sha": "9af52f50a9b03d2d288d0ac6a9b0e475217779d4444cc46efb72c9be141c33d2",
+ "train_subset_composition": {
+  "celebamask-hq": 1400,
+  "lapa": 600
+ },
+ "note": "Train measured without augmentation, evaluation preprocessing; loss = CE+Dice (batch 4 Dice), fp16 forward"
+}

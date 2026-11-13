@@ -1,0 +1,28 @@
+[
+  {
+    "source": "stage1",
+    "label": "uppx0.7+dlx0.3+flipTTA+thr0.55",
+    "val_jf": 0.8541429328327175,
+    "spec": {
+      "members": [
+        [
+          "upp",
+          0.7
+        ],
+        [
+          "dl",
+          0.3
+        ]
+      ],
+      "flip": true,
+      "rule": "threshold",
+      "threshold": 0.55,
+      "min_component": 0,
+      "fill_holes": 0
+    },
+    "paths": {
+      "upp": "/home/azureuser/workspace/hairseg_project/runs/unetplusplus_full_20261111/checkpoints/best.pt",
+      "dl": "/home/azureuser/workspace/hairseg_project/runs/deeplabv3plus_full_20261111/checkpoints/best.pt"
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+ "name": "deeplabv3plus_resnet34_best_test",
+ "made": "2026-11-11 06:15",
+ "module_version": "2.0.0",
+ "metric_version": "jf3-v1",
+ "tolerance_px": 3,
+ "jf": 0.8488776163978508,
+ "j": 0.9151733552616715,
+ "f": 0.7825818775340301,
+ "n": 1000,
+ "datasets": [
+  {
+   "name": "hairseg-test",
+   "n": 1000,
+   "jf": 0.8488776163978508,
+   "j": 0.9151733552616715,
+   "f": 0.7825818775340301,
+   "labels": "hairseg",
+   "warning": null
+  }
+ ],
+ "n_errors": 0,
+ "run_dir": "/home/azureuser/workspace/hairseg_project/final_eval/deeplabv3plus_resnet34_best_test_20261111-061526",
+ "sec_per_image": 0.00979749169594652
+}

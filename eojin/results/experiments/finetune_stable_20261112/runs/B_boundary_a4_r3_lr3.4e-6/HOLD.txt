@@ -1,0 +1,4 @@
+2026-11-12: 사용자 지시("아직 시작하지 않은 추가 실험은 진단 결과를 확인할 때까지 보류")에 따라 실험 B를 보류함.
+finetune_stable.py는 이 폴더가 이미 있으면 GPU를 쓰기 전에 FileExistsError로 종료하므로, run_ab.sh가 A 이후 B를 시작해도 즉시 멈춤.
+B를 승인 후 실행하려면: 이 폴더를 삭제한 뒤
+  /anaconda/envs/ML/bin/python code/finetune_stable.py --name B_boundary_a4_r3_lr3.4e-6 --loss boundary --alpha 4 --radius 3

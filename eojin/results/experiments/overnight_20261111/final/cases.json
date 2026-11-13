@@ -1,0 +1,86 @@
+[
+  {
+    "type": "improved",
+    "rank": 1,
+    "id": "celebamask-hq_05847",
+    "delta_jf": 0.3046308529801778,
+    "file": "final/cases/improved_01_celebamask-hq_05847.jpg"
+  },
+  {
+    "type": "improved",
+    "rank": 2,
+    "id": "lapa_3644716421_1",
+    "delta_jf": 0.21541437101759853,
+    "file": "final/cases/improved_02_lapa_3644716421_1.jpg"
+  },
+  {
+    "type": "improved",
+    "rank": 3,
+    "id": "lapa_12721370434_0",
+    "delta_jf": 0.15609457476820876,
+    "file": "final/cases/improved_03_lapa_12721370434_0.jpg"
+  },
+  {
+    "type": "improved",
+    "rank": 4,
+    "id": "lapa_5277423614_6",
+    "delta_jf": 0.14039741039260256,
+    "file": "final/cases/improved_04_lapa_5277423614_6.jpg"
+  },
+  {
+    "type": "improved",
+    "rank": 5,
+    "id": "celebamask-hq_05476",
+    "delta_jf": 0.11576051343857702,
+    "file": "final/cases/improved_05_celebamask-hq_05476.jpg"
+  },
+  {
+    "type": "improved",
+    "rank": 6,
+    "id": "lapa_9298866036_0",
+    "delta_jf": 0.11546471321874341,
+    "file": "final/cases/improved_06_lapa_9298866036_0.jpg"
+  },
+  {
+    "type": "worsened",
+    "rank": 1,
+    "id": "celebamask-hq_12074",
+    "delta_jf": -0.1915546762078526,
+    "file": "final/cases/worsened_01_celebamask-hq_12074.jpg"
+  },
+  {
+    "type": "worsened",
+    "rank": 2,
+    "id": "lapa_2124885965_0",
+    "delta_jf": -0.12545173555511724,
+    "file": "final/cases/worsened_02_lapa_2124885965_0.jpg"
+  },
+  {
+    "type": "worsened",
+    "rank": 3,
+    "id": "celebamask-hq_28289",
+    "delta_jf": -0.09092456875636046,
+    "file": "final/cases/worsened_03_celebamask-hq_28289.jpg"
+  },
+  {
+    "type": "worsened",
+    "rank": 4,
+    "id": "lapa_196308886_1",
+    "delta_jf": -0.06445768188529488,
+    "file": "final/cases/worsened_04_lapa_196308886_1.jpg"
+  },
+  {
+    "type": "worsened",
+    "rank": 5,
+    "id": "lapa_3196029105_0",
+    "delta_jf": -0.06132790466682225,
+    "file": "final/cases/worsened_05_lapa_3196029105_0.jpg"
+  },
+  {
+    "type": "worsened",
+    "rank": 6,
+    "id": "lapa_13437478544_0",
+    "delta_jf": -0.050775339713567846,
+    "file": "final/cases/worsened_06_lapa_13437478544_0.jpg"
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "model_name": "unetplusplus",
+  "config": {
+    "experiment": {
+      "seed": 2026,
+      "epochs": 10,
+      "batch_size": 4,
+      "workers": 2,
+      "amp": "fp16"
+    },
+    "model": {
+      "encoder": "resnet34",
+      "encoder_weights": "imagenet",
+      "classes": 3,
+      "freeze_batchnorm_running_stats": true
+    },
+    "loss": {
+      "name": "boundary_weighted_ce_dice",
+      "ce_weight": 1.0,
+      "dice_weight": 1.0,
+      "ignore_index": 255,
+      "boundary_alpha": 4.0,
+      "boundary_radius_px": 5
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "learning_rate": 3e-05,
+      "weight_decay": 0.0001
+    },
+    "scheduler": {
+      "name": "CosineAnnealingLR",
+      "t_max": 10,
+      "eta_min": 6.000000000000001e-07
+    },
+    "augmentation": {
+      "name": "deterministic_medium",
+      "image_fill_rgb": [
+        128,
+        128,
+        128
+      ],
+      "mask_fill": 255
+    },
+    "checkpoint": {
+      "interval_epochs": 10
+    },
+    "visualization": {
+      "first_epoch": true,
+      "interval_epochs": 5,
+      "on_best": true,
+      "maximum_images": 8
+    },
+    "finetune": {
+      "init_checkpoint": "/home/azureuser/workspace/hairseg_project/runs/unetplusplus_full_20261111/checkpoints/best.pt",
+      "init_sha256": "0cce311c26da50cce08e4ef589a0afb7c38755a150b3100b83134bc781933610",
+      "augmentation_epoch_offset": 30,
+      "patience": 4,
+      "start_validation_jf": 0.8488661735262093,
+      "smoke": false
+    }
+  },
+  "config_sha256": "c8e06340aad77c6ded5c1ac2abe7626cb25c8d70af734e15f95c5d2236271605",
+  "argv": [
+    "finetune.py",
+    "--name",
+    "ft05_bw_a4_r5_lr3e-05",
+    "--alpha",
+    "4.0",
+    "--radius",
+    "5",
+    "--lr",
+    "3e-05",
+    "--epochs",
+    "10",
+    "--patience",
+    "4",
+    "--deadline",
+    "1794430430.3075948"
+  ]
+}

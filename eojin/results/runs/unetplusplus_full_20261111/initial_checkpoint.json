@@ -1,0 +1,8 @@
+{
+  "type": "initial_checkpoint",
+  "made_utc": "2026-11-11T08:27:04.776365+00:00",
+  "path": "runs/unetplusplus_full_20261111/checkpoints/initial.pt",
+  "epoch": 0,
+  "model_weights_sha256": "0420cc9c0e7dd203f672f35be583c6ef0d1e88a0c842c16df0fac10ffb36f436",
+  "file_sha256": "aa91314c16d5cc839ed80c107afaa5eecc388a551cfc9833a65f4bca8a3bbb9e"
+}

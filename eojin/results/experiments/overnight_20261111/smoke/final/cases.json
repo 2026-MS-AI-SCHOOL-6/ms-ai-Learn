@@ -1,0 +1,86 @@
+[
+  {
+    "type": "improved",
+    "rank": 1,
+    "id": "celebamask-hq_00567",
+    "delta_jf": 0.055258902288154,
+    "file": "final/cases/improved_01_celebamask-hq_00567.jpg"
+  },
+  {
+    "type": "improved",
+    "rank": 2,
+    "id": "celebamask-hq_00652",
+    "delta_jf": 0.05042210947819692,
+    "file": "final/cases/improved_02_celebamask-hq_00652.jpg"
+  },
+  {
+    "type": "improved",
+    "rank": 3,
+    "id": "celebamask-hq_00029",
+    "delta_jf": 0.03523534722999966,
+    "file": "final/cases/improved_03_celebamask-hq_00029.jpg"
+  },
+  {
+    "type": "improved",
+    "rank": 4,
+    "id": "celebamask-hq_00448",
+    "delta_jf": 0.028903807638752665,
+    "file": "final/cases/improved_04_celebamask-hq_00448.jpg"
+  },
+  {
+    "type": "improved",
+    "rank": 5,
+    "id": "celebamask-hq_00089",
+    "delta_jf": 0.026722921166001612,
+    "file": "final/cases/improved_05_celebamask-hq_00089.jpg"
+  },
+  {
+    "type": "improved",
+    "rank": 6,
+    "id": "celebamask-hq_00040",
+    "delta_jf": 0.02267049205649474,
+    "file": "final/cases/improved_06_celebamask-hq_00040.jpg"
+  },
+  {
+    "type": "worsened",
+    "rank": 1,
+    "id": "celebamask-hq_01128",
+    "delta_jf": -0.022359056342977524,
+    "file": "final/cases/worsened_01_celebamask-hq_01128.jpg"
+  },
+  {
+    "type": "worsened",
+    "rank": 2,
+    "id": "celebamask-hq_00012",
+    "delta_jf": -0.016422346878981364,
+    "file": "final/cases/worsened_02_celebamask-hq_00012.jpg"
+  },
+  {
+    "type": "worsened",
+    "rank": 3,
+    "id": "celebamask-hq_01375",
+    "delta_jf": -0.010638985749010454,
+    "file": "final/cases/worsened_03_celebamask-hq_01375.jpg"
+  },
+  {
+    "type": "worsened",
+    "rank": 4,
+    "id": "celebamask-hq_00477",
+    "delta_jf": -0.009095224915746547,
+    "file": "final/cases/worsened_04_celebamask-hq_00477.jpg"
+  },
+  {
+    "type": "worsened",
+    "rank": 5,
+    "id": "celebamask-hq_01294",
+    "delta_jf": -0.005494154496993198,
+    "file": "final/cases/worsened_05_celebamask-hq_01294.jpg"
+  },
+  {
+    "type": "worsened",
+    "rank": 6,
+    "id": "celebamask-hq_01441",
+    "delta_jf": -0.0050480810105105745,
+    "file": "final/cases/worsened_06_celebamask-hq_01441.jpg"
+  }
+]

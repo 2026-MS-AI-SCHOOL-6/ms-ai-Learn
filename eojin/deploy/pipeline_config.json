@@ -1,0 +1,31 @@
+{
+  "source": "experiments/overnight_20261111/stage1/best_pipeline.json (selected on Validation only; Test evaluated once)",
+  "input": {"size": [512, 512], "color": "RGB uint8", "normalize": "x/255, ImageNet mean (0.485,0.456,0.406) std (0.229,0.224,0.225)", "resize_inside_model": false,
+            "crop_rule": "head(hair+face)-centred square, side = 1.2 x long side, gray(128) padding, downscale to 512 (head ~426 px)"},
+  "classes": {"0": "background (incl. neck/clothes/accessories)", "1": "face (skin, eyes, brows, nose, mouth, ears, glasses, beard)", "2": "hair"},
+  "metric": "eval_methods.py jf3-v1 (J = hair IoU, F = boundary F1 at +-3 px, ignore label 255)",
+  "modes": {
+    "ensemble": {
+      "members": [
+        {"name": "unetplusplus_resnet34", "checkpoint": "checkpoints/unetplusplus_resnet34_best.pt", "weight": 0.7},
+        {"name": "deeplabv3plus_resnet34", "checkpoint": "checkpoints/deeplabv3plus_resnet34_best.pt", "weight": 0.3}
+      ],
+      "flip_tta": true, "rule": "threshold", "threshold": 0.55, "postprocess": "none",
+      "forward_passes": 4,
+      "scores": {"val": {"j": 0.9201, "f": 0.7881, "jf": 0.8541}, "test": {"j": 0.9212, "f": 0.8026, "jf": 0.8619}},
+      "latency_ms_per_image_T4": {"evaluate_wall": 53.2, "gpu_forward_only": 48.75}
+    },
+    "upp": {
+      "members": [{"name": "unetplusplus_resnet34", "checkpoint": "checkpoints/unetplusplus_resnet34_best.pt", "weight": 1.0}],
+      "flip_tta": false, "rule": "argmax", "forward_passes": 1,
+      "scores": {"val": {"j": 0.9168, "f": 0.7810, "jf": 0.8489}, "test": {"j": 0.9174, "f": 0.7946, "jf": 0.8560}},
+      "latency_ms_per_image_T4": {"evaluate_wall": 16.9, "gpu_forward_only": 16.28}
+    },
+    "dl": {
+      "members": [{"name": "deeplabv3plus_resnet34", "checkpoint": "checkpoints/deeplabv3plus_resnet34_best.pt", "weight": 1.0}],
+      "flip_tta": false, "rule": "argmax", "forward_passes": 1,
+      "scores": {"val": {"j": 0.9143, "f": 0.7674, "jf": 0.8409}, "test": {"j": 0.9152, "f": 0.7826, "jf": 0.8489}},
+      "latency_ms_per_image_T4": {"evaluate_wall": 9.8, "gpu_forward_only": 8.54}
+    }
+  }
+}

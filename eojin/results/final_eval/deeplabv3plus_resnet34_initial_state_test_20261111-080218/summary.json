@@ -1,0 +1,25 @@
+{
+ "name": "deeplabv3plus_resnet34_initial_state_test",
+ "made": "2026-11-11 08:02",
+ "module_version": "2.0.0",
+ "metric_version": "jf3-v1",
+ "tolerance_px": 3,
+ "jf": 0.0,
+ "j": 0.0,
+ "f": 0.0,
+ "n": 1000,
+ "datasets": [
+  {
+   "name": "hairseg-test",
+   "n": 1000,
+   "jf": 0.0,
+   "j": 0.0,
+   "f": 0.0,
+   "labels": "hairseg",
+   "warning": null
+  }
+ ],
+ "n_errors": 0,
+ "run_dir": "/home/azureuser/workspace/hairseg_project/final_eval/deeplabv3plus_resnet34_initial_state_test_20261111-080218",
+ "sec_per_image": 0.012361490798990417
+}

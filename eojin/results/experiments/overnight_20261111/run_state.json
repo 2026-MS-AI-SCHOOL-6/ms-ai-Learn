@@ -1,0 +1,119 @@
+{
+  "started_utc": "2026-11-11T13:48:50.307683+00:00",
+  "budget_hours": 8.0,
+  "hard_end_unix": 1794433730.3075948,
+  "train_end_unix": 1794430430.3075948,
+  "pid": 292451,
+  "steps": [
+    {
+      "name": "stage1",
+      "cmd": "stage1.py --budget-end 1794409130.3075948",
+      "start": "2026-11-11T13:48:50.333090+00:00",
+      "status": "ok",
+      "note": "",
+      "log": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/logs/stage1.log",
+      "end": "2026-11-11T14:04:37.716065+00:00",
+      "minutes": 15.789301188786824
+    },
+    {
+      "name": "ft01_bw_a4_r3_lr3e-5",
+      "cmd": "finetune.py --name ft01_bw_a4_r3_lr3e-5 --alpha 4.0 --radius 3 --lr 3e-05 --epochs 10 --patience 4 --deadline 1794430430.3075948",
+      "start": "2026-11-11T14:04:37.716579+00:00",
+      "status": "ok",
+      "note": "alpha=4.0 r=3 lr=3e-05 epochs<=10 patience=4",
+      "log": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/logs/ft01_bw_a4_r3_lr3e-5.log",
+      "end": "2026-11-11T14:38:40.591740+00:00",
+      "minutes": 34.047512976328534
+    },
+    {
+      "name": "ft02_cedice_lr3e-5",
+      "cmd": "finetune.py --name ft02_cedice_lr3e-5 --alpha 0.0 --radius 3 --lr 3e-05 --epochs 8 --patience 4 --deadline 1794430430.3075948",
+      "start": "2026-11-11T14:38:40.592375+00:00",
+      "status": "ok",
+      "note": "alpha=0.0 r=3 lr=3e-05 epochs<=8 patience=4",
+      "log": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/logs/ft02_cedice_lr3e-5.log",
+      "end": "2026-11-11T15:12:27.488839+00:00",
+      "minutes": 33.78118642965953
+    },
+    {
+      "name": "ft03_bw_a10_r3_lr3e-5",
+      "cmd": "finetune.py --name ft03_bw_a10_r3_lr3e-5 --alpha 10.0 --radius 3 --lr 3e-05 --epochs 10 --patience 4 --deadline 1794430430.3075948",
+      "start": "2026-11-11T15:12:27.489441+00:00",
+      "status": "ok",
+      "note": "alpha=10.0 r=3 lr=3e-05 epochs<=10 patience=4",
+      "log": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/logs/ft03_bw_a10_r3_lr3e-5.log",
+      "end": "2026-11-11T15:46:32.566435+00:00",
+      "minutes": 34.08419990539551
+    },
+    {
+      "name": "ft04_bw_a4_r3_lr6e-5",
+      "cmd": "finetune.py --name ft04_bw_a4_r3_lr6e-5 --alpha 4.0 --radius 3 --lr 6e-05 --epochs 10 --patience 4 --deadline 1794430430.3075948",
+      "start": "2026-11-11T15:46:32.567095+00:00",
+      "status": "ok",
+      "note": "alpha=4.0 r=3 lr=6e-05 epochs<=10 patience=4",
+      "log": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/logs/ft04_bw_a4_r3_lr6e-5.log",
+      "end": "2026-11-11T16:20:33.113770+00:00",
+      "minutes": 34.00870462258657
+    },
+    {
+      "name": "ft05_bw_a4_r5_lr3e-05",
+      "cmd": "finetune.py --name ft05_bw_a4_r5_lr3e-05 --alpha 4.0 --radius 5 --lr 3e-05 --epochs 10 --patience 4 --deadline 1794430430.3075948",
+      "start": "2026-11-11T16:20:33.114432+00:00",
+      "status": "ok",
+      "note": "alpha=4.0 r=5 lr=3e-05 epochs<=10 patience=4",
+      "log": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/logs/ft05_bw_a4_r5_lr3e-05.log",
+      "end": "2026-11-11T16:54:42.870364+00:00",
+      "minutes": 34.16218247413635
+    },
+    {
+      "name": "final",
+      "cmd": "final.py --budget-end 1794432530.3075948",
+      "start": "2026-11-11T16:54:42.872556+00:00",
+      "status": "ok",
+      "note": "",
+      "log": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/logs/final.log",
+      "end": "2026-11-11T16:57:00.366388+00:00",
+      "minutes": 2.2911595940589904
+    },
+    {
+      "name": "report",
+      "start": "2026-11-11T16:57:00.370297+00:00",
+      "status": "ok",
+      "end": "2026-11-11T16:57:03.740752+00:00",
+      "minutes": 0
+    },
+    {
+      "name": "backup",
+      "start": "2026-11-11T16:57:03.741392+00:00",
+      "status": "ok",
+      "end": "2026-11-11T16:57:07.623566+00:00",
+      "minutes": 0
+    },
+    {
+      "name": "report_after_backup",
+      "start": "2026-11-11T16:57:07.624198+00:00",
+      "status": "ok",
+      "end": "2026-11-11T16:57:10.995866+00:00",
+      "minutes": 0
+    }
+  ],
+  "preflight": {
+    "gpu_free": true,
+    "gpu_apps": "",
+    "disk_free_gb": 32.161763328,
+    "data_present": true,
+    "budget_hours": 8.0,
+    "hard_end": "2026-11-11T21:48:50.307595",
+    "train_end": "2026-11-11T20:53:50.307595"
+  },
+  "elapsed_hours": 3.1390802245007623,
+  "stage2_results": {
+    "ft01_bw_a4_r3_lr3e-5": 0.8488661735262093,
+    "ft02_cedice_lr3e-5": 0.8488661735262093,
+    "ft03_bw_a10_r3_lr3e-5": 0.8488661735262093,
+    "ft04_bw_a4_r3_lr6e-5": 0.8488661735262093,
+    "ft05_bw_a4_r5_lr3e-05": 0.8488661735262093
+  },
+  "end_reason": "completed plan",
+  "finished_utc": "2026-11-11T16:57:10.996395+00:00"
+}

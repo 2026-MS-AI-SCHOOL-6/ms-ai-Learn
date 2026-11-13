@@ -1,0 +1,16 @@
+{
+  "name": "smoke_bw",
+  "state": "finished",
+  "stop_reason": "max_epochs",
+  "best_val_jf": 0.8752148938382172,
+  "best_epoch": 1,
+  "improved_over_start": true,
+  "start_val_jf": 0.8488661735262093,
+  "epochs_run": 3,
+  "hours_this_process": 0.0023483975728352865,
+  "best_checkpoint": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/smoke/smoke_bw/checkpoints/best.pt",
+  "config_sha256": "7054a22f9c8bb777b6828e777d55b32dbc93e2a2828811bdbd70e67f690fa950",
+  "finished_utc": "2026-11-11T13:43:14.556734+00:00",
+  "epochs_since_best": 2,
+  "epoch": 1
+}

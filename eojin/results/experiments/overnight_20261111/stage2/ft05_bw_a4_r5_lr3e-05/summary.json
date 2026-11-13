@@ -1,0 +1,16 @@
+{
+  "name": "ft05_bw_a4_r5_lr3e-05",
+  "state": "finished",
+  "stop_reason": "early_stopping",
+  "best_val_jf": 0.8488661735262093,
+  "best_epoch": 0,
+  "improved_over_start": false,
+  "start_val_jf": 0.8488661735262093,
+  "epochs_run": 4,
+  "hours_this_process": 0.5679297528664271,
+  "best_checkpoint": null,
+  "config_sha256": "c8e06340aad77c6ded5c1ac2abe7626cb25c8d70af734e15f95c5d2236271605",
+  "finished_utc": "2026-11-11T16:54:41.626859+00:00",
+  "epochs_since_best": 4,
+  "epoch": 0
+}

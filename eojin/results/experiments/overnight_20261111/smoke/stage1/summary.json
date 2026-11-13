@@ -1,0 +1,61 @@
+{
+  "made_utc": "2026-11-11T13:44:45.333581+00:00",
+  "n_val": 24,
+  "selected": {
+    "spec": {
+      "members": [
+        [
+          "upp",
+          0.4
+        ],
+        [
+          "dl",
+          0.6
+        ]
+      ],
+      "flip": true,
+      "rule": "threshold",
+      "threshold": 0.55,
+      "min_component": 0,
+      "fill_holes": 3000
+    },
+    "label": "uppx0.4+dlx0.6+flipTTA+thr0.55+fill<3000",
+    "val_jf": 0.8813659812742499
+  },
+  "official_val": {
+    "j": 0.9411249205839617,
+    "f": 0.8216070419645378,
+    "jf": 0.8813659812742499,
+    "n": 24
+  },
+  "official_run_dir": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/smoke/stage1/official/stage1_selected_val_20261111-134443",
+  "official_minus_cached": 0.0,
+  "upp_baseline_val": {
+    "j": 0.9366488927302358,
+    "f": 0.8078892076762472,
+    "jf": 0.8722690502032414
+  },
+  "gain_over_upp": 0.009096931071008507,
+  "inference_ms_per_img": {
+    "upp": 25.582975541510677,
+    "upp_flip": 16.448478499417735,
+    "dl": 49.4906093751221,
+    "dl_flip": 8.346725583578518
+  },
+  "checkpoints": {
+    "upp": {
+      "path": "/home/azureuser/workspace/hairseg_project/runs/unetplusplus_full_20261111/checkpoints/best.pt",
+      "model_name": "unetplusplus",
+      "epoch": 28,
+      "best_validation_jf": 0.848870585802489
+    },
+    "dl": {
+      "path": "/home/azureuser/workspace/hairseg_project/runs/deeplabv3plus_full_20261111/checkpoints/best.pt",
+      "model_name": "deeplabv3plus",
+      "epoch": 30,
+      "best_validation_jf": 0.8408877317137738
+    }
+  },
+  "minutes": 0.500943120320638,
+  "n_configs": 33
+}

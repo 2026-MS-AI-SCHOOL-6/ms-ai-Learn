@@ -1,0 +1,425 @@
+{
+  "stage1": {
+    "made_utc": "2026-11-11T14:04:36.761789+00:00",
+    "n_val": 1000,
+    "selected": {
+      "spec": {
+        "members": [
+          [
+            "upp",
+            0.7
+          ],
+          [
+            "dl",
+            0.3
+          ]
+        ],
+        "flip": true,
+        "rule": "threshold",
+        "threshold": 0.55,
+        "min_component": 0,
+        "fill_holes": 0
+      },
+      "label": "uppx0.7+dlx0.3+flipTTA+thr0.55",
+      "val_jf": 0.8541429328327175
+    },
+    "official_val": {
+      "j": 0.9201406120411045,
+      "f": 0.7881452536243305,
+      "jf": 0.8541429328327175,
+      "n": 1000
+    },
+    "official_run_dir": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/stage1/official/stage1_selected_val_20261111-140336",
+    "official_minus_cached": 0.0,
+    "upp_baseline_val": {
+      "j": 0.9167609683911982,
+      "f": 0.7809707569577528,
+      "jf": 0.8488658626744755
+    },
+    "gain_over_upp": 0.00527707015824197,
+    "inference_ms_per_img": {
+      "upp": 16.2777501010205,
+      "upp_flip": 16.228123872046126,
+      "dl": 8.542914524085063,
+      "dl_flip": 7.698503593936039
+    },
+    "checkpoints": {
+      "upp": {
+        "path": "/home/azureuser/workspace/hairseg_project/runs/unetplusplus_full_20261111/checkpoints/best.pt",
+        "model_name": "unetplusplus",
+        "epoch": 28,
+        "best_validation_jf": 0.848870585802489
+      },
+      "dl": {
+        "path": "/home/azureuser/workspace/hairseg_project/runs/deeplabv3plus_full_20261111/checkpoints/best.pt",
+        "model_name": "deeplabv3plus",
+        "epoch": 30,
+        "best_validation_jf": 0.8408877317137738
+      }
+    },
+    "minutes": 15.72828840414683,
+    "n_configs": 33
+  },
+  "stage2": [
+    {
+      "name": "ft01_bw_a4_r3_lr3e-5",
+      "lr": 3e-05,
+      "epochs_run": 4,
+      "best_epoch_any": 2,
+      "best_val_j": 0.914469741752805,
+      "best_val_f": 0.7799491439933353,
+      "best_val_jf": 0.8472094428730702,
+      "stop_reason": "early_stopping",
+      "train_hours": 0.5304106392422222,
+      "val_hours": 0.029639093063055448,
+      "peak_train_gib": 2.59765625,
+      "checkpoint": null,
+      "alpha": 4.0,
+      "radius": 3
+    },
+    {
+      "name": "ft02_cedice_lr3e-5",
+      "lr": 3e-05,
+      "epochs_run": 4,
+      "best_epoch_any": 2,
+      "best_val_j": 0.9156999274868048,
+      "best_val_f": 0.7811427107488862,
+      "best_val_jf": 0.8484213191178456,
+      "stop_reason": "early_stopping",
+      "train_hours": 0.5263172521869436,
+      "val_hours": 0.029390003345557084,
+      "peak_train_gib": 2.59765625,
+      "checkpoint": null,
+      "alpha": 0.0,
+      "radius": 3
+    },
+    {
+      "name": "ft03_bw_a10_r3_lr3e-5",
+      "lr": 3e-05,
+      "epochs_run": 4,
+      "best_epoch_any": 4,
+      "best_val_j": 0.914127398012848,
+      "best_val_f": 0.7773364403265248,
+      "best_val_jf": 0.8457319191696864,
+      "stop_reason": "early_stopping",
+      "train_hours": 0.5311938005813903,
+      "val_hours": 0.0295596601586092,
+      "peak_train_gib": 2.59765625,
+      "checkpoint": null,
+      "alpha": 10.0,
+      "radius": 3
+    },
+    {
+      "name": "ft04_bw_a4_r3_lr6e-5",
+      "lr": 6e-05,
+      "epochs_run": 4,
+      "best_epoch_any": 2,
+      "best_val_j": 0.9115759862631249,
+      "best_val_f": 0.7723688359210211,
+      "best_val_jf": 0.841972411092073,
+      "stop_reason": "early_stopping",
+      "train_hours": 0.5301143519230572,
+      "val_hours": 0.029383189128333875,
+      "peak_train_gib": 2.59765625,
+      "checkpoint": null,
+      "alpha": 4.0,
+      "radius": 3
+    },
+    {
+      "name": "ft05_bw_a4_r5_lr3e-05",
+      "lr": 3e-05,
+      "epochs_run": 4,
+      "best_epoch_any": 2,
+      "best_val_j": 0.9149159463123503,
+      "best_val_f": 0.7809319849581771,
+      "best_val_jf": 0.8479239656352637,
+      "stop_reason": "early_stopping",
+      "train_hours": 0.5326572216733317,
+      "val_hours": 0.029352474585274548,
+      "peak_train_gib": 2.59765625,
+      "checkpoint": null,
+      "alpha": 4.0,
+      "radius": 5
+    }
+  ],
+  "candidates": [
+    {
+      "source": "stage1",
+      "label": "uppx0.7+dlx0.3+flipTTA+thr0.55",
+      "val_jf": 0.8541429328327175,
+      "spec": {
+        "members": [
+          [
+            "upp",
+            0.7
+          ],
+          [
+            "dl",
+            0.3
+          ]
+        ],
+        "flip": true,
+        "rule": "threshold",
+        "threshold": 0.55,
+        "min_component": 0,
+        "fill_holes": 0
+      },
+      "paths": {
+        "upp": "/home/azureuser/workspace/hairseg_project/runs/unetplusplus_full_20261111/checkpoints/best.pt",
+        "dl": "/home/azureuser/workspace/hairseg_project/runs/deeplabv3plus_full_20261111/checkpoints/best.pt"
+      }
+    }
+  ],
+  "decision": {
+    "made_utc": "2026-11-11T16:54:45.585267+00:00",
+    "reference_upp_val_jf": 0.8488661735262093,
+    "min_gain": 0.0003,
+    "candidates": [
+      {
+        "source": "stage1",
+        "label": "uppx0.7+dlx0.3+flipTTA+thr0.55",
+        "val_jf": 0.8541429328327175
+      }
+    ],
+    "selected": {
+      "source": "stage1",
+      "label": "uppx0.7+dlx0.3+flipTTA+thr0.55",
+      "val_jf": 0.8541429328327175,
+      "spec": {
+        "members": [
+          [
+            "upp",
+            0.7
+          ],
+          [
+            "dl",
+            0.3
+          ]
+        ],
+        "flip": true,
+        "rule": "threshold",
+        "threshold": 0.55,
+        "min_component": 0,
+        "fill_holes": 0
+      },
+      "paths": {
+        "upp": "/home/azureuser/workspace/hairseg_project/runs/unetplusplus_full_20261111/checkpoints/best.pt",
+        "dl": "/home/azureuser/workspace/hairseg_project/runs/deeplabv3plus_full_20261111/checkpoints/best.pt"
+      }
+    }
+  },
+  "final": {
+    "made_utc": "2026-11-11T16:56:59.354585+00:00",
+    "selected": {
+      "source": "stage1",
+      "label": "uppx0.7+dlx0.3+flipTTA+thr0.55",
+      "val_jf": 0.8541429328327175,
+      "spec": {
+        "members": [
+          [
+            "upp",
+            0.7
+          ],
+          [
+            "dl",
+            0.3
+          ]
+        ],
+        "flip": true,
+        "rule": "threshold",
+        "threshold": 0.55,
+        "min_component": 0,
+        "fill_holes": 0
+      },
+      "paths": {
+        "upp": "/home/azureuser/workspace/hairseg_project/runs/unetplusplus_full_20261111/checkpoints/best.pt",
+        "dl": "/home/azureuser/workspace/hairseg_project/runs/deeplabv3plus_full_20261111/checkpoints/best.pt"
+      }
+    },
+    "official_val": {
+      "j": 0.9201406120411045,
+      "f": 0.7881452536243305,
+      "jf": 0.8541429328327175,
+      "n": 1000
+    },
+    "official_val_run": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/final/final_selected_val_20261111-165447",
+    "test": {
+      "j": 0.921204893068292,
+      "f": 0.8025824967066928,
+      "jf": 0.8618936948874925,
+      "n": 1000
+    },
+    "test_split": "test",
+    "test_run": "/home/azureuser/workspace/hairseg_project/experiments/overnight_20261111/final/final_selected_test_20261111-165550",
+    "test_seconds": 64.02926206588745,
+    "sec_per_image_test": 0.05317779922295449,
+    "analysis_file": "final/test_analysis.json",
+    "minutes": 2.2295097986857098
+  },
+  "test_analysis": {
+    "split": "test",
+    "n": 1000,
+    "new": {
+      "j": 0.921204893068292,
+      "f": 0.8025824967066928,
+      "jf": 0.8618936948874925
+    },
+    "versus": {
+      "unetplusplus": {
+        "reference": {
+          "j": 0.917389107,
+          "f": 0.7946129479999999,
+          "jf": 0.856001027
+        },
+        "delta_j": {
+          "mean": 0.003815786068291958,
+          "ci95": [
+            0.0025402067868494417,
+            0.005262580541761509
+          ],
+          "better": 661,
+          "worse": 339,
+          "tie": 0
+        },
+        "delta_f": {
+          "mean": 0.007969548706692793,
+          "ci95": [
+            0.006029604351700825,
+            0.009877765343525666
+          ],
+          "better": 610,
+          "worse": 390,
+          "tie": 0
+        },
+        "delta_jf": {
+          "mean": 0.005892667887492375,
+          "ci95": [
+            0.0044332337850695935,
+            0.007422843683264264
+          ],
+          "better": 630,
+          "worse": 370,
+          "tie": 0
+        },
+        "delta_jf_by_group": {
+          "celebamask-hq": {
+            "n": 700,
+            "mean": 0.004397739770413828
+          },
+          "hard": {
+            "n": 300,
+            "mean": 0.004076847459038883
+          },
+          "lapa": {
+            "n": 300,
+            "mean": 0.009380833494008986
+          },
+          "normal": {
+            "n": 700,
+            "mean": 0.0066708766425438715
+          },
+          "tag:bangs": {
+            "n": 94,
+            "mean": 0.004507156445695506
+          },
+          "tag:beard": {
+            "n": 62,
+            "mean": 0.003946575340384749
+          },
+          "tag:eyeglasses": {
+            "n": 51,
+            "mean": 0.001965896813126902
+          },
+          "tag:receding_bald": {
+            "n": 108,
+            "mean": 0.0034224089151105694
+          },
+          "tag:side_face": {
+            "n": 82,
+            "mean": 0.004785502359967558
+          }
+        }
+      },
+      "deeplabv3plus": {
+        "reference": {
+          "j": 0.915173354,
+          "f": 0.782581878,
+          "jf": 0.848877624
+        },
+        "delta_j": {
+          "mean": 0.006031539068291957,
+          "ci95": [
+            0.004843878692734155,
+            0.007233639491370795
+          ],
+          "better": 748,
+          "worse": 252,
+          "tie": 0
+        },
+        "delta_f": {
+          "mean": 0.020000618706692792,
+          "ci95": [
+            0.0176298561660234,
+            0.02238953595479155
+          ],
+          "better": 731,
+          "worse": 269,
+          "tie": 0
+        },
+        "delta_jf": {
+          "mean": 0.013016070887492374,
+          "ci95": [
+            0.011394229148097705,
+            0.014591646667886624
+          ],
+          "better": 749,
+          "worse": 251,
+          "tie": 0
+        },
+        "delta_jf_by_group": {
+          "celebamask-hq": {
+            "n": 700,
+            "mean": 0.010821272627556682
+          },
+          "hard": {
+            "n": 300,
+            "mean": 0.013145774125705546
+          },
+          "lapa": {
+            "n": 300,
+            "mean": 0.01813726682734232
+          },
+          "normal": {
+            "n": 700,
+            "mean": 0.012960483785401013
+          },
+          "tag:bangs": {
+            "n": 94,
+            "mean": 0.015111167083993376
+          },
+          "tag:beard": {
+            "n": 62,
+            "mean": 0.014934785017804096
+          },
+          "tag:eyeglasses": {
+            "n": 51,
+            "mean": 0.014571896813126905
+          },
+          "tag:receding_bald": {
+            "n": 108,
+            "mean": 0.010944927433629086
+          },
+          "tag:side_face": {
+            "n": 82,
+            "mean": 0.010616258457528527
+          }
+        }
+      }
+    },
+    "target_0_9": {
+      "reached": false,
+      "gap": 0.038106305112507566,
+      "share_images_ge_0_9": 0.392
+    }
+  }
+}

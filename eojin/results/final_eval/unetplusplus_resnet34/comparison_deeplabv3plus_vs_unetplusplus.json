@@ -1,0 +1,245 @@
+{
+  "made_utc": "2026-11-11T12:58:01.771355+00:00",
+  "sources": {
+    "deeplabv3plus_val": "/home/azureuser/workspace/hairseg_project/final_eval/deeplabv3plus_resnet34_best_val_20261111-061458",
+    "unetplusplus_val": "/home/azureuser/workspace/hairseg_project/final_eval/unetplusplus_resnet34/unetplusplus_resnet34_best_val_20261111-125638",
+    "deeplabv3plus_test": "/home/azureuser/workspace/hairseg_project/final_eval/deeplabv3plus_resnet34_best_test_20261111-061526",
+    "unetplusplus_test": "/home/azureuser/workspace/hairseg_project/final_eval/unetplusplus_resnet34/unetplusplus_resnet34_best_test_20261111-125713"
+  },
+  "criteria_identical": {
+    "val": {
+      "metric_version": true,
+      "metric_module_version": true,
+      "boundary_tolerance_px": true,
+      "prediction_rule": true,
+      "preprocessing": true,
+      "labels": true,
+      "ignore_index": true,
+      "amp": true,
+      "batch_size": true,
+      "official_data_check_passed": true
+    },
+    "test": {
+      "metric_version": true,
+      "metric_module_version": true,
+      "boundary_tolerance_px": true,
+      "prediction_rule": true,
+      "preprocessing": true,
+      "labels": true,
+      "ignore_index": true,
+      "amp": true,
+      "batch_size": true,
+      "official_data_check_passed": true
+    }
+  },
+  "splits": {
+    "val": {
+      "n": 1000,
+      "same_image_ids": true,
+      "deeplabv3plus": {
+        "epoch": 30,
+        "j": 0.914336468911781,
+        "f": 0.7674293961923281,
+        "jf": 0.8408829325520546,
+        "subgroups": {
+          "celebamask-hq": {
+            "n": 700,
+            "jf": 0.8307332478807987,
+            "j": 0.9142746499609906,
+            "f": 0.7471918458006067
+          },
+          "hard": {
+            "n": 300,
+            "jf": 0.810331639267572,
+            "j": 0.8997531292761848,
+            "f": 0.7209101492589592
+          },
+          "lapa": {
+            "n": 300,
+            "jf": 0.8645655301183183,
+            "j": 0.9144807131302919,
+            "f": 0.8146503471063447
+          },
+          "normal": {
+            "n": 700,
+            "jf": 0.85397634395969,
+            "j": 0.9205864716127509,
+            "f": 0.7873662163066292
+          }
+        }
+      },
+      "unetplusplus": {
+        "epoch": 28,
+        "j": 0.9167609011688164,
+        "f": 0.7809714458836022,
+        "jf": 0.8488661735262093,
+        "subgroups": {
+          "celebamask-hq": {
+            "n": 700,
+            "jf": 0.8364450391278677,
+            "j": 0.9148569956823108,
+            "f": 0.7580330825734244
+          },
+          "hard": {
+            "n": 300,
+            "jf": 0.8182527594589363,
+            "j": 0.900745698951217,
+            "f": 0.7357598199666555
+          },
+          "lapa": {
+            "n": 300,
+            "jf": 0.8778488204556734,
+            "j": 0.9212033473039961,
+            "f": 0.8344942936073504
+          },
+          "normal": {
+            "n": 700,
+            "jf": 0.8619862081264692,
+            "j": 0.9236245592620732,
+            "f": 0.8003478569908651
+          }
+        }
+      },
+      "delta_j": {
+        "unetpp_minus_deeplab": 0.002424426000000001,
+        "paired_bootstrap_95ci": [
+          0.0004770900000000002,
+          0.004253291000000001
+        ],
+        "unetpp_better": 661,
+        "deeplab_better": 338,
+        "tie": 1
+      },
+      "delta_f": {
+        "unetpp_minus_deeplab": 0.013542044000000001,
+        "paired_bootstrap_95ci": [
+          0.010882121000000002,
+          0.016138713999999995
+        ],
+        "unetpp_better": 655,
+        "deeplab_better": 345,
+        "tie": 0
+      },
+      "delta_jf": {
+        "unetpp_minus_deeplab": 0.007983234,
+        "paired_bootstrap_95ci": [
+          0.005914323,
+          0.009959507000000003
+        ],
+        "unetpp_better": 652,
+        "deeplab_better": 348,
+        "tie": 0
+      },
+      "delta_subgroups_jf": {
+        "celebamask-hq": 0.005711791247068998,
+        "hard": 0.007921120191364261,
+        "lapa": 0.013283290337355091,
+        "normal": 0.00800986416677918
+      }
+    },
+    "test": {
+      "n": 1000,
+      "same_image_ids": true,
+      "deeplabv3plus": {
+        "epoch": 30,
+        "j": 0.9151733552616715,
+        "f": 0.7825818775340301,
+        "jf": 0.8488776163978508,
+        "subgroups": {
+          "celebamask-hq": {
+            "n": 700,
+            "jf": 0.839138435262086,
+            "j": 0.9152103826873955,
+            "f": 0.7630664878367767
+          },
+          "hard": {
+            "n": 300,
+            "jf": 0.8248493669822701,
+            "j": 0.9052667615592463,
+            "f": 0.7444319724052939
+          },
+          "lapa": {
+            "n": 300,
+            "jf": 0.8716023723813019,
+            "j": 0.9150869579349825,
+            "f": 0.8281177868276214
+          },
+          "normal": {
+            "n": 700,
+            "jf": 0.8591754375759568,
+            "j": 0.9194190382769968,
+            "f": 0.798931836874917
+          }
+        }
+      },
+      "unetplusplus": {
+        "epoch": 28,
+        "j": 0.9173891092130213,
+        "f": 0.7946129433347191,
+        "jf": 0.8560010262738703,
+        "subgroups": {
+          "celebamask-hq": {
+            "n": 700,
+            "jf": 0.8455619645321755,
+            "j": 0.9163938662791575,
+            "f": 0.7747300627851934
+          },
+          "hard": {
+            "n": 300,
+            "jf": 0.833918273993953,
+            "j": 0.9072684041348666,
+            "f": 0.7605681438530393
+          },
+          "lapa": {
+            "n": 300,
+            "jf": 0.8803588370044916,
+            "j": 0.9197113427253707,
+            "f": 0.8410063312836128
+          },
+          "normal": {
+            "n": 700,
+            "jf": 0.8654650629652635,
+            "j": 0.9217265542465163,
+            "f": 0.8092035716840107
+          }
+        }
+      },
+      "delta_j": {
+        "unetpp_minus_deeplab": 0.002215753,
+        "paired_bootstrap_95ci": [
+          0.00048593600000000083,
+          0.003868607999999999
+        ],
+        "unetpp_better": 627,
+        "deeplab_better": 373,
+        "tie": 0
+      },
+      "delta_f": {
+        "unetpp_minus_deeplab": 0.012031070000000001,
+        "paired_bootstrap_95ci": [
+          0.009284275999999998,
+          0.01477638
+        ],
+        "unetpp_better": 640,
+        "deeplab_better": 360,
+        "tie": 0
+      },
+      "delta_jf": {
+        "unetpp_minus_deeplab": 0.007123402999999998,
+        "paired_bootstrap_95ci": [
+          0.005128754,
+          0.009111172999999998
+        ],
+        "unetpp_better": 646,
+        "deeplab_better": 354,
+        "tie": 0
+      },
+      "delta_subgroups_jf": {
+        "celebamask-hq": 0.00642352927008949,
+        "hard": 0.009068907011682947,
+        "lapa": 0.008756464623189686,
+        "normal": 0.006289625389306663
+      }
+    }
+  }
+}
