@@ -1,0 +1,14 @@
+{
+ "out": "/home/azureuser/outputs/b2_bw",
+ "epochs": 30,
+ "batch": 8,
+ "lr_enc": 6e-05,
+ "lr_dec": 0.0006,
+ "wd": 0.01,
+ "dice": 0.5,
+ "bw": 4.0,
+ "band": 3,
+ "workers": 4,
+ "seed": 42,
+ "max_steps": 0
+}

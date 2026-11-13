@@ -1,0 +1,378 @@
+<title>머리카락 분할 실험 흐름</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 위에서 아래로 흐르는 한 줄 단계도 + 단계 안에 구성 나무·판정 규칙. 단계 번호는 실제 실행 순서 */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --ink:#1b2230; --muted:#5d6676; --line:#d7dce4;
+  --accent:#2f5d8c; --accent-soft:#e3ecf6;
+  --done:#2e7d4f; --done-soft:#e2f2e8; --run:#a86400; --run-soft:#fbefd9; --wait:#6b7280; --wait-soft:#eceef2; --no:#b23b3b; --no-soft:#f8e3e3;
+  --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#12161d; --surface:#1a2029; --ink:#e6e9ee; --muted:#9aa3b2; --line:#2e3644;
+  --accent:#7fb0e3; --accent-soft:#1f2f42;
+  --done:#6cc493; --done-soft:#17321f; --run:#f0b25a; --run-soft:#3a2a10; --wait:#9aa3b2; --wait-soft:#252b35; --no:#ef8a8a; --no-soft:#3a1c1c;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#12161d; --surface:#1a2029; --ink:#e6e9ee; --muted:#9aa3b2; --line:#2e3644;
+  --accent:#7fb0e3; --accent-soft:#1f2f42;
+  --done:#6cc493; --done-soft:#17321f; --run:#f0b25a; --run-soft:#3a2a10; --wait:#9aa3b2; --wait-soft:#252b35; --no:#ef8a8a; --no-soft:#3a1c1c;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:28px;line-height:1.25;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:18px;margin:0;text-wrap:balance}
+p{margin:0}
+.lede{color:var(--muted);max-width:65ch}
+code,.mono{font-family:var(--mono);font-size:.88em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.02em}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.done{color:var(--done);background:var(--done-soft)} .run{color:var(--run);background:var(--run-soft)} .wait{color:var(--wait);background:var(--wait-soft)}
+.no{color:var(--no);background:var(--no-soft)}
+.run::before{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.run::before{animation:none}}
+
+/* 단계도 */
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:40px 1fr;gap:0 14px}
+.rail{display:flex;flex-direction:column;align-items:center}
+.num{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:500;font-size:14px;border:2px solid var(--line);background:var(--surface);color:var(--muted)}
+.step.is-done .num{border-color:var(--done);color:var(--done)}
+.step.is-run .num{border-color:var(--run);color:var(--run)}
+.rail::after{content:"";flex:1;width:2px;background:var(--line);margin:4px 0}
+.step:last-child .rail::after{display:none}
+.body{padding-bottom:26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:32px}
+.file{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.body ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:2px}
+.body li::marker{color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.panel h3{font-size:13px;margin:0;color:var(--muted);font-weight:500;letter-spacing:.04em}
+.out{font-size:13px;color:var(--muted)} .out b{color:var(--ink);font-weight:500}
+
+/* 추론 파이프라인 */
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
+.box{border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--bg)}
+.box.acc{border-color:var(--accent);background:var(--accent-soft)}
+.arr{color:var(--muted)}
+.branches{display:grid;gap:6px}
+.br{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;font-size:13px}
+.br .k{font-weight:500}
+
+/* 구성 나무 */
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{padding-left:22px;border-left:2px solid var(--line);margin-left:9px;display:flex;flex-direction:column;gap:6px;padding-top:6px}
+.tree li{position:relative}
+.tree ul>li::before{content:"";position:absolute;left:-22px;top:15px;width:16px;height:2px;background:var(--line)}
+.node{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:13.5px}
+.node .id{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.node .v{margin-left:auto;font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.node .v.pend{color:var(--muted)}
+
+/* 판정 */
+.rule{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cond{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--bg);font-size:13px;display:flex;flex-direction:column;gap:2px}
+.cond b{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.03em}
+.and{font-size:13px;color:var(--muted)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:12px}
+td.n{font-family:var(--mono);text-align:right} th.n{text-align:right}
+.note{font-size:13px;color:var(--muted);max-width:65ch}
+.zs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:720px){.zs{grid-template-columns:1fr}}
+/* 손실함수 */
+.formula{border:1px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:8px 12px;font-size:14px;color:var(--ink)}
+.formula.small{font-size:12.5px;line-height:1.7}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sub{display:flex;flex-direction:column;gap:8px;min-width:0}
+.sub h3{font-size:14px;margin:0;color:var(--ink);font-weight:700;letter-spacing:0}
+.sub p{max-width:68ch}
+.code{margin:0;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--ink)}
+.code code{font-size:inherit}
+ul.note{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:2px}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+/* 모델 구조 */
+.model{gap:14px;padding:18px 18px 16px}
+.prose{display:flex;flex-direction:column;gap:8px;max-width:68ch}
+.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.arch .col{display:flex;flex-direction:column;gap:6px;position:relative}
+.arch .col+.col::before{content:"→";position:absolute;left:-11px;top:26px;color:var(--muted);font-size:13px}
+.arch .lbl{font-size:12px;color:var(--muted);letter-spacing:.03em;min-height:2.6em}
+.blk{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:var(--bg);font-size:12.5px;line-height:1.45}
+.blk.s{width:var(--w);font-family:var(--mono);font-size:11.5px;background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.blk.in{font-family:var(--mono);font-size:11.5px}
+.blk.new{border-style:dashed;border-color:var(--run)}
+.blk.new em{font-style:normal;color:var(--run);font-size:11.5px;margin-left:4px}
+.blk.acc{border-color:var(--accent);background:var(--accent-soft)}
+@media (max-width:720px){.arch{grid-template-columns:repeat(2,minmax(0,1fr))}.arch .col:nth-child(3)::before{display:none}}
+@media (max-width:420px){.arch{grid-template-columns:1fr}.arch .col::before{display:none}.arch .lbl{min-height:0}}
+@media (max-width:560px){.rule{grid-template-columns:1fr}.br{grid-template-columns:1fr;gap:2px}h1{font-size:23px}}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>머리카락 분할 실험 흐름</h1>
+    <p class="lede">SegFormer-B2를 공식 train 8,000장으로 학습하고, 후처리 5가지를 val 1,000장으로만 판정한 뒤 test 1,000장은 마지막에 한 번 채점합니다. 기준 시각 11/11 한국 시간 17:30, 모든 단계 끝남.</p>
+    <div class="legend"><span class="chip done">끝남</span><span class="chip run">진행 중</span><span class="chip wait">대기</span></div>
+  </header>
+
+  <section class="panel model">
+    <h2>우리가 쓴 모델: SegFormer-B2</h2>
+    <div class="prose">
+      <p>NVIDIA가 ADE20K(150개 라벨의 장면 분할 데이터)로 사전학습해 사진 보는 눈을 만들어 둔 B2를 내려받았습니다. ADE20K에는 머리카락 라벨이 없어서, 맨 마지막 출력층(768 → 150)을 배경·얼굴·머리카락 3개(768 → 3)로 바꿔 끼웠습니다. 나머지 부분은 사전학습 값을 그대로 이어받았고, 그 상태에서 hairseg train 8,000장으로 학습했습니다.</p>
+      <p>SegFormer는 512×512 사진을 S1부터 S4까지 점점 줄여 가며 요약하고(인코더), 네 요약을 합쳐서 픽셀마다 3클래스 점수를 냅니다(디코더). 그 점수를 원본 크기로 키운 뒤 argmax로 가장 높은 클래스를 골라 머리카락 마스크를 만듭니다. 마스크의 테두리가 머리카락 경계입니다.</p>
+    </div>
+    <div class="arch">
+      <div class="col">
+        <span class="lbl">입력</span>
+        <div class="blk in">사진 512×512×3</div>
+      </div>
+      <div class="col">
+        <span class="lbl">인코더 (점점 줄이며 요약)</span>
+        <div class="blk s" style="--w:100%">S1 · 128×128 · 64채널</div>
+        <div class="blk s" style="--w:80%">S2 · 64×64 · 128채널</div>
+        <div class="blk s" style="--w:62%">S3 · 32×32 · 320채널</div>
+        <div class="blk s" style="--w:46%">S4 · 16×16 · 512채널</div>
+      </div>
+      <div class="col">
+        <span class="lbl">디코더 (네 요약 합치기)</span>
+        <div class="blk">네 요약을 각각 768채널로 맞추고 128×128로 키움</div>
+        <div class="blk">이어 붙여 하나로 섞음 (768채널)</div>
+        <div class="blk new">출력층 768 → 3 <em>새로 끼움</em></div>
+      </div>
+      <div class="col">
+        <span class="lbl">마스크 만들기</span>
+        <div class="blk">점수 128×128×3</div>
+        <div class="blk">원본 512×512로 키움 (bilinear)</div>
+        <div class="blk acc">argmax = 머리카락(2)인 픽셀 → 마스크, 테두리 = 경계</div>
+      </div>
+    </div>
+    <p class="note">숫자는 내려받은 설정과 학습된 best.pt에서 확인한 값입니다. 인코더 블록 수 3·4·6·3, 전체 파라미터 2,735만 개, hairseg 사진은 모두 512×512.</p>
+  </section>
+
+  <section class="panel model">
+    <h2>왜 B2는 제로샷 점수가 없나</h2>
+    <div class="prose">
+      <p>제로샷(zero-shot)은 우리 데이터로 한 장도 학습시키지 않은 모델을 그대로 채점하는 것입니다. "학습하니 얼마나 좋아졌나"를 보여 주는 출발점입니다. B2는 구조상 이 점수를 낼 수 없습니다.</p>
+    </div>
+    <div class="zs">
+      <div class="sub">
+        <h3>1. 사전학습 라벨에 머리카락이 없음</h3>
+        <p>내려받은 B2의 출력층은 ADE20K 150개 라벨용입니다. 150개를 직접 확인한 결과 머리카락·얼굴 라벨은 없고, 사람 전체를 뜻하는 <code>person</code> 하나뿐입니다. 학습 전 B2는 머리카락과 얼굴을 구분해 본 적이 없습니다.</p>
+      </div>
+      <div class="sub">
+        <h3>2. 출력층을 새로 끼워서 처음엔 무작위</h3>
+        <p>그래서 마지막 출력층(768 → 150)을 배경·얼굴·머리카락 3개(768 → 3)로 바꿨습니다. 새 출력층의 가중치는 무작위 값으로 시작하므로, 학습 전에는 어떤 픽셀이 머리카락이라고 할지가 우연입니다. 이 상태로 채점한 점수는 모델 실력이 아니라 무작위 값의 결과라 비교 의미가 없습니다.</p>
+      </div>
+      <div class="sub">
+        <h3>3. person을 머리카락으로 바꿔 쓸 수도 없음</h3>
+        <p>기존 150개 라벨 중 하나를 머리카락으로 대신 쓰는 방법도 맞지 않습니다. <code>person</code>은 얼굴·몸·옷까지 사람 전체를 칠하므로, 머리카락 경계와는 다른 것을 찾습니다.</p>
+      </div>
+    </div>
+    <p class="out"><b>그래서 결과 표의 zeroshot 칸</b>에는 학습 없이 쓰는 범용 모델인 SAM3의 test 점수(J&amp;F 0.777 · J 0.867 · F 0.688)를 팀 기준선으로 넣고, 표 아래에 "SegFormer-B2는 사전학습(ADE20K)에 머리카락 클래스가 없어 출력층을 새로 만들었으므로 제로샷 점수를 낼 수 없음"이라고 적었습니다. SAM3와 B2는 서로 다른 모델이라, 이 비교는 "범용 모델 그대로" 대 "우리 데이터로 학습한 B2"이고 같은 모델의 학습 전후 비교는 아닙니다.</p>
+  </section>
+
+  <section class="panel model">
+    <h2>손실함수: 무엇을 줄이도록 학습했나</h2>
+    <div class="prose">
+      <p>손실함수(loss function)는 모델의 답이 정답과 얼마나 다른지를 숫자 하나로 나타내는 채점 공식입니다. 학습은 이 숫자를 줄이는 방향으로 모델을 계속 고치는 과정입니다. 0에 가까울수록 정답과 비슷하고, 우리 학습 로그에서는 처음 50스텝 평균 1.51에서 마지막 epoch 평균 0.064까지 내려갔습니다.</p>
+    </div>
+    <div class="pipe">
+      <span class="box">예측</span><span class="arr">→</span>
+      <span class="box acc">손실함수로 오답 정도 계산 (loss)</span><span class="arr">→</span>
+      <span class="box">backward로 원인 추적</span><span class="arr">→</span>
+      <span class="box">가중치 수정</span><span class="arr">→</span>
+      <span class="box">반복</span>
+    </div>
+    <div class="formula mono">loss = CrossEntropy + 0.5 × Dice(머리카락)</div>
+    <div class="two">
+      <div class="sub">
+        <h3>CrossEntropy · 픽셀마다 정답 맞히기</h3>
+        <p>모든 픽셀에서 배경·얼굴·머리카락 중 정답 클래스에 확률을 얼마나 줬는지 봅니다. 계산은 −log(정답 확률)이라, 틀린 답에 확신할수록 벌이 아주 커집니다.</p>
+        <div class="tbl"><table>
+          <thead><tr><th>정답이 머리카락인 픽셀에 준 머리카락 확률</th><th class="n">이 픽셀의 loss</th></tr></thead>
+          <tbody>
+            <tr><td>0.9 (확신하고 맞힘)</td><td class="n">0.11</td></tr>
+            <tr><td>0.5 (애매함)</td><td class="n">0.69</td></tr>
+            <tr><td>0.1 (확신하고 틀림)</td><td class="n">2.30</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">약점: 배경 픽셀이 훨씬 많아서, 배경만 잘 맞혀도 평균 loss가 낮게 나옵니다. 머리카락을 대충 맞혀도 티가 덜 납니다.</p>
+      </div>
+      <div class="sub">
+        <h3>Dice · 머리카락 영역 겹침</h3>
+        <p>머리카락 클래스만 따로 봅니다. 예측한 머리카락 영역과 정답 머리카락 영역이 얼마나 겹치는지 계산합니다.</p>
+        <div class="formula mono small">Dice 점수 = 2 × 겹친 부분 ÷ (예측 영역 + 정답 영역)<br>Dice loss = 1 − Dice 점수</div>
+        <p>완전히 겹치면 0, 하나도 안 겹치면 1입니다. 배경이 아무리 넓어도 머리카락 영역에만 집중하게 만들고, 평가 지표 J(IoU)와 거의 같은 개념이라 학습 목표를 평가 기준에 가깝게 맞추는 역할도 합니다.</p>
+        <p class="note">우리 구현은 한 번에 학습하는 8장 묶음 전체의 겹침으로 계산하고, 확률값을 그대로 씁니다(0/1로 자르지 않음).</p>
+      </div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>CrossEntropy</th><th>Dice</th></tr></thead>
+      <tbody>
+        <tr><td>보는 범위</td><td>모든 픽셀, 3클래스</td><td>머리카락 영역만</td></tr>
+        <tr><td>강점</td><td>학습이 안정적, 픽셀 하나하나 정확하게</td><td>배경이 넓어도 머리카락에 집중</td></tr>
+        <tr><td>약점</td><td>넓은 배경에 묻힘</td><td>단독으로 쓰면 학습이 불안정할 수 있음</td></tr>
+      </tbody>
+    </table></div>
+    <p>CrossEntropy가 기본기를 잡고, Dice가 머리카락을 놓치지 않도록 보정합니다. 0.5는 Dice를 절반 무게로 더한다는 뜻이고, <code>train.py --dice</code> 옵션으로 바꿀 수 있습니다.</p>
+    <div class="sub">
+      <h3>코드에서 보면 · train.py의 loss_fn</h3>
+      <pre class="code"><code>lg   = F.interpolate(logits, size=target.shape[-2:], mode="bilinear")   # ① 128 → 512로 키움
+ce   = F.cross_entropy(lg, target, ignore_index=255)                    # ② CrossEntropy
+p    = softmax(lg)[:, 머리카락] * valid                                   # ③ 머리카락 확률 (무시 영역 0)
+g    = (target == 머리카락)                                               # ④ 머리카락 정답
+dice = 1 - (2 * (p * g).sum() + 1) / (p.sum() + g.sum() + 1)            # ⑤ Dice loss
+return ce + 0.5 * dice</code></pre>
+      <ul class="note">
+        <li>①: 정답 마스크 해상도에서 채점해야 경계 오차까지 정확히 벌을 줍니다.</li>
+        <li><code>ignore_index=255</code>와 <code>valid</code>: 사진 밖 회색 영역과 회전 증강으로 생긴 빈 공간은 두 손실 모두에서 뺍니다.</li>
+        <li>⑤의 <code>+1</code>: 머리카락이 없는 사진에서 0으로 나누는 걸 막는 안전장치입니다.</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <h3>잔머리 문제와의 연결</h3>
+      <p>손실함수는 정답 라벨과 똑같아지도록 모델을 가르칩니다. 라벨이 머리 덩어리 윤곽을 매끈하게 그려 놓았으니(경계 분석에서 정답 경계 위 밝기 변화가 82로 가장 낮음), B2도 매끈한 경계를 그리도록 학습됐습니다. 잔머리를 그리면 오히려 loss가 커집니다. 그래서 잔머리를 살리려면 손실함수만 바꿔서는 안 되고, 잔머리가 표현된 라벨(알파 매트 데이터)이 있거나, Guided Filter 결과를 0.5로 자르지 않고 0~1 알파로 쓰는 방식이나 매팅 모델 같은 후단계로 보완해야 합니다.</p>
+      <p class="note">경계 점수(F)를 직접 겨냥하는 손실(Boundary loss, Lovász loss 등)도 다음 재학습 때 후보가 될 수 있습니다. 다만 이것도 결국 매끈한 라벨의 경계에 맞추는 것이라 잔머리 문제와는 별개입니다.</p>
+    </div>
+  </section>
+
+  <ol class="flow">
+    <li class="step is-done"><div class="rail"><span class="num">1</span></div><div class="body">
+      <div class="head"><h2>데이터 준비</h2><span class="chip done">끝남</span></div>
+      <ul>
+        <li><code>/mnt/hairseg-v1-10k</code> 공식 분할 그대로: train 8,000 · val 1,000 · test 1,000</li>
+        <li>마스크 값: 0 배경 · 1 얼굴 · 2 머리카락 · 255 무시(학습 손실과 채점에서 제외)</li>
+      </ul>
+    </div></li>
+
+    <li class="step is-done"><div class="rail"><span class="num">2</span></div><div class="body">
+      <div class="head"><h2>B2 학습</h2><span class="chip done">끝남 · 3.6시간</span><span class="file">train.py</span></div>
+      <div class="panel">
+        <div class="pipe">
+          <span class="box">ADE20K 사전학습 B2</span><span class="arr">→</span>
+          <span class="box">출력층만 3클래스로 교체</span><span class="arr">→</span>
+          <span class="box">train 8,000장 × 30 epoch</span><span class="arr">→</span>
+          <span class="box">epoch마다 val J&amp;F</span><span class="arr">→</span>
+          <span class="box acc">최고점 저장 best.pt</span>
+        </div>
+        <ul style="font-size:13.5px">
+          <li>증강: 좌우 뒤집기, 크기 0.75~1.25배, 회전 ±10°, 약한 밝기·대비</li>
+          <li>손실: CrossEntropy + 0.5 × Dice(머리카락) · AdamW · fp16 · batch 8</li>
+        </ul>
+        <p class="out">결과: <b>epoch 28, val J&amp;F 0.856</b> (J 0.921 · F 0.791) → <code>~/outputs/b2/best.pt</code></p>
+      </div>
+    </div></li>
+
+    <li class="step is-done"><div class="rail"><span class="num">3</span></div><div class="body">
+      <div class="head"><h2>Guided Filter 파라미터 고르기 (val)</h2><span class="chip done">끝남</span><span class="file">evaluate.py val</span></div>
+      <ul>
+        <li>r(창 반지름) 2·4·8·16 × eps 1e-4·1e-3·1e-2·1e-1 = 16조합을 TTA 없음/있음 각각 비교</li>
+        <li>둘 다 <b>r=2, eps=1e-4</b>가 최고였습니다. 가장 약하게 거는 조합이라, 필터를 세게 걸수록 점수가 떨어졌습니다 (r=16, eps=0.1이면 0.79).</li>
+      </ul>
+    </div></li>
+
+    <li class="step is-done"><div class="rail"><span class="num">4</span></div><div class="body">
+      <div class="head"><h2>val 1,000장으로 6개 구성 채점</h2><span class="chip done">끝남</span></div>
+      <div class="panel">
+        <h3>사진 한 장이 지나가는 길</h3>
+        <div class="pipe">
+          <span class="box">사진</span><span class="arr">→</span>
+          <span class="box">정규화</span><span class="arr">→</span>
+          <span class="box acc">B2 (TTA면 6번: 0.75·1.0·1.25배 × 뒤집기)</span><span class="arr">→</span>
+          <span class="box">원본 크기로 키운 점수</span><span class="arr">→</span>
+        </div>
+        <div class="branches">
+          <div class="br"><span class="k">그대로</span><span>가장 높은 클래스가 머리카락인 픽셀 = 마스크</span></div>
+          <div class="br"><span class="k">Guided Filter</span><span>머리카락 확률을 회색조 사진 경계에 맞춰 다듬고 0.5 이상</span></div>
+          <div class="br"><span class="k">CascadePSP</span><span>마스크를 별도 보정 모델에 넣어 경계를 다시 그림 (fast / full)</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>구성과 비교 대상 (선 = 바로 앞 단계)</h3>
+        <ul class="tree">
+          <li><div class="node">B2 단독 <span class="id">b2</span><span class="v">0.856 · 31 ms</span></div>
+            <ul>
+              <li><div class="node">+ TTA <span class="id">b2_tta</span><span class="v">0.859 · 122 ms</span></div>
+                <ul>
+                  <li><div class="node">+ Guided Filter <span class="id">b2_tta_gf</span><span class="v">0.858 · 122 ms</span></div></li>
+                  <li><div class="node">+ CascadePSP fast <span class="id">b2_tta_psp_fast</span><span class="v">0.843 · 1,609 ms</span></div></li>
+                  <li><div class="node">+ CascadePSP full <span class="id">b2_tta_psp_full</span><span class="v">0.831 · 1,962 ms</span></div></li>
+                </ul>
+              </li>
+              <li><div class="node">+ Guided Filter (TTA 없음) <span class="id">b2_gf</span><span class="v">0.855 · 32 ms</span></div></li>
+            </ul>
+          </li>
+        </ul>
+        <p class="note">숫자는 val J&amp;F · 장당 시간(전처리부터 후처리까지, 사진 읽기 제외). 채점은 팀 공용 <code>eval_methods.py</code>의 <code>em.evaluate</code>.</p>
+      </div>
+    </div></li>
+
+    <li class="step is-done"><div class="rail"><span class="num">5</span></div><div class="body">
+      <div class="head"><h2>채택 판정 → decisions.json 고정</h2><span class="chip done">끝남 · 07:07 UTC</span><span class="file">~/outputs/eval/decisions.json</span></div>
+      <div class="panel">
+        <h3>구성마다 바로 앞 단계와 비교해, 셋 다 만족하면 채택</h3>
+        <div class="rule">
+          <div class="cond"><b>점수</b>val J&amp;F +0.01 이상</div>
+          <div class="cond"><b>우연이 아님</b>em.compare: 같은 사진끼리 2,000번 다시 뽑은 95% 범위가 0보다 위</div>
+          <div class="cond"><b>속도</b>장당 500 ms 이하 (T4)</div>
+        </div>
+        <p class="out"><b>최종 조합</b> = 자기와 앞 단계가 모두 채택된 구성 중 val J&amp;F 최고. 아무것도 통과하지 못하면 B2 단독.</p>
+        <p class="note">기록 항목: 구성별 점수·시간·차이·em.compare 결론·채택 여부, GF 16조합 점수 전체와 고른 r·eps, 최종 조합.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>구성</th><th>비교 대상</th><th class="n">val J&amp;F</th><th class="n">차이</th><th>em.compare</th><th class="n">장당</th><th>채택</th></tr></thead>
+        <tbody>
+          <tr><td>B2 단독</td><td>–</td><td class="n">0.856</td><td class="n">–</td><td>–</td><td class="n">31 ms</td><td><span class="chip done">최종</span></td></tr>
+          <tr><td>+ TTA</td><td>B2 단독</td><td class="n">0.859</td><td class="n">+0.003</td><td>유의 (높음)</td><td class="n">122 ms</td><td><span class="chip no">X · +0.01 미달</span></td></tr>
+          <tr><td>+ GF (TTA 없음)</td><td>B2 단독</td><td class="n">0.855</td><td class="n">−0.001</td><td>유의 (낮음)</td><td class="n">32 ms</td><td><span class="chip no">X · 점수 하락</span></td></tr>
+          <tr><td>+ TTA + GF</td><td>+ TTA</td><td class="n">0.858</td><td class="n">−0.001</td><td>유의 (낮음)</td><td class="n">122 ms</td><td><span class="chip no">X · 점수 하락</span></td></tr>
+          <tr><td>+ TTA + CascadePSP fast</td><td>+ TTA</td><td class="n">0.843</td><td class="n">−0.016</td><td>유의 (낮음)</td><td class="n">1,609 ms</td><td><span class="chip no">X · 하락·속도</span></td></tr>
+          <tr><td>+ TTA + CascadePSP full</td><td>+ TTA</td><td class="n">0.831</td><td class="n">−0.029</td><td>유의 (낮음)</td><td class="n">1,962 ms</td><td><span class="chip no">X · 하락·속도</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Guided Filter r·eps: 두 구성 모두 r=2, eps=1e-4 (16조합 중 최고, 가장 약한 조합). 어려운 사진 300장 / 쉬운 사진 700장 val J&amp;F: B2 단독 0.823 / 0.870, + TTA 0.826 / 0.874.</p>
+      <p class="note">평가 지표·라벨의 한계: CascadePSP 경계는 사진의 명암 경계 위에 더 붙지만(경계 위 밝기 변화 104~109, B2 87, 정답 82), 정답 라벨은 머리 덩어리 윤곽을 매끈하게 그려 F(±3px)에서 손해를 봅니다. 밝기 변화는 머리카락 안쪽 결에서도 커서, 실제 경계를 더 정확히 찾았는지는 이 측정으로 알 수 없습니다.</p>
+    </div></li>
+
+    <li class="step is-done"><div class="rail"><span class="num">6</span></div><div class="body">
+      <div class="head"><h2>test 1,000장 한 번 채점</h2><span class="chip done">끝남 · 한국 시간 17:18</span><span class="file">evaluate.py test</span></div>
+      <ul>
+        <li>decisions.json이 없으면 실행되지 않습니다. test 점수로는 아무것도 바꾸지 않습니다.</li>
+        <li>6개 구성 모두 채점 → <code>test_results.json</code>, <code>results.md</code></li>
+      </ul>
+    </div></li>
+
+    <li class="step is-done"><div class="rail"><span class="num">7</span></div><div class="body">
+      <div class="head"><h2>결과 표 · 마스크 눈으로 확인</h2><span class="chip done">끝남</span><span class="file">~/outputs/eval/results.md</span></div>
+      <div class="tbl"><table>
+        <thead><tr><th>구성</th><th class="n">valid J&amp;F</th><th class="n">test J</th><th class="n">test F</th><th class="n">test J&amp;F</th><th class="n">장당 시간</th><th>채택</th></tr></thead>
+        <tbody>
+          <tr><td>SAM3 (기준선, zeroshot)</td><td class="n">–</td><td class="n">0.867</td><td class="n">0.688</td><td class="n">0.777</td><td class="n">–</td><td>–</td></tr>
+          <tr><td><b>B2 단독</b></td><td class="n">0.856</td><td class="n">0.924</td><td class="n">0.804</td><td class="n"><b>0.864</b></td><td class="n">31 ms</td><td><span class="chip done">O · 최종</span></td></tr>
+          <tr><td>B2 + TTA</td><td class="n">0.859</td><td class="n">0.926</td><td class="n">0.809</td><td class="n">0.867</td><td class="n">121 ms</td><td><span class="chip no">X</span></td></tr>
+          <tr><td>B2 + Guided Filter (TTA 없음)</td><td class="n">0.855</td><td class="n">0.923</td><td class="n">0.803</td><td class="n">0.863</td><td class="n">31 ms</td><td><span class="chip no">X</span></td></tr>
+          <tr><td>B2 + TTA + Guided Filter</td><td class="n">0.858</td><td class="n">0.925</td><td class="n">0.808</td><td class="n">0.866</td><td class="n">123 ms</td><td><span class="chip no">X</span></td></tr>
+          <tr><td>B2 + TTA + CascadePSP (fast)</td><td class="n">0.843</td><td class="n">0.918</td><td class="n">0.788</td><td class="n">0.853</td><td class="n">1,638 ms</td><td><span class="chip no">X</span></td></tr>
+          <tr><td>B2 + TTA + CascadePSP (full)</td><td class="n">0.831</td><td class="n">0.911</td><td class="n">0.770</td><td class="n">0.841</td><td class="n">1,984 ms</td><td><span class="chip no">X</span></td></tr>
+        </tbody>
+      </table></div>
+      <ul class="note">
+        <li>최종 B2 단독은 SAM3 기준선보다 test J&amp;F +0.087 (J +0.057, F +0.116). 장당 31 ms.</li>
+        <li>test 순위는 val 순위와 같습니다. TTA는 test에서도 +0.003으로 작아 채택 기준 +0.01에 못 미칩니다.</li>
+        <li>어려운 사진 300장 / 쉬운 사진 700장 test J&amp;F: B2 단독 0.840 / 0.874.</li>
+        <li>SegFormer-B2는 사전학습(ADE20K)에 머리카락 클래스가 없어 출력층을 새로 만들었으므로 제로샷 점수를 낼 수 없음.</li>
+        <li>test에서 B2 단독이 가장 크게 틀린 6장 중 3장이 모자·비니·헤어밴드를 머리카락으로 칠한 경우, 나머지는 어두운·곱슬 머리가 배경과 맞닿은 경우와 넓게 퍼진 밝은 긴 머리를 놓친 경우였습니다.</li>
+      </ul>
+    </div></li>
+  </ol>
+</div>

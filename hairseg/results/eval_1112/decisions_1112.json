@@ -1,0 +1,51 @@
+{
+ "made": "2026-11-12 06:18",
+ "base": "b2",
+ "base_val_jf": 0.8559549293578598,
+ "rule": "+0.01 & em.compare 유의 & <=500ms",
+ "val": {
+  "a": {
+   "run_dir": "/home/azureuser/outputs/eval_bw/val/val_b2_bw_20261111-151704",
+   "jf": 0.8586,
+   "compare": {
+    "diff_jf": 0.002690423000000001,
+    "clear": true,
+    "verdict": "val_b2_bw가 J&F 0.003 높습니다 (우연으로 보기 어려운 차이)"
+   },
+   "adopt": false
+  },
+  "b3": {
+   "run_dir": "/home/azureuser/outputs/eval_b3/val/val_b3_20261112-055727",
+   "jf": 0.8565,
+   "compare": {
+    "diff_jf": 0.0005784180000000015,
+    "clear": false,
+    "verdict": "차이 +0.001: 같은 수준입니다 (우연으로도 날 수 있는 차이)"
+   },
+   "adopt": false
+  },
+  "ens": {
+   "run_dir": "/home/azureuser/outputs/eval_1112/val/val_ens_b2_a_b3_20261112-061646",
+   "jf": 0.862420629353318,
+   "sec": 0.09748540524395867,
+   "compare": {
+    "diff_jf": 0.006465715000000001,
+    "clear": true,
+    "verdict": "val_ens_b2_a_b3가 J&F 0.006 높습니다 (우연으로 보기 어려운 차이)"
+   },
+   "adopt": false
+  },
+  "aug": {
+   "run_dir": "/home/azureuser/outputs/eval_1112/val/val_b2_aug_20261112-090049",
+   "jf": 0.8541297962134456,
+   "compare": {
+    "diff_jf": -0.0018251029999999998,
+    "clear": true,
+    "verdict": "val_b2가 J&F 0.002 높습니다 (우연으로 보기 어려운 차이)"
+   },
+   "adopt": false,
+   "frozen": "2026-11-12 12:17"
+  }
+ },
+ "final": "b2 (변경 없음)"
+}

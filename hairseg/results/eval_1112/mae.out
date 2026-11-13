@@ -1,0 +1,8 @@
+[transformers] You passed `num_labels=3` which is incompatible to the `id2label` map of length `150`.
+B2 {'ckpt': 'b2/best.pt', 'epoch': 29, 'train': 0.017653975332388654, 'val': 0.024040142599027602}
+[transformers] You passed `num_labels=3` which is incompatible to the `id2label` map of length `150`.
+A {'ckpt': 'b2_bw/best.pt', 'epoch': 24, 'train': 0.019888657497940585, 'val': 0.025822785430820658}
+[transformers] You passed `num_labels=3` which is incompatible to the `id2label` map of length `150`.
+B3 {'ckpt': 'b3/best.pt', 'epoch': 29, 'train': 0.015135227276245132, 'val': 0.023195471021579577}
+[transformers] You passed `num_labels=3` which is incompatible to the `id2label` map of length `150`.
+AUG {'ckpt': 'b2_aug/last.pt', 'epoch': 12, 'train': 0.023239897299092264, 'val': 0.026254341249819846}

@@ -1,0 +1,25 @@
+{
+ "name": "val_b2_gf",
+ "made": "2026-11-11 06:04",
+ "module_version": "2.0.0",
+ "metric_version": "jf3-v1",
+ "tolerance_px": 3,
+ "jf": 0.8549580459187978,
+ "j": 0.9205401501309629,
+ "f": 0.7893759417066327,
+ "n": 1000,
+ "datasets": [
+  {
+   "name": "hairseg-val",
+   "n": 1000,
+   "jf": 0.8549580459187978,
+   "j": 0.9205401501309629,
+   "f": 0.7893759417066327,
+   "labels": "hairseg",
+   "warning": null
+  }
+ ],
+ "n_errors": 0,
+ "run_dir": "/home/azureuser/outputs/eval/val/val_b2_gf_20261111-060345",
+ "sec_per_image": 0.03152784875795624
+}

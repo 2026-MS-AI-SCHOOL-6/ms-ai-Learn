@@ -1,0 +1,263 @@
+<title>머리카락 분할 둘째 날</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 어제 흐름도와 같은 세로 단계도. 단계 번호 = 실제 실행 순서(11/11 밤 → 11/12). 맨 위에 결과 요약 표 */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --ink:#1b2230; --muted:#5d6676; --line:#d7dce4;
+  --accent:#2f5d8c; --accent-soft:#e3ecf6;
+  --done:#2e7d4f; --done-soft:#e2f2e8; --run:#a86400; --run-soft:#fbefd9; --wait:#6b7280; --wait-soft:#eceef2; --no:#b23b3b; --no-soft:#f8e3e3;
+  --c1:#2a78d6; --c2:#eb6834; --c3:#1baf7a; --c4:#6250d6;
+  --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#12161d; --surface:#1a2029; --ink:#e6e9ee; --muted:#9aa3b2; --line:#2e3644;
+  --accent:#7fb0e3; --accent-soft:#1f2f42;
+  --done:#6cc493; --done-soft:#17321f; --run:#f0b25a; --run-soft:#3a2a10; --wait:#9aa3b2; --wait-soft:#252b35; --no:#ef8a8a; --no-soft:#3a1c1c;
+  --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#9085e9;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#12161d; --surface:#1a2029; --ink:#e6e9ee; --muted:#9aa3b2; --line:#2e3644;
+  --accent:#7fb0e3; --accent-soft:#1f2f42;
+  --done:#6cc493; --done-soft:#17321f; --run:#f0b25a; --run-soft:#3a2a10; --wait:#9aa3b2; --wait-soft:#252b35; --no:#ef8a8a; --no-soft:#3a1c1c;
+  --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#9085e9;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:28px;line-height:1.25;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:18px;margin:0;text-wrap:balance}
+p{margin:0}
+.lede{color:var(--muted);max-width:65ch}
+code,.mono{font-family:var(--mono);font-size:.88em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.02em}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.done{color:var(--done);background:var(--done-soft)} .run{color:var(--run);background:var(--run-soft)} .wait{color:var(--wait);background:var(--wait-soft)}
+.no{color:var(--no);background:var(--no-soft)}
+.run::before{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.run::before{animation:none}}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:40px 1fr;gap:0 14px}
+.rail{display:flex;flex-direction:column;align-items:center}
+.num{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:500;font-size:14px;border:2px solid var(--line);background:var(--surface);color:var(--muted)}
+.step.is-done .num{border-color:var(--done);color:var(--done)}
+.step.is-run .num{border-color:var(--run);color:var(--run)}
+.step.is-no .num{border-color:var(--no);color:var(--no)}
+.rail::after{content:"";flex:1;width:2px;background:var(--line);margin:4px 0}
+.step:last-child .rail::after{display:none}
+.body{padding-bottom:26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:32px}
+.when{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.body ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:2px}
+.body li::marker{color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.panel h3{font-size:13px;margin:0;color:var(--muted);font-weight:500;letter-spacing:.04em}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:12px}
+td.n{font-family:var(--mono);text-align:right} th.n{text-align:right}
+tr.best td{font-weight:500}
+.note{font-size:13px;color:var(--muted);max-width:68ch}
+.rule{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cond{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--bg);font-size:13px;display:flex;flex-direction:column;gap:2px}
+.cond b{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.03em}
+.aug{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dl{list-style:none;padding:0!important;gap:8px!important}
+.dl li{display:grid;grid-template-columns:96px 1fr;gap:10px;font-size:14px}
+.dl b{font-size:12.5px;color:var(--muted);font-weight:500;padding-top:2px}
+@media (max-width:560px){.dl li{grid-template-columns:1fr;gap:0}}
+.mae{display:grid;gap:6px}
+.mrow{display:grid;grid-template-columns:120px 1fr 120px;gap:10px;align-items:center;font-size:13px}
+.mbar{position:relative;height:22px;background:var(--bg);border-radius:4px}
+.mbar i{position:absolute;top:3px;bottom:3px;border-radius:3px}
+.mbar i.t{background:var(--muted);opacity:.45}
+.mbar i.v{background:var(--accent)}
+.mrow .n{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right}
+.key{border-left:3px solid var(--accent);padding:6px 12px;background:var(--accent-soft);border-radius:0 6px 6px 0;font-size:14px;max-width:68ch}
+/* 차트 */
+.chartbox{overflow-x:auto}
+.chart{width:100%;min-width:560px;height:auto;display:block}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .ax{fill:var(--muted);font-size:11px;font-family:var(--mono)}
+.chart .lb{fill:var(--ink);font-size:11.5px;font-family:var(--sans)}
+.chart .lb.mut{fill:var(--muted)}
+.chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .dm{stroke:var(--surface);stroke-width:2}
+.chart .hit{fill:transparent;stroke:none}
+.chart .hit:hover{fill:var(--ink);fill-opacity:.12}
+.chart .mt{fill:var(--muted)} .chart .mv{fill:var(--accent)}
+.chart .gap{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.ln.c1{stroke:var(--c1)} .ln.c2{stroke:var(--c2)} .ln.c3{stroke:var(--c3)} .ln.c4{stroke:var(--c4);stroke-dasharray:5 3}
+.dm.c1,.k.c1{fill:var(--c1)} .dm.c2,.k.c2{fill:var(--c2)} .dm.c3,.k.c3{fill:var(--c3)} .k.c4{fill:var(--c4)}
+.sw{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.dia{display:inline-block;width:9px;height:9px;transform:rotate(45deg);vertical-align:middle;margin:0 6px 0 2px;background:var(--muted)}
+@media (max-width:560px){.rule,.aug{grid-template-columns:1fr}h1{font-size:23px}}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>머리카락 분할 둘째 날</h1>
+    <p class="lede">목표는 test J&amp;F 0.9. 어제 최종인 SegFormer-B2 단독(val 0.856, test 0.864)에서 출발해, 학습 방법을 하나씩 바꿔 val로 판정했습니다. 기준 시각 {{ASOF}} (한국 시간).</p>
+    <div class="legend"><span class="chip done">끝남</span><span class="chip run">진행 중</span><span class="chip no">탈락</span><span class="chip wait">대기</span></div>
+  </header>
+
+  <section class="panel">
+    <h3>결과 요약 · 판정은 val, test는 판정 고정 후 기록용</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>구성</th><th>바꾼 것</th><th class="n">val J&amp;F</th><th class="n">B2 대비</th><th class="n">test J&amp;F</th><th class="n">장당</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr><td>SAM3 (기준선)</td><td>제로샷</td><td class="n">–</td><td class="n">–</td><td class="n">0.777</td><td class="n">–</td><td>–</td></tr>
+        <tr class="best"><td>B2 단독</td><td>어제 최종</td><td class="n">0.856</td><td class="n">–</td><td class="n">0.864</td><td class="n">31ms</td><td><span class="chip done">최종 유지</span></td></tr>
+        <tr><td>A 경계 가중 loss</td><td>경계 ±3px CE ×5</td><td class="n">0.859</td><td class="n">+0.003</td><td class="n">0.866</td><td class="n">31ms</td><td><span class="chip no">+0.01 미달</span></td></tr>
+        <tr><td>입력 768</td><td>학습 없이 확인만</td><td class="n">0.844</td><td class="n">−0.012</td><td class="n">–</td><td class="n">–</td><td><span class="chip no">취소</span></td></tr>
+        <tr><td>B3</td><td>백본 키움</td><td class="n">0.857</td><td class="n">+0.001</td><td class="n">0.863</td><td class="n">43ms</td><td><span class="chip no">+0.01 미달</span></td></tr>
+        <tr><td>앙상블 B2+A+B3</td><td>세 모델 확률 평균</td><td class="n">0.862</td><td class="n">+0.006</td><td class="n">0.869</td><td class="n">98ms</td><td><span class="chip no">+0.01 미달</span></td></tr>
+        {{AUG_ROW}}
+      </tbody>
+    </table></div>
+    <div class="rule">
+      <div class="cond"><b>조건 1</b>B2 대비 val J&amp;F +0.01 이상</div>
+      <div class="cond"><b>조건 2</b><code>em.compare</code> 유의 (2,000번 재표집 95% 범위가 0 위)</div>
+      <div class="cond"><b>조건 3</b>장당 500ms 이하 (T4)</div>
+    </div>
+  </section>
+
+  <ol class="flow">
+    <li class="step is-no"><div class="rail"><span class="num">1</span></div><div class="body">
+      <div class="head"><h2>실험 A: 경계 가중 loss</h2><span class="chip no">탈락</span><span class="when">11/11 20:21 – 24:00</span></div>
+      <ul>
+        <li>정답 머리카락 경계 ±3px 띠의 CE 가중치를 5배로. 띠는 픽셀의 6.2%, 가중 후 CE의 약 25%.</li>
+        <li>val 0.856 → <b>0.859</b> (F 0.791 → 0.795). 유의하지만 +0.003이라 탈락.</li>
+        <li>초반엔 B2보다 +0.012 앞섰지만(epoch 2) 끝에선 +0.003으로 좁혀짐.</li>
+      </ul>
+    </div></li>
+
+    <li class="step is-done"><div class="rail"><span class="num">2</span></div><div class="body">
+      <div class="head"><h2>VM 재시작 후 데이터 확인</h2><span class="chip done">끝남</span><span class="when">11/12 오전</span></div>
+      <ul>
+        <li>마운트와 압축 해제는 사용자가 직접 실행 (<code>--no-env</code>로 conda 환경은 건드리지 않음).</li>
+        <li>train 8,000 / val 1,000 / test 1,000장, 채점 스크립트 해시가 어제와 같음 → 어제 점수와 그대로 비교 가능.</li>
+      </ul>
+    </div></li>
+
+    <li class="step is-no"><div class="rail"><span class="num">3</span></div><div class="body">
+      <div class="head"><h2>입력 768 이어학습 검토</h2><span class="chip no">취소</span><span class="when">09:50</span></div>
+      <ul>
+        <li>사진이 전부 원래 512×512라, 768은 사진을 늘려 넣는 것일 뿐 새 디테일이 없음.</li>
+        <li>B2를 학습 없이 입력만 키우면 val 512: 0.856 → 640: 0.854 → 768: 0.844.</li>
+        <li>정답을 128 출력 크기로 줄였다 키워도 J&amp;F 0.995라 출력 해상도는 병목이 아님.</li>
+      </ul>
+    </div></li>
+
+    <li class="step is-no"><div class="rail"><span class="num">4</span></div><div class="body">
+      <div class="head"><h2>실험 B3: 백본 키우기</h2><span class="chip no">탈락</span><span class="when">10:03 – 14:50</span></div>
+      <ul>
+        <li>SegFormer-B2 → B3 (S3 블록 6 → 18, 27M → 47M). 나머지 설정은 B2와 같음.</li>
+        <li>멈춤 기준: epoch 10에서 B2 같은 epoch보다 +0.005. 결과 +0.0045로 경계선이라 끝까지 돌림.</li>
+        <li>최종 val <b>0.857</b> (+0.001, 같은 수준), 장당 43ms.</li>
+      </ul>
+    </div></li>
+
+    <li class="step is-done"><div class="rail"><span class="num">5</span></div><div class="body">
+      <div class="head"><h2>오류 분석 (B3 학습 중, val)</h2><span class="chip done">끝남</span></div>
+      <ul>
+        <li>틀린 픽셀의 65%는 경계 ±3px 안 오차. 하위 100장은 59%가 덩어리째 틀림.</li>
+        <li>k-means 7군집은 출처·성별·머리 길이로 나뉘고 뚜렷한 약점 군집은 없음 (silhouette 0.12).</li>
+        <li>하위 사진 유형: 어두운 머리 + 어두운 배경, 대머리·넓은 이마 헤어라인, 옆얼굴 뒷머리, 손·왕관·후드로 가림.</li>
+      </ul>
+    </div></li>
+
+    <li class="step is-done"><div class="rail"><span class="num">6</span></div><div class="body">
+      <div class="head"><h2>진단: 막힌 원인은 일반화</h2><span class="chip done">끝남</span></div>
+      <div class="panel">
+        <h3>오차 = 1 − J&amp;F · 선은 epoch별 val, ◆는 학습 사진 1,000장 (증강 없이, best 시점)</h3>
+        <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>B2</span><span><i class="sw" style="background:var(--c2)"></i>A 경계 가중</span><span><i class="sw" style="background:var(--c3)"></i>B3</span><span><i class="sw" style="background:var(--c4)"></i>증강 강화 (20 epoch)</span><span><i class="dia"></i>학습 사진</span></div>
+        <div class="chartbox">{{CURVE}}</div>
+        <p class="note">점에 마우스를 올리면 값이 보입니다. val 오차는 epoch 20 근처부터 평평하고 세 모델이 0.142~0.144에서 만납니다.</p>
+      </div>
+      {{MAE}}
+      <p class="key">B3는 학습 사진 오차를 0.084까지 낮췄지만 val은 B2와 같습니다. 모델을 키운 만큼 학습 사진을 더 외웠을 뿐이고, 처음 보는 사진에는 효과가 없었습니다. 다음 처방으로 증강 강화를 시험했고(8번), 간격은 줄었지만 val은 오르지 않았습니다.</p>
+      <ul>
+        <li>더 오래 학습: val이 이미 평평해서 여지 없음. val이 다시 오르지 않아 과적합 구간도 아님.</li>
+        <li>데이터 늘리기: 팀 Blob의 원본 CelebAMask-HQ train 분할을 쓰면 가능하지만 팀 사정으로 보류.</li>
+      </ul>
+    </div></li>
+
+    <li class="step is-done"><div class="rail"><span class="num">7</span></div><div class="body">
+      <div class="head"><h2>test 기록 채점</h2><span class="chip done">끝남</span><span class="when">15:16</span></div>
+      <ul>
+        <li>val 판정을 <code>decisions_1112.json</code>에 먼저 고정한 뒤 A, B3, 앙상블을 test로 한 번 채점.</li>
+        <li>test 순위(앙상블 0.869 &gt; A 0.866 &gt; B2 0.864 ≈ B3 0.863)가 val 순위와 같음.</li>
+      </ul>
+    </div></li>
+
+    {{AUG_STEP}}
+  </ol>
+
+  <section style="display:flex;flex-direction:column;gap:14px">
+    <h2>오늘 한 실험, 자세히</h2>
+    <p class="note">모든 실험은 같은 규칙을 따랐습니다. 한 번에 하나만 바꾸고, 나머지는 어제 B2와 같게 둡니다(ADE20K 사전학습 가중치, 입력 512, batch 8, AdamW 인코더 6e-5·디코더 6e-4, warmup 1 epoch 후 poly 감소, CE + 0.5×Dice, seed 42). 판정은 val 1,000장으로만 하고, test는 판정을 파일로 고정한 뒤 기록용으로 한 번만 채점합니다.</p>
+
+    <div class="panel"><h3>A · 경계 가중 loss</h3>
+      <ul class="dl">
+        <li><b>바꾼 것</b>CrossEntropy를 픽셀마다 가중 평균. 정답 머리카락 경계에서 ±3px 안 픽셀은 가중치 5, 나머지는 1. 경계 띠는 머리카락과 "무시가 아닌 다른 영역"이 맞닿는 곳만 잡음(사진 밖 회색 테두리는 뺌). <code>--bw 4 --band 3</code>, 30 epoch.</li>
+        <li><b>왜</b>어제 B2는 J 0.921인데 F 0.791로 경계가 약점. 기존 loss는 영역 안쪽 수만 픽셀과 경계 픽셀을 똑같이 취급해, 경계를 틀려도 벌이 작음. 띠 폭 3px는 채점 F의 허용 거리(±3px)와 맞춤.</li>
+        <li><b>확인</b>가중치 0이면 기존 loss와 값이 같음을 확인. 띠는 학습 사진 픽셀의 평균 6.2%(3.1~13.1%), 가중 후 CE의 약 25%.</li>
+        <li><b>결과</b>val 0.859 (J 0.922 · F 0.795), +0.003, em.compare 유의, 31ms. test 0.866. 출처·난이도 구분 없이 고르게 +0.002~0.004.</li>
+        <li><b>해석</b>초반엔 B2보다 +0.012 앞섰지만 30 epoch 끝엔 +0.003. 빨리 배울 뿐 더 멀리 가지는 못함. loss 변경만으로는 이 정도가 한계.</li>
+      </ul></div>
+
+    <div class="panel"><h3>입력 768 이어학습 (취소)</h3>
+      <ul class="dl">
+        <li><b>계획</b>B2 best에서 출발해 입력 768로 5 epoch 이어학습, 512 이어학습을 대조군으로.</li>
+        <li><b>왜 계획했나</b>B2 출력은 1/4 해상도(128×128)라 한 칸이 4px. 768이면 2.7px로 경계를 더 세밀하게 그릴 수 있다는 가설.</li>
+        <li><b>왜 취소했나</b>① 정답 마스크를 128로 줄였다 키워도 J&amp;F 0.995라 출력 해상도는 병목이 아님. ② 데이터 사진이 전부 원래 512×512라 768은 늘린 사진일 뿐 새 디테일이 없음. ③ B2에 입력만 키워 넣으면 val 0.856 → 640: 0.854 → 768: 0.844로 하락.</li>
+      </ul></div>
+
+    <div class="panel"><h3>B3 · 백본 키우기</h3>
+      <ul class="dl">
+        <li><b>바꾼 것</b>SegFormer-B2 → B3 (<code>nvidia/segformer-b3-finetuned-ade-512-512</code>). 블록 수 3·4·6·3 → 3·4·18·3, 파라미터 27M → 47M. 출력층만 3클래스로 새로 만들고 나머지 설정은 같음. 30 epoch, 4.8시간.</li>
+        <li><b>왜</b>오류 분석 전 가설: 하위 사진은 모자·어두운 배경·옆얼굴처럼 "어디까지가 머리카락인가"를 헷갈리는 덩어리 오류가 많음. 이 판단을 맡는 S3 블록을 6 → 18로 늘리면 줄 것.</li>
+        <li><b>멈춤 기준</b>epoch 10에서 B2 같은 epoch(0.848)보다 +0.005 이상 앞서면 계속. 실제 +0.0045로 경계선이라 끝까지 돌림.</li>
+        <li><b>결과</b>val 0.857 (J 0.921 · F 0.792), +0.001, em.compare "같은 수준", 43ms. test 0.863.</li>
+        <li><b>해석</b>학습 사진 J&amp;F는 0.916으로 B2(0.893)보다 크게 올랐지만 val은 그대로. 늘어난 용량을 학습 사진을 외우는 데 씀.</li>
+      </ul></div>
+
+    <div class="panel"><h3>오류 분석 (학습 없음, val)</h3>
+      <ul class="dl">
+        <li><b>한 것</b>① 틀린 픽셀을 정답 경계 ±3px 안(경계 오차)과 밖(덩어리 놓침 / 덩어리 잘못 잡음)으로 나눔. ② B2 인코더 마지막 단계(S4) 특징을 사진마다 평균 → 표준화 → PCA 50차원 → k-means(k 6~8 중 silhouette 최고인 7). ③ 하위 20장을 정답·예측 경계와 오류 지도로 그림.</li>
+        <li><b>왜</b>약점이 특정 사진 유형에 몰려 있으면, 그 유형을 더 자주 학습시키는 오버샘플링이 효과적이기 때문.</li>
+        <li><b>결과</b>전체 오류의 65%는 경계 오차, 하위 100장은 59%가 덩어리 오차. 군집은 출처·성별·머리 길이로 나뉘고 약점 군집은 없음(silhouette 0.12). 가장 큰 군집을 전부 중앙값까지 올려도 전체 +0.011뿐.</li>
+        <li><b>해석</b>오버샘플링은 타깃이 없어 우선순위를 낮춤.</li>
+      </ul></div>
+
+    <div class="panel"><h3>진단 · 학습 사진 채점과 앙상블</h3>
+      <ul class="dl">
+        <li><b>한 것</b>각 모델의 best를 학습 사진 1,000장(증강 없이)에 채점. 원본 데이터 출처(<code>orig_split</code>) 확인. B2·A·B3의 머리카락 확률을 평균 낸 앙상블을 val에서 채점.</li>
+        <li><b>왜</b>"모델이 라벨을 못 따라가는 것(과소적합·라벨 천장)"인지 "처음 보는 사진에 약한 것(일반화)"인지 구분해야 다음 처방을 고를 수 있음.</li>
+        <li><b>결과</b>학습 사진 J&amp;F: B2 0.893 · A 0.898 · B3 0.916, val은 셋 다 0.856~0.859. 앙상블 val 0.862(+0.006, 98ms), test 0.869. 우리 val/test의 CelebAMask-HQ는 원본 val/test 분할에서 와서, 원본 train 분할(Blob <code>origin/raw</code>)은 겹치지 않게 추가할 수 있음.</li>
+        <li><b>해석</b>B3가 학습 사진에서 0.916까지 가므로 라벨이 0.89에서 막는 건 아님. 막힌 원인은 일반화 간격. 처방은 데이터 늘리기(팀 사정으로 보류) 또는 증강 강화.</li>
+      </ul></div>
+
+    <div class="panel"><h3>증강 강화</h3>
+      <ul class="dl">
+        <li><b>바꾼 것</b>학습 증강만 강화(<code>--aug strong</code>), 20 epoch. 회전 ±10° → ±20°. 밝기·대비 ±10% → ±25%. 색조 ±20°·채도 ×0.7~1.3 추가. 블러(3·5px)·JPEG(품질 30~70)·노이즈(σ 3~10) 각 20%. 가림 30%: 사진 넓이 2~10% 사각형을 무작위 색으로 덮고 그 자리 라벨을 배경으로.</li>
+        <li><b>왜</b>진단에서 원인이 일반화 간격으로 나왔고 데이터는 늘릴 수 없음. 같은 사진을 매 epoch 더 다르게 보여 줘 외우기 어렵게 만듦. 각 증강은 오류 분석의 실패 유형을 겨냥: 색·밝기는 어두운 머리+어두운 배경과 머리색, 화질 저하는 CelebA 화질 편차, 가림은 손·왕관·후드, 회전은 기울어진 얼굴.</li>
+        <li><b>안 바꾼 것</b>스케일 범위(0.75~1.25). 데이터가 머리 1.2배 정사각형으로 잘려 머리 크기(약 426px)가 val·test에서도 일정하므로 넓히면 없는 경우를 학습하게 됨.</li>
+        <li><b>20 epoch인 이유</b>발표 일정 때문에 단축. B2의 val이 epoch 18~20부터 평평했으므로 손해가 작다고 판단. 학습률 감소 일정도 20 epoch에 맞춤.</li>
+        <li><b>확인</b>증강 사진 12장을 그려 라벨이 같이 변형되는지 확인. 증강 처리 0.084초/배치로 GPU 한 step(0.38초)보다 빨라 학습을 늦추지 않음.</li>
+        <li><b>볼 것</b>val J&amp;F(판정)와 함께, 학습 사진과 val의 간격이 B2(0.037)보다 줄었는지.</li>
+        <li><b>결과</b>val 0.854 (J 0.921 · F 0.788), B2 대비 −0.002 (em.compare: B2가 유의하게 높음), 31ms → 탈락. 학습 사진 J&amp;F 0.870, 간격 0.016 (B2 0.037). MAE 간격 0.0039 (B2 0.0064).</li>
+        <li><b>해석</b>간격은 절반 아래로 줄었지만, val이 오른 게 아니라 학습 사진 점수가 내려와서 줄었다. 증강이 외우기는 막았지만 처음 보는 사진을 더 잘 맞히게 만들지는 못함. 20 epoch로 줄인 영향도 섞여 있을 수 있음.</li>
+      </ul></div>
+  </section>
+
+  <p class="note">결과 파일: <code>~/outputs/b2_bw</code>, <code>b3</code>, <code>b2_aug</code>, <code>eval_bw</code>, <code>eval_b3</code>, <code>eval_1112</code>, <code>analysis</code>. test는 판정에 쓰지 않았습니다.</p>
+</div>

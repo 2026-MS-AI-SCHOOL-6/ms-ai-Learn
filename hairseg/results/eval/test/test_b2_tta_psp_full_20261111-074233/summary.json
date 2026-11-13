@@ -1,0 +1,25 @@
+{
+ "name": "test_b2_tta_psp_full",
+ "made": "2026-11-11 08:15",
+ "module_version": "2.0.0",
+ "metric_version": "jf3-v1",
+ "tolerance_px": 3,
+ "jf": 0.840504528938926,
+ "j": 0.9114117590371227,
+ "f": 0.7695972988407294,
+ "n": 1000,
+ "datasets": [
+  {
+   "name": "hairseg-test",
+   "n": 1000,
+   "jf": 0.840504528938926,
+   "j": 0.9114117590371227,
+   "f": 0.7695972988407294,
+   "labels": "hairseg",
+   "warning": null
+  }
+ ],
+ "n_errors": 0,
+ "run_dir": "/home/azureuser/outputs/eval/test/test_b2_tta_psp_full_20261111-074233",
+ "sec_per_image": 1.9840159839599982
+}

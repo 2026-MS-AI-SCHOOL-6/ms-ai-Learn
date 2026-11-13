@@ -1,0 +1,25 @@
+{
+ "name": "test_a",
+ "made": "2026-11-12 06:19",
+ "module_version": "2.0.0",
+ "metric_version": "jf3-v1",
+ "tolerance_px": 3,
+ "jf": 0.865680112243806,
+ "j": 0.9238902147561325,
+ "f": 0.8074700097314792,
+ "n": 1000,
+ "datasets": [
+  {
+   "name": "hairseg-test",
+   "n": 1000,
+   "jf": 0.865680112243806,
+   "j": 0.9238902147561325,
+   "f": 0.8074700097314792,
+   "labels": "hairseg",
+   "warning": null
+  }
+ ],
+ "n_errors": 0,
+ "run_dir": "/home/azureuser/outputs/eval_1112/test/test_a_20261112-061835",
+ "sec_per_image": 0.03108642897104437
+}

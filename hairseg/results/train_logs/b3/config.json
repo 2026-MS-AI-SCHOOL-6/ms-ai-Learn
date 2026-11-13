@@ -1,0 +1,15 @@
+{
+ "out": "/home/azureuser/outputs/b3",
+ "epochs": 30,
+ "batch": 8,
+ "lr_enc": 6e-05,
+ "lr_dec": 0.0006,
+ "wd": 0.01,
+ "dice": 0.5,
+ "arch": "b3",
+ "bw": 0.0,
+ "band": 3,
+ "workers": 4,
+ "seed": 42,
+ "max_steps": 0
+}

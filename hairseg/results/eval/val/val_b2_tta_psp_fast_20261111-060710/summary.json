@@ -1,0 +1,25 @@
+{
+ "name": "val_b2_tta_psp_fast",
+ "made": "2026-11-11 06:34",
+ "module_version": "2.0.0",
+ "metric_version": "jf3-v1",
+ "tolerance_px": 3,
+ "jf": 0.8434435372071912,
+ "j": 0.9143826250469892,
+ "f": 0.7725044493673932,
+ "n": 1000,
+ "datasets": [
+  {
+   "name": "hairseg-val",
+   "n": 1000,
+   "jf": 0.8434435372071912,
+   "j": 0.9143826250469892,
+   "f": 0.7725044493673932,
+   "labels": "hairseg",
+   "warning": null
+  }
+ ],
+ "n_errors": 0,
+ "run_dir": "/home/azureuser/outputs/eval/val/val_b2_tta_psp_fast_20261111-060710",
+ "sec_per_image": 1.6094080857450608
+}
