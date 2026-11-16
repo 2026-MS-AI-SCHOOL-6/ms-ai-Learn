@@ -1,0 +1,39 @@
+# hairseg-v1-10k · SAM3 LoRA light (2026-11-11). light_lora_config 값을 바탕으로 함.
+# 이 저장소의 trainer가 실제로 읽는 키만 적었다. mixed_precision / max_grad_norm / save_every_steps / stop_at / max_steps는
+# train_sam3_lora_native.py에 추가한 처리로 읽는다.
+model:
+  name: "facebook/sam3"
+  cache_dir: null
+
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.1
+  target_modules: ["q_proj", "k_proj", "v_proj", "out_proj"]
+  apply_to_vision_encoder: false
+  apply_to_text_encoder: false
+  apply_to_geometry_encoder: false
+  apply_to_detr_encoder: true
+  apply_to_detr_decoder: true
+  apply_to_mask_decoder: true
+
+training:
+  data_dir: "/home/azureuser/workspace/data_coco"
+  data_format: "coco"
+  num_negatives: 3
+  # 기본 풀에서 "person"을 뺐다 (모든 사진에 사람이 있음). 사용자 확인 대기 중
+  generic_negatives: ["car", "dog", "cat", "tree", "building", "sky", "road", "chair", "table", "bottle",
+                      "phone", "bicycle", "bird", "flower", "water", "grass", "cloud", "window", "door"]
+  batch_size: 1
+  num_workers: 3
+  learning_rate: 1e-4
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  num_epochs: 1
+  mixed_precision: "fp16"
+  logging_steps: 10
+  save_every_steps: 200
+  seed: 42                                  # 13:5x 사용자 지시: 시드 고정. stop_at 없음 = 한 에폭(8,000스텝) 끝까지
+
+output:
+  output_dir: "/home/azureuser/workspace/outputs"

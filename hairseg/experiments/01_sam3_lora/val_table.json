@@ -1,0 +1,10 @@
+[
+ {
+  "name": "zeroshot",
+  "j": 0.8634935252940076,
+  "f": 0.6698671419270479,
+  "jf": 0.7666803336105277,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/zeroshot_20261111-033912"
+ }
+]

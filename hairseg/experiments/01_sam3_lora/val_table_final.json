@@ -1,0 +1,34 @@
+[
+ {
+  "name": "zeroshot",
+  "j": 0.8634935252940076,
+  "f": 0.6698671419270479,
+  "jf": 0.7666803336105277,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/zeroshot_20261111-095747"
+ },
+ {
+  "name": "lora_final",
+  "j": 0.9054161197618482,
+  "f": 0.7354101175766516,
+  "jf": 0.8204131186692498,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/lora_final_20261111-095809"
+ },
+ {
+  "name": "lora_final+TTA",
+  "j": 0.9064515374233101,
+  "f": 0.7396863999196263,
+  "jf": 0.8230689686714682,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/lora_final_TTA_20261111-095818"
+ },
+ {
+  "name": "lora_final+GF",
+  "j": 0.9051339614776331,
+  "f": 0.7297725026336254,
+  "jf": 0.8174532320556294,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/lora_final_GF_20261111-095827"
+ }
+]

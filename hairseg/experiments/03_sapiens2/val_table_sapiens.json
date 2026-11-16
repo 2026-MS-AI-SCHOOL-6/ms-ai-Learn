@@ -1,0 +1,98 @@
+{
+ "baseline": {
+  "name": "pp_6000+TTA_t0.40",
+  "jf": 0.8496
+ },
+ "thrs": [
+  0.3,
+  0.35,
+  0.4,
+  0.45,
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7
+ ],
+ "summary": [
+  {
+   "combo": "sam3",
+   "weights": {
+    "sam3": 1.0
+   },
+   "thr": 0.4,
+   "jf": 0.8495610356330872,
+   "j": 0.917201817035675,
+   "f": 0.78192138671875,
+   "jf_heldout": 0.8495614528656006,
+   "jf_t05": 0.8341079354286194
+  },
+  {
+   "combo": "sapiens2",
+   "weights": {
+    "sapiens2": 1.0
+   },
+   "thr": 0.7,
+   "jf": 0.7924939393997192,
+   "j": 0.8833295702934265,
+   "f": 0.7016583681106567,
+   "jf_heldout": 0.7924939393997192,
+   "jf_t05": 0.7689943313598633
+  },
+  {
+   "combo": "sam3+sapiens2",
+   "weights": {
+    "sam3": 0.9,
+    "sapiens2": 0.1
+   },
+   "thr": 0.45,
+   "jf": 0.8529130220413208,
+   "j": 0.9186462163925171,
+   "f": 0.7871800065040588,
+   "jf_heldout": 0.8529133796691895,
+   "jf_t05": null
+  }
+ ],
+ "official": [
+  {
+   "combo": "sapiens2",
+   "weights": {
+    "sapiens2": 1.0
+   },
+   "thr": 0.7,
+   "name": "ens_sap_sapiens2_1.0_t0.70",
+   "j": 0.8833296355021557,
+   "f": 0.7016582959728109,
+   "jf": 0.7924939657374833,
+   "n": 1000,
+   "run_dir": "/home/azureuser/workspace/outputs/eval_runs/ens_sap_sapiens2_1.0_t0.70_20261112-034335"
+  },
+  {
+   "combo": "sam3+sapiens2",
+   "weights": {
+    "sam3": 0.9,
+    "sapiens2": 0.1
+   },
+   "thr": 0.45,
+   "name": "ens_sap_sam3+sapiens2_0.9_0.1_t0.45",
+   "j": 0.9186462607581667,
+   "f": 0.7871804775679584,
+   "jf": 0.8529133691630627,
+   "n": 1000,
+   "run_dir": "/home/azureuser/workspace/outputs/eval_runs/ens_sap_sam3_sapiens2_0.9_0.1_t0.45_20261112-034348"
+  },
+  {
+   "combo": "sapiens2",
+   "weights": {
+    "sapiens2": 1.0
+   },
+   "thr": 0.5,
+   "name": "ens_sap_sapiens2_1.0_t0.50",
+   "j": 0.8756723536278228,
+   "f": 0.6623154215418716,
+   "jf": 0.7689938875848472,
+   "n": 1000,
+   "run_dir": "/home/azureuser/workspace/outputs/eval_runs/ens_sap_sapiens2_1.0_t0.50_20261112-034359"
+  }
+ ]
+}

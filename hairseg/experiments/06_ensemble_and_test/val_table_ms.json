@@ -1,0 +1,124 @@
+{
+ "baseline": {
+  "name": "pp_6000+TTA_t0.40",
+  "jf": 0.8496
+ },
+ "thrs": [
+  0.3,
+  0.35,
+  0.4,
+  0.45,
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85
+ ],
+ "summary": [
+  {
+   "combo": "unetpp",
+   "weights": {
+    "unetpp": 1.0
+   },
+   "thr": 0.5,
+   "jf": 0.8553979396820068,
+   "j": 0.9211302995681763,
+   "f": 0.7896659970283508,
+   "jf_heldout": 0.8553981781005859,
+   "jf_t05": 0.8553979396820068
+  },
+  {
+   "combo": "unetpp_ms",
+   "weights": {
+    "unetpp_ms": 1.0
+   },
+   "thr": 0.5,
+   "jf": 0.8557905554771423,
+   "j": 0.9212015271186829,
+   "f": 0.7903792262077332,
+   "jf_heldout": 0.8557901382446289,
+   "jf_t05": 0.8557905554771423
+  },
+  {
+   "combo": "unetpp3",
+   "weights": {
+    "unetpp3": 1.0
+   },
+   "thr": 0.5,
+   "jf": 0.8556922674179077,
+   "j": 0.9208711981773376,
+   "f": 0.7905140519142151,
+   "jf_heldout": 0.8556925058364868,
+   "jf_t05": 0.8556922674179077
+  },
+  {
+   "combo": "unetpp3_ms",
+   "weights": {
+    "unetpp3_ms": 1.0
+   },
+   "thr": 0.5,
+   "jf": 0.8561581969261169,
+   "j": 0.9209929704666138,
+   "f": 0.7913230657577515,
+   "jf_heldout": 0.8561580181121826,
+   "jf_t05": 0.8561581969261169
+  }
+ ],
+ "official": [
+  {
+   "combo": "unetpp",
+   "weights": {
+    "unetpp": 1.0
+   },
+   "thr": 0.5,
+   "name": "ens_ms_unetpp_1.0_t0.50",
+   "j": 0.9211302452203176,
+   "f": 0.7896660003999157,
+   "jf": 0.8553981228101167,
+   "n": 1000,
+   "run_dir": "/home/azureuser/workspace/outputs/eval_runs/ens_ms_unetpp_1.0_t0.50_20261112-150119"
+  },
+  {
+   "combo": "unetpp_ms",
+   "weights": {
+    "unetpp_ms": 1.0
+   },
+   "thr": 0.5,
+   "name": "ens_ms_unetpp_ms_1.0_t0.50",
+   "j": 0.921201416230394,
+   "f": 0.7903788164941568,
+   "jf": 0.8557901163622754,
+   "n": 1000,
+   "run_dir": "/home/azureuser/workspace/outputs/eval_runs/ens_ms_unetpp_ms_1.0_t0.50_20261112-150130"
+  },
+  {
+   "combo": "unetpp3",
+   "weights": {
+    "unetpp3": 1.0
+   },
+   "thr": 0.5,
+   "name": "ens_ms_unetpp3_1.0_t0.50",
+   "j": 0.920870958128497,
+   "f": 0.7905140218951856,
+   "jf": 0.8556924900118413,
+   "n": 1000,
+   "run_dir": "/home/azureuser/workspace/outputs/eval_runs/ens_ms_unetpp3_1.0_t0.50_20261112-150141"
+  },
+  {
+   "combo": "unetpp3_ms",
+   "weights": {
+    "unetpp3_ms": 1.0
+   },
+   "thr": 0.5,
+   "name": "ens_ms_unetpp3_ms_1.0_t0.50",
+   "j": 0.920992735261214,
+   "f": 0.7913231995031792,
+   "jf": 0.8561579673821966,
+   "n": 1000,
+   "run_dir": "/home/azureuser/workspace/outputs/eval_runs/ens_ms_unetpp3_ms_1.0_t0.50_20261112-150152"
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "note": "test 1,000장 1회 채점. 최종 조합은 test를 보기 전에 val로 고정(final_choice.json). 비교용은 선택에 안 씀",
+ "selection": {
+  "rule": "val J&F 최고, 단 모델 수가 더 적은 조합이 최고점과 0.002 이내면 그쪽",
+  "val_best": {
+   "combo": "sam3+sapiens2+unetpp+unetpp3",
+   "weights": {
+    "sam3": 0.4,
+    "sapiens2": 0.2,
+    "unetpp": 0.2,
+    "unetpp3": 0.2
+   },
+   "thr": 0.5,
+   "jf": 0.8642194271087646,
+   "jf_heldout": 0.8642199039459229
+  },
+  "final": {
+   "combo": "sam3+unetpp3",
+   "weights": {
+    "sam3": 0.6,
+    "unetpp3": 0.4
+   },
+   "thr": 0.45,
+   "jf": 0.8627211451530457,
+   "j": 0.9250096082687378,
+   "f": 0.8004326224327087,
+   "jf_heldout": 0.8612755537033081
+  },
+  "tta_versions": {
+   "unetpp": "unetpp_ms",
+   "unetpp3": "unetpp3_ms"
+  },
+  "comparisons": {
+   "sam3_zeroshot": {
+    "thr": 0.5
+   },
+   "sam3_lora6000_tta": {
+    "thr": 0.4
+   },
+   "unetpp": {
+    "thr": 0.5,
+    "val_jf": 0.8557905554771423
+   },
+   "unetpp3": {
+    "thr": 0.5,
+    "val_jf": 0.8561581969261169
+   }
+  }
+ },
+ "results": [
+  {
+   "role": "최종 조합",
+   "label": "최종: sam3 0.6 + unetpp3 0.4",
+   "weights": {
+    "sam3": 0.6,
+    "unetpp3": 0.4
+   },
+   "thr": 0.45,
+   "val_jf": 0.8627211451530457,
+   "test_j": 0.9270607525011619,
+   "test_f": 0.8148927799396416,
+   "test_jf": 0.8709767662204018,
+   "n": 1000,
+   "run_dir": "/home/azureuser/workspace/outputs/eval_runs/test_final_0_final_20261112-190407"
+  },
+  {
+   "role": "비교용(선택에 안 씀)",
+   "label": "SAM3 제로샷 (LoRA 없음)",
+   "weights": {
+    "sam3": 1.0
+   },
+   "thr": 0.5,
+   "val_jf": 0.7667,
+   "test_j": 0.8665632151190701,
+   "test_f": 0.6883516430691807,
+   "test_jf": 0.7774574290941255,
+   "n": 1000,
+   "run_dir": "/home/azureuser/workspace/outputs/eval_runs/test_final_1_cmp_20261112-190417"
+  },
+  {
+   "role": "비교용(선택에 안 씀)",
+   "label": "SAM3+LoRA(step 6000)+TTA",
+   "weights": {
+    "sam3": 1.0
+   },
+   "thr": 0.4,
+   "val_jf": 0.8496,
+   "test_j": 0.9202690556211122,
+   "test_f": 0.7955120190149815,
+   "test_jf": 0.8578905373180469,
+   "n": 1000,
+   "run_dir": "/home/azureuser/workspace/outputs/eval_runs/test_final_2_cmp_20261112-190428"
+  },
+  {
+   "role": "비교용(선택에 안 씀)",
+   "label": "U-Net++ 이진 (unetpp_ms)",
+   "weights": {
+    "unetpp": 1.0
+   },
+   "thr": 0.5,
+   "val_jf": 0.8557905554771423,
+   "test_j": 0.9217284951291721,
+   "test_f": 0.8042328454622683,
+   "test_jf": 0.8629806702957201,
+   "n": 1000,
+   "run_dir": "/home/azureuser/workspace/outputs/eval_runs/test_final_3_cmp_20261112-190439"
+  },
+  {
+   "role": "비교용(선택에 안 씀)",
+   "label": "U-Net++ 3클래스 (unetpp3_ms)",
+   "weights": {
+    "unetpp3": 1.0
+   },
+   "thr": 0.5,
+   "val_jf": 0.8561581969261169,
+   "test_j": 0.9219397655422629,
+   "test_f": 0.8054952022307329,
+   "test_jf": 0.8637174838864978,
+   "n": 1000,
+   "run_dir": "/home/azureuser/workspace/outputs/eval_runs/test_final_4_cmp_20261112-190450"
+  }
+ ]
+}

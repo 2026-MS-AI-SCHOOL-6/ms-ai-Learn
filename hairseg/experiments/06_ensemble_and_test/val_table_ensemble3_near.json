@@ -1,0 +1,65 @@
+{
+ "baseline": {
+  "name": "pp_6000+TTA_t0.40",
+  "jf": 0.8496
+ },
+ "thrs": [
+  0.3,
+  0.35,
+  0.4,
+  0.45,
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85
+ ],
+ "summary": [
+  {
+   "combo": "sam3",
+   "weights": {
+    "sam3": 1.0
+   },
+   "thr": 0.4,
+   "jf": 0.8495610356330872,
+   "j": 0.917201817035675,
+   "f": 0.78192138671875,
+   "jf_heldout": 0.8495614528656006,
+   "jf_t05": 0.8341079354286194
+  },
+  {
+   "combo": "sam3+sapiens2+unetpp",
+   "weights": {
+    "sam3": 0.5,
+    "sapiens2": 0.2,
+    "unetpp": 0.3
+   },
+   "thr": 0.5,
+   "jf": 0.8638558983802795,
+   "j": 0.9250145554542542,
+   "f": 0.802698016166687,
+   "jf_heldout": 0.8631720542907715,
+   "jf_t05": null
+  }
+ ],
+ "official": [
+  {
+   "combo": "sam3+sapiens2+unetpp",
+   "weights": {
+    "sam3": 0.5,
+    "sapiens2": 0.2,
+    "unetpp": 0.3
+   },
+   "thr": 0.5,
+   "name": "ens_e3near_sam3+sapiens2+unetpp_0.5_0.2_0.3_t0.50",
+   "j": 0.9250138017952834,
+   "f": 0.8026982301206177,
+   "jf": 0.8638560159579505,
+   "n": 1000,
+   "run_dir": "/home/azureuser/workspace/outputs/eval_runs/ens_e3near_sam3_sapiens2_unetpp_0.5_0.2_0.3_t0.50_20261112-081351"
+  }
+ ]
+}

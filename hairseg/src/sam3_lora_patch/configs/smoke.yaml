@@ -1,0 +1,54 @@
+model:
+  name: facebook/sam3
+  cache_dir: null
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.1
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - out_proj
+  apply_to_vision_encoder: false
+  apply_to_text_encoder: false
+  apply_to_geometry_encoder: false
+  apply_to_detr_encoder: true
+  apply_to_detr_decoder: true
+  apply_to_mask_decoder: true
+training:
+  data_dir: /home/azureuser/workspace/data_coco
+  data_format: coco
+  num_negatives: 3
+  generic_negatives:
+  - car
+  - dog
+  - cat
+  - tree
+  - building
+  - sky
+  - road
+  - chair
+  - table
+  - bottle
+  - phone
+  - bicycle
+  - bird
+  - flower
+  - water
+  - grass
+  - cloud
+  - window
+  - door
+  batch_size: 1
+  num_workers: 3
+  learning_rate: 1e-4
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  num_epochs: 1
+  mixed_precision: fp16
+  logging_steps: 5
+  save_every_steps: 10
+  stop_at: '2026-11-11T13:12:49+09:00'
+output:
+  output_dir: /home/azureuser/workspace/outputs/smoke

@@ -1,0 +1,98 @@
+[
+ {
+  "name": "zeroshot",
+  "j": 0.8634935252940076,
+  "f": 0.6698671419270479,
+  "jf": 0.7666803336105277,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/zeroshot_20261111-105935"
+ },
+ {
+  "name": "lora_s2000",
+  "j": 0.8994627685663765,
+  "f": 0.7263281141964435,
+  "jf": 0.8128954413814101,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/lora_s2000_20261111-105946"
+ },
+ {
+  "name": "lora_s3000",
+  "j": 0.9084613393628507,
+  "f": 0.7544975017924808,
+  "jf": 0.8314794205776658,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/lora_s3000_20261111-105956"
+ },
+ {
+  "name": "lora_1600",
+  "j": 0.9083574627546667,
+  "f": 0.7508936160095309,
+  "jf": 0.8296255393820988,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/lora_1600_20261111-110016"
+ },
+ {
+  "name": "lora_1600+TTA",
+  "j": 0.9095476531943304,
+  "f": 0.7542162662056863,
+  "jf": 0.8318819597000082,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/lora_1600_TTA_20261111-110025"
+ },
+ {
+  "name": "lora_1600+GF",
+  "j": 0.9079979086340452,
+  "f": 0.7454347171008208,
+  "jf": 0.8267163128674331,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/lora_1600_GF_20261111-110035"
+ },
+ {
+  "name": "lora_s5000",
+  "j": 0.9101648939789577,
+  "f": 0.7520205529206121,
+  "jf": 0.8310927234497849,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/lora_s5000_20261111-110045"
+ },
+ {
+  "name": "lora_s6000",
+  "j": 0.9100871923198964,
+  "f": 0.7541143899244035,
+  "jf": 0.83210079112215,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/lora_s6000_20261111-110055"
+ },
+ {
+  "name": "lora_s7000",
+  "j": 0.9054024471832078,
+  "f": 0.7336161983283882,
+  "jf": 0.819509322755798,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/lora_s7000_20261111-110106"
+ },
+ {
+  "name": "lora_final",
+  "j": 0.9054161197618482,
+  "f": 0.7354101175766516,
+  "jf": 0.8204131186692498,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/lora_final_20261111-110123"
+ },
+ {
+  "name": "lora_final+TTA",
+  "j": 0.9064515374233101,
+  "f": 0.7396863999196263,
+  "jf": 0.8230689686714682,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/lora_final_TTA_20261111-110133"
+ },
+ {
+  "name": "lora_final+GF",
+  "j": 0.9051339614776331,
+  "f": 0.7297725026336254,
+  "jf": 0.8174532320556294,
+  "n": 1000,
+  "run_dir": "/home/azureuser/workspace/outputs/eval_runs/lora_final_GF_20261111-110142"
+ }
+]

@@ -1,0 +1,47 @@
+{
+ "rule": "val J&F 최고, 단 모델 수가 더 적은 조합이 최고점과 0.002 이내면 그쪽",
+ "val_best": {
+  "combo": "sam3+sapiens2+unetpp+unetpp3",
+  "weights": {
+   "sam3": 0.4,
+   "sapiens2": 0.2,
+   "unetpp": 0.2,
+   "unetpp3": 0.2
+  },
+  "thr": 0.5,
+  "jf": 0.8642194271087646,
+  "jf_heldout": 0.8642199039459229
+ },
+ "final": {
+  "combo": "sam3+unetpp3",
+  "weights": {
+   "sam3": 0.6,
+   "unetpp3": 0.4
+  },
+  "thr": 0.45,
+  "jf": 0.8627211451530457,
+  "j": 0.9250096082687378,
+  "f": 0.8004326224327087,
+  "jf_heldout": 0.8612755537033081
+ },
+ "tta_versions": {
+  "unetpp": "unetpp_ms",
+  "unetpp3": "unetpp3_ms"
+ },
+ "comparisons": {
+  "sam3_zeroshot": {
+   "thr": 0.5
+  },
+  "sam3_lora6000_tta": {
+   "thr": 0.4
+  },
+  "unetpp": {
+   "thr": 0.5,
+   "val_jf": 0.8557905554771423
+  },
+  "unetpp3": {
+   "thr": 0.5,
+   "val_jf": 0.8561581969261169
+  }
+ }
+}

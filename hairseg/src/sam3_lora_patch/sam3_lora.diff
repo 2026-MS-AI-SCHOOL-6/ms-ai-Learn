@@ -1,0 +1,302 @@
+diff --git a/lora_layers.py b/lora_layers.py
+index 7c7648b..c70bff8 100644
+--- a/lora_layers.py
++++ b/lora_layers.py
+@@ -105,6 +105,33 @@ class MultiheadAttentionLoRA(nn.Module):
+         k = k.view(batch_size, src_len, self.num_heads, self.head_dim).transpose(1, 2)
+         v = v.view(batch_size, src_len, self.num_heads, self.head_dim).transpose(1, 2)
+ 
++        # [hairseg 2026-11-11] 가중치를 돌려줄 필요가 없으면 fused SDPA로 계산한다.
++        # 아래 명시적 경로는 (batch, heads, L, S) 행렬을 저장해서 DETR 인코더(5,184토큰)에서 층마다 3.2GiB를 써 T4에서 OOM이 났다.
++        if not need_weights:
++            sdpa_mask = None
++            if attn_mask is not None:
++                am = attn_mask
++                if am.dim() == 3:
++                    if am.shape[0] == batch_size * self.num_heads:
++                        am = am.view(batch_size, self.num_heads, tgt_len, src_len)
++                    else:
++                        am = am.unsqueeze(1)
++                # torch 규약: bool True = 가림 (SDPA는 반대: True = 봄) → float 가산 마스크로 통일
++                sdpa_mask = (torch.zeros(am.shape, dtype=q.dtype, device=q.device).masked_fill(am, float("-inf"))
++                             if am.dtype == torch.bool else am.to(q.dtype))
++            if key_padding_mask is not None:
++                kpm = key_padding_mask[:, None, None, :]
++                kpm = (torch.zeros(kpm.shape, dtype=q.dtype, device=q.device).masked_fill(kpm, float("-inf"))
++                       if kpm.dtype == torch.bool else kpm.to(q.dtype))
++                sdpa_mask = kpm if sdpa_mask is None else sdpa_mask + kpm
++            p = self.dropout_layer.p if (self.training and isinstance(self.dropout_layer, nn.Dropout)) else 0.0
++            attn_output = F.scaled_dot_product_attention(q, k, v, attn_mask=sdpa_mask, dropout_p=p)
++            attn_output = attn_output.transpose(1, 2).contiguous().view(batch_size, tgt_len, self.embed_dim)
++            attn_output = self.out_proj(attn_output)
++            if not self.batch_first:
++                attn_output = attn_output.transpose(0, 1)
++            return attn_output, None
++
+         # Scaled dot-product attention
+         scale = 1.0 / math.sqrt(self.head_dim)
+         attn_weights = torch.matmul(q, k.transpose(-2, -1)) * scale
+diff --git a/train_sam3_lora_native.py b/train_sam3_lora_native.py
+index 6c65022..8271e86 100644
+--- a/train_sam3_lora_native.py
++++ b/train_sam3_lora_native.py
+@@ -968,6 +968,16 @@ class SAM3TrainerNative:
+         with open(config_path, "r") as f:
+             self.config = yaml.safe_load(f)
+ 
++        # [hairseg 2026-11-11] 시드 고정: LoRA 초기화·데이터 섞기·negative 샘플링(워커 시드는 torch 시드에서 파생)
++        _seed = self.config.get("training", {}).get("seed")
++        if _seed is not None:
++            import random as _random
++            _random.seed(int(_seed))
++            np.random.seed(int(_seed))
++            torch.manual_seed(int(_seed))
++            torch.cuda.manual_seed_all(int(_seed))
++            print(f"Seed fixed: {_seed}")
++
+         # Multi-GPU setup
+         self.multi_gpu = multi_gpu
+         self.local_rank = 0
+@@ -1064,7 +1074,11 @@ class SAM3TrainerNative:
+                 },
+                 focal_alpha=0.25,
+                 focal_gamma=2.0,
+-                compute_aux=False
++                compute_aux=False,
++                # [hairseg 2026-11-11, 선택지 A] 1008² 전체 대신 불확실한 점 위주 12,544점에서 마스크 손실 계산 (OOM 대응)
++                num_sample_points=12544,
++                oversample_ratio=3.0,
++                importance_sample_ratio=0.75,
+             )
+         ]
+ 
+@@ -1215,6 +1229,30 @@ class SAM3TrainerNative:
+         out_dir = Path(self.config["output"]["output_dir"])
+         out_dir.mkdir(parents=True, exist_ok=True)
+ 
++        # [hairseg 2026-11-11] fp16 AMP, N스텝마다 저장, 정해진 시각에 저장 후 종료, 스모크용 max_steps
++        import time as _time
++        from datetime import datetime as _dt
++        tcfg = self.config["training"]
++        use_amp = str(tcfg.get("mixed_precision", "no")).lower() == "fp16" and self.device.type == "cuda"
++        scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
++        max_grad_norm = float(tcfg.get("max_grad_norm", 0) or 0)
++        save_every = int(tcfg.get("save_every_steps", 0) or 0)
++        max_steps = int(tcfg.get("max_steps", 0) or 0)
++        stop_at = _dt.fromisoformat(tcfg["stop_at"]) if tcfg.get("stop_at") else None
++        log_every = int(tcfg.get("logging_steps", 10) or 10)
++        trainable = [p for p in self.model.parameters() if p.requires_grad]
++        global_step, stop_reason, t_last = 0, None, _time.perf_counter()
++        step_log = open(out_dir / "step_log.jsonl", "a")
++        print_rank0(f"AMP fp16: {use_amp} · grad clip: {max_grad_norm} · save every {save_every} steps · "
++                    f"stop_at: {stop_at} · max_steps: {max_steps or '-'}")
++        if self.device.type == "cuda":
++            torch.cuda.reset_peak_memory_stats()
++
++        def _save_named(name):
++            model_to_save = self.model.module if self.multi_gpu else self.model
++            save_lora_weights(model_to_save, str(out_dir / name))
++            save_lora_weights(model_to_save, str(out_dir / "lora_latest.pt"))
++
+         for epoch in range(epochs):
+             # Set epoch for distributed sampler (required for proper shuffling)
+             if self.multi_gpu and train_sampler is not None:
+@@ -1231,52 +1269,92 @@ class SAM3TrainerNative:
+                 # Move to device
+                 input_batch = move_to_device(input_batch, self.device)
+ 
+-                # Forward pass
+-                # outputs_list is SAM3Output, we need to pass the whole thing to loss_wrapper
+-                outputs_list = self.model(input_batch)
+-
+-                # Prepare targets for loss
+-                # input_batch.find_targets is a list of BatchedFindTarget (one per stage)
+-                find_targets = [self._unwrapped_model.back_convert(target) for target in input_batch.find_targets]
+-
+-                # Move targets to device
+-                for targets in find_targets:
+-                    for k, v in targets.items():
+-                        if isinstance(v, torch.Tensor):
+-                            targets[k] = v.to(self.device)
+-
+-                # Add matcher indices to outputs (required by Sam3LossWrapper)
+-                # Use SAM3Output.iteration_mode to properly iterate over outputs
+-                with SAM3Output.iteration_mode(
+-                    outputs_list, iter_mode=SAM3Output.IterMode.ALL_STEPS_PER_STAGE
+-                ) as outputs_iter:
+-                    for stage_outputs, stage_targets in zip(outputs_iter, find_targets):
+-                        # stage_targets is a single target dict, replicate for all steps
+-                        stage_targets_list = [stage_targets] * len(stage_outputs)
+-                        for outputs, targets in zip(stage_outputs, stage_targets_list):
+-                            # Compute indices for main output
+-                            outputs["indices"] = self.matcher(outputs, targets)
+-
+-                            # Also add indices to auxiliary outputs if they exist
+-                            if "aux_outputs" in outputs:
+-                                for aux_out in outputs["aux_outputs"]:
+-                                    aux_out["indices"] = self.matcher(aux_out, targets)
+-
+-                # Compute loss using Sam3LossWrapper
+-                # This handles num_boxes calculation and proper weighting
+-                loss_dict = self.loss_wrapper(outputs_list, find_targets)
+-
+-                # Extract total loss
+-                total_loss = loss_dict[CORE_LOSS_KEY]
+-
+-                # Backward
+-                self.optimizer.zero_grad()
+-                total_loss.backward()
+-                self.optimizer.step()
++                with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
++                    # Forward pass
++                    # outputs_list is SAM3Output, we need to pass the whole thing to loss_wrapper
++                    outputs_list = self.model(input_batch)
++
++                    # Prepare targets for loss
++                    # input_batch.find_targets is a list of BatchedFindTarget (one per stage)
++                    find_targets = [self._unwrapped_model.back_convert(target) for target in input_batch.find_targets]
++
++                    # Move targets to device
++                    for targets in find_targets:
++                        for k, v in targets.items():
++                            if isinstance(v, torch.Tensor):
++                                targets[k] = v.to(self.device)
++
++                    # Add matcher indices to outputs (required by Sam3LossWrapper)
++                    # Use SAM3Output.iteration_mode to properly iterate over outputs
++                    with SAM3Output.iteration_mode(
++                        outputs_list, iter_mode=SAM3Output.IterMode.ALL_STEPS_PER_STAGE
++                    ) as outputs_iter:
++                        for stage_outputs, stage_targets in zip(outputs_iter, find_targets):
++                            # stage_targets is a single target dict, replicate for all steps
++                            stage_targets_list = [stage_targets] * len(stage_outputs)
++                            for outputs, targets in zip(stage_outputs, stage_targets_list):
++                                # Compute indices for main output
++                                outputs["indices"] = self.matcher(outputs, targets)
++
++                                # Also add indices to auxiliary outputs if they exist
++                                if "aux_outputs" in outputs:
++                                    for aux_out in outputs["aux_outputs"]:
++                                        aux_out["indices"] = self.matcher(aux_out, targets)
++
++                    # Compute loss using Sam3LossWrapper
++                    # This handles num_boxes calculation and proper weighting
++                    loss_dict = self.loss_wrapper(outputs_list, find_targets)
++
++                    # Extract total loss
++                    total_loss = loss_dict[CORE_LOSS_KEY]
++
++                # Backward (fp16: GradScaler로 스케일 → unscale 후 클리핑 → step)
++                self.optimizer.zero_grad(set_to_none=True)
++                scaler.scale(total_loss).backward()
++                if max_grad_norm > 0:
++                    scaler.unscale_(self.optimizer)
++                    torch.nn.utils.clip_grad_norm_(trainable, max_grad_norm)
++                scaler.step(self.optimizer)
++                scaler.update()
++                global_step += 1
+ 
+                 # Track training loss
+-                train_losses.append(total_loss.item())
+-                pbar.set_postfix({"loss": total_loss.item()})
++                loss_val = total_loss.item()
++                train_losses.append(loss_val)
++                pbar.set_postfix({"loss": loss_val, "step": global_step})
++
++                if is_main_process():
++                    if global_step % log_every == 0 or global_step <= 3:
++                        now = _time.perf_counter()
++                        step_log.write(json.dumps({
++                            "step": global_step, "epoch": epoch + 1, "loss": loss_val,
++                            "avg_loss_recent": float(np.mean(train_losses[-log_every:])),
++                            "sec_per_step": (now - t_last) / (log_every if global_step > 3 else 1),
++                            "max_vram_gb": torch.cuda.max_memory_allocated() / 1024**3 if use_amp else None,
++                            "amp_scale": scaler.get_scale() if use_amp else None,
++                            "time": _dt.now().astimezone().isoformat(timespec="seconds")}) + "\n")
++                        step_log.flush()
++                        t_last = now
++                    if save_every and global_step % save_every == 0:
++                        _save_named(f"lora_step{global_step}.pt")
++                        print_rank0(f"\n💾 step {global_step}: lora_step{global_step}.pt 저장")
++
++                if max_steps and global_step >= max_steps:
++                    stop_reason = f"max_steps {max_steps}"
++                elif stop_at is not None and _dt.now(stop_at.tzinfo) >= stop_at:
++                    stop_reason = f"stop_at {stop_at.isoformat()}"
++                if stop_reason:
++                    break
++
++            if stop_reason:
++                if is_main_process():
++                    _save_named(f"lora_stop_step{global_step}.pt")
++                    step_log.write(json.dumps({"step": global_step, "stopped": stop_reason,
++                                               "time": _dt.now().astimezone().isoformat(timespec="seconds")}) + "\n")
++                    step_log.close()
++                print_rank0(f"\n⏹ {stop_reason} → lora_stop_step{global_step}.pt 저장 후 종료 "
++                            f"(max VRAM {torch.cuda.max_memory_allocated() / 1024**3:.2f} GB)")
++                return
+ 
+             # Calculate average training loss for this epoch
+             avg_train_loss = sum(train_losses) / len(train_losses) if train_losses else 0.0
+@@ -1293,33 +1371,34 @@ class SAM3TrainerNative:
+                         input_batch = batch_dict["input"]
+                         input_batch = move_to_device(input_batch, self.device)
+ 
+-                        # Forward pass
+-                        outputs_list = self.model(input_batch)
+-
+-                        # Prepare targets
+-                        find_targets = [self._unwrapped_model.back_convert(target) for target in input_batch.find_targets]
+-
+-                        # Move targets to device
+-                        for targets in find_targets:
+-                            for k, v in targets.items():
+-                                if isinstance(v, torch.Tensor):
+-                                    targets[k] = v.to(self.device)
+-
+-                        # Add matcher indices to outputs (required by Sam3LossWrapper)
+-                        with SAM3Output.iteration_mode(
+-                            outputs_list, iter_mode=SAM3Output.IterMode.ALL_STEPS_PER_STAGE
+-                        ) as outputs_iter:
+-                            for stage_outputs, stage_targets in zip(outputs_iter, find_targets):
+-                                stage_targets_list = [stage_targets] * len(stage_outputs)
+-                                for outputs, targets in zip(stage_outputs, stage_targets_list):
+-                                    outputs["indices"] = self.matcher(outputs, targets)
+-                                    if "aux_outputs" in outputs:
+-                                        for aux_out in outputs["aux_outputs"]:
+-                                            aux_out["indices"] = self.matcher(aux_out, targets)
+-
+-                        # Compute loss using Sam3LossWrapper
+-                        loss_dict = self.loss_wrapper(outputs_list, find_targets)
+-                        total_loss = loss_dict[CORE_LOSS_KEY]
++                        with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
++                            # Forward pass
++                            outputs_list = self.model(input_batch)
++
++                            # Prepare targets
++                            find_targets = [self._unwrapped_model.back_convert(target) for target in input_batch.find_targets]
++
++                            # Move targets to device
++                            for targets in find_targets:
++                                for k, v in targets.items():
++                                    if isinstance(v, torch.Tensor):
++                                        targets[k] = v.to(self.device)
++
++                            # Add matcher indices to outputs (required by Sam3LossWrapper)
++                            with SAM3Output.iteration_mode(
++                                outputs_list, iter_mode=SAM3Output.IterMode.ALL_STEPS_PER_STAGE
++                            ) as outputs_iter:
++                                for stage_outputs, stage_targets in zip(outputs_iter, find_targets):
++                                    stage_targets_list = [stage_targets] * len(stage_outputs)
++                                    for outputs, targets in zip(stage_outputs, stage_targets_list):
++                                        outputs["indices"] = self.matcher(outputs, targets)
++                                        if "aux_outputs" in outputs:
++                                            for aux_out in outputs["aux_outputs"]:
++                                                aux_out["indices"] = self.matcher(aux_out, targets)
++
++                            # Compute loss using Sam3LossWrapper
++                            loss_dict = self.loss_wrapper(outputs_list, find_targets)
++                            total_loss = loss_dict[CORE_LOSS_KEY]
+ 
+                         val_losses.append(total_loss.item())
+                         val_pbar.set_postfix({"val_loss": total_loss.item()})
